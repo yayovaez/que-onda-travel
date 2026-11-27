@@ -286,7 +286,7 @@ const vehicles=[
 const grid=document.getElementById('vehicleGrid'),form=document.getElementById('reservationForm');
 let selected=null;
 function originalPrice(v){const base=airportTransfer?airportRates[v.name]:Math.max(80,trip.km*v.rate);return Math.round(base*multiplier);} function price(v){const before=originalPrice(v);return trip.trip==='Redondo'?Math.round(before*0.85):before;}
-function requiredAdvanceHours(v){return airportTransfer?2:((v.name==='Jetta'||v.name==='Hyundai')?0.75:2);}
+function requiredAdvanceHours(v){if(v.name==='Atlas'||v.name==='Tiguan')return 4;return airportTransfer?2:0.75;}
 async function render(){
  let blocked=new Set();
  let availableCount=0;
