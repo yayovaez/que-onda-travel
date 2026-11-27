@@ -198,6 +198,7 @@ body.qot-payment-return #reservationForm.qot-success{margin-top:0!important}
 .qot-success-pill .qot-rainbow-label{display:inline;color:#08734f!important;letter-spacing:.15px;font-weight:900}
 .qot-success-pill .qot-rainbow-label span{color:#08734f!important}
 
+.vehicle-retry{justify-self:start;border:0;border-radius:999px;padding:11px 18px;background:#087780;color:#fff;font-weight:800;cursor:pointer}.vehicle-retry:hover{background:#075b63}
 </style>
 
 </head>
@@ -294,7 +295,19 @@ async function render(){
   const {data,error}=await client.from('vehicle_availability').select('vehicle').eq('unavailable_date',trip.date).eq('is_available',false);
   if(error)throw error;
   blocked=new Set((data||[]).map(x=>x.vehicle));
- }catch(error){console.warn('No se pudo consultar disponibilidad:',error);}
+ }catch(error){
+  console.error('No se pudo consultar disponibilidad:',error);
+  grid.innerHTML='';
+  const message=document.createElement('p');
+  message.textContent='Por el momento no podemos verificar la disponibilidad de los vehículos. Inténtalo nuevamente en unos momentos.';
+  const retry=document.createElement('button');
+  retry.type='button';retry.className='vehicle-retry';retry.textContent='Volver a consultar';
+  retry.addEventListener('click',render);
+  grid.append(message,retry);
+  const noAvailability=document.getElementById('noVehicleAvailability');
+  if(noAvailability)noAvailability.hidden=true;
+  return;
+ }
  grid.innerHTML='';
  vehicles.forEach(v=>{
   const advanceHours=requiredAdvanceHours(v);
