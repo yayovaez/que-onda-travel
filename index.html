@@ -4525,6 +4525,12 @@ async function submitBookingRequest(event) {
  "Selecciona una ubicación de la lista o continúa escribiendo.":"Select a location from the list or keep typing.","No se pudieron mostrar las opciones. Continúa escribiendo o marca el punto en el mapa.":"We couldn’t display suggestions. Keep typing or mark the location on the map.","No se pudo actualizar la cotización:":"Could not update the quote:","Selecciona una sugerencia válida para el origen y el destino.":"Select a valid suggestion for both pickup and destination.","La distancia calculada está fuera del rango permitido. Revisa las ubicaciones.":"The calculated distance is outside the allowed range. Please check the locations.","Enviando tu recomendación...":"Sending your review...","El archivo supera el límite de 50 MB.":"The file exceeds the 50 MB limit.","¡Gracias! Recibimos tu recomendación. La revisaremos antes de publicarla.":"Thank you! We received your review. We’ll review it before publishing.","No pudimos enviar tu recomendación. Inténtalo de nuevo.":"We couldn’t submit your review. Please try again.",
  "RESUMEN DE TU VIAJE":"YOUR TRIP SUMMARY","Precio estimado":"Estimated price","Distancia de ida":"Outbound distance","Distancia total":"Total distance","Tarifa por km":"Rate per km","Tarifa aplicada":"Applied rate","Tarifa del vehículo":"Vehicle rate","Tipo de viaje":"Trip type","Redondo":"Round trip","Sencillo":"One-way","La tarifa se muestra en pesos mexicanos. El tipo de cambio USD no está disponible en este momento.":"The fare is shown in Mexican pesos. The USD exchange rate is currently unavailable."
  });
+ Object.assign(dictionaries.en,{
+ "Hotel California · Todos Santos":"Hotel California · Todos Santos","Un ícono colorido en el corazón del Pueblo Mágico":"A colourful landmark in the heart of this Magic Town","Art Walk · San José del Cabo":"Art Walk · San José del Cabo","Galerías, arte mexicano y calles llenas de vida":"Galleries, Mexican art and lively streets",
+ "Tu viaje por Los Cabos comienza aquí":"Your Los Cabos journey starts here","Reserva tu viaje redondo y ahorra":"Book a round trip and save","15% OFF":"15% OFF","¡Quiero mi aventura!":"Book my ride!","Opiniones de nuestros viajeros":"Guest reviews","Déjanos tu opinión":"Leave a review","Nombre completo":"Full name","Escribe tu opinión":"Write your review","Enviar opinión":"Submit review","Ver más":"See more","Ver menos":"See less",
+ "Hablemos por WhatsApp":"Chat with us on WhatsApp","Tu viaje comienza aquí":"Your journey starts here","Experiencias mexicanas · Transporte privado":"Mexican experiences · Private transportation","Los Cabos · Baja California Sur · México":"Los Cabos · Baja California Sur · Mexico",
+ "Por favor, selecciona una fecha válida.":"Please select a valid date.","Selecciona una hora.":"Please select a time.","La fecha debe ser futura.":"The date must be in the future.","No se pudo calcular la distancia.":"Could not calculate the distance.","Calculando…":"Calculating…","Buscando…":"Searching…","Cargando…":"Loading…","Enviar":"Submit","Cancelar":"Cancel","Cerrar":"Close"
+ });
  let sourceNodes=[],sourceAttrs=[];
  function init(){
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -4549,7 +4555,7 @@ async function submitBookingRequest(event) {
  function start(){
   init();
   const selector=document.getElementById('qotLanguage');
-  let saved='en';try{saved=localStorage.getItem('qot-language')||'en'}catch(e){}
+  let saved='en';try{saved=localStorage.getItem('qot-language')||'en'}catch(e){}if(!['en','es'].includes(saved))saved='en';
   if(selector){selector.value=saved;selector.addEventListener('change',()=>apply(selector.value));}
   apply(saved);
   const observer=new MutationObserver(records=>{
