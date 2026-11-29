@@ -3461,9 +3461,8 @@ html,body{
   <label class="qot-language" aria-label="Choose language">
     <span class="qot-language-label">IDIOMA</span>
     <select id="qotLanguage" aria-label="Change language" onchange="window.qotSetLanguage && window.qotSetLanguage(this.value)">
-      <option value="es">Español</option>
       <option value="en">English</option>
-      <option value="fr">Français</option>
+      <option value="es">Español</option>
     </select>
   </label>
 </header>
@@ -4514,6 +4513,18 @@ async function submitBookingRequest(event) {
  Object.assign(dictionaries.fr,{
   "Viaja con comodidad":"Voyagez confortablement","Nuestra Flota":"Notre flotte","Volkswagen · Negro":"Volkswagen · Noir","Volkswagen · Blanca":"Volkswagen · Blanc","Volkswagen · Negra":"Volkswagen · Noir","Hasta 4 pasajeros":"Jusqu’à 4 passagers","Hasta 5 pasajeros":"Jusqu’à 5 passagers","Hasta 6 pasajeros":"Jusqu’à 6 passagers","Desde $26 MXN / $1.40 USD por km":"À partir de 22 MXN / 1,18 USD par km","Desde $70 MXN / $3.76 USD por km":"À partir de 70 MXN / 3,76 USD par km","Desde $75 MXN / $4.03 USD por km":"À partir de 75 MXN / 4,03 USD par km","Ver detalles / View details":"Voir les détails","Ver detalles / View details ›":"Voir les détails ›"
  });
+ Object.assign(dictionaries.en,{
+ "QUÉ ONDA TRAVEL":"QUÉ ONDA TRAVEL","Encuentra tu transporte ideal":"Find your ideal ride","Tu viaje por Los Cabos comienza aquí":"Your Los Cabos journey starts here",
+ "Punto de partida":"Pickup location","Destino":"Destination","Fecha":"Date","Recogida":"Pickup time","Pasajeros":"Passengers","Tipo de viaje":"Trip type","1 pasajero":"1 passenger","2 pasajeros":"2 passengers","3 pasajeros":"3 passengers","4 pasajeros":"4 passengers","5 pasajeros":"5 passengers","6 pasajeros":"6 passengers","Sencillo":"One-way","Redondo":"Round trip","Buscar disponibilidad":"Check availability","RESULTADOS DE TU VIAJE":"YOUR TRIP RESULTS","Elige tu vehículo":"Choose your vehicle","Reserva tu viaje redondo y ahorra":"Book a round trip and save","IDA + REGRESO · ROUND TRIP":"OUTBOUND + RETURN · ROUND TRIP",
+ "Atención cercana, en tu idioma":"Friendly service in your language","Traslados cómodos, puntuales y privados":"Comfortable, punctual private transfers","Experiencias con auténtico sabor local":"Authentic local experiences","México en colores · Baja California Sur y más allá":"Mexico in colour · Baja California Sur and beyond","Un viaje con sabor a México":"A journey with the spirit of Mexico","Donde el desierto se encuentra con el mar":"Where the desert meets the sea","Yates, aguas azules y una vista panorámica del puerto":"Yachts, blue waters and panoramic harbour views","Aguas turquesa y paisajes inolvidables de La Paz":"Turquoise waters and unforgettable views in La Paz",
+ "Comida mexicana":"Mexican food","Tacos, sabores tradicionales y buenos momentos":"Tacos, traditional flavours and good times","Viaja con comodidad":"Travel in comfort","Nuestra Flota":"Our Fleet","Hasta 4 pasajeros":"Up to 4 passengers","Hasta 5 pasajeros":"Up to 5 passengers","Hasta 6 pasajeros":"Up to 6 passengers","Ver detalles / View details":"View details","TU AVENTURA EN LOS CABOS COMIENZA AQUÍ · RESERVA HOY":"YOUR LOS CABOS ADVENTURE STARTS HERE · BOOK TODAY","Reserva tu Traslado":"Book Your Transfer","Completa lo esencial y te contactaremos para confirmar.":"Fill in the details and we’ll contact you to confirm.",
+ "Nombre":"Name","Correo electrónico":"Email address","WhatsApp":"WhatsApp","Viaje":"Trip","Sencillo / One-way":"One-way","Redondo / Round-trip":"Round trip","Vehículo":"Vehicle","¿Dónde te recogemos?":"Where should we pick you up?","¿A dónde vas?":"Where are you going?","Calcular distancia y tarifa":"Calculate distance and fare","Escribe desde 2 letras para buscar. Si no aparece, puedes marcar el punto directamente en el mapa.":"Type at least 2 letters to search. If it doesn’t appear, you can mark the location directly on the map.",
+ "Ver mapa y ajustar ubicaciones":"View map and adjust locations","Opcional":"Optional","Ubicación y recorrido":"Locations and route","Elige una zona rápida o toca el mapa para marcar el punto exacto.":"Choose a quick area or tap the map to mark the exact location.","ACCESOS RÁPIDOS":"QUICK LOCATIONS","Costco · El Tezal":"Costco · El Tezal","Marina de Cabo":"Cabo Marina","Playa El Médano":"Medano Beach","Corredor hotelero":"Hotel Corridor","Centro San José":"San José Downtown","📍 Usar aeropuerto SJD como origen":"📍 Use SJD Airport as pickup","Ver ambos puntos":"View both locations","Aeropuerto SJD (punto fijo)":"SJD Airport (fixed location)",
+ "DETALLES DE TU SERVICIO":"YOUR SERVICE DETAILS","Una experiencia cómoda, clara y sin contratiempos.":"A comfortable, seamless experience from start to finish.","Para su comodidad, el pago del traslado se realiza en":"For your convenience, payment is made in","efectivo": "cash",", directamente con nuestro conductor, al momento de finalizar el servicio.":", directly to your driver at the end of your ride.","TRASLADOS AL AEROPUERTO SJD":"SJD AIRPORT TRANSFERS","Encuentro y descenso en el estacionamiento frente al aeropuerto.":"Pick-up and drop-off take place in the airport parking area.","Completa la distancia de tu recorrido para consultar una tarifa estimada.":"Enter your route distance to view an estimated fare.","¡Quiero mi aventura!":"Book my ride!","Tu aventura comienza aquí":"Your adventure starts here","Experiencias mexicanas · Transporte privado":"Mexican experiences · Private transportation","Los Cabos · Baja California Sur · México":"Los Cabos · Baja California Sur · Mexico","Hablemos por WhatsApp":"Chat with us on WhatsApp","Experiencias mexicanas con transporte privado":"Mexican experiences with private transportation",
+ "Lugar de recogida":"Pickup location","Tu nombre":"Your name","tucorreo@ejemplo.com":"you@example.com","Ej. Aeropuerto SJD, hotel o colonia":"e.g. SJD Airport, hotel or neighbourhood","Ej. Costco, Marina o nombre del hotel":"e.g. Costco, Marina or hotel name",
+ "Selecciona una ubicación de la lista o continúa escribiendo.":"Select a location from the list or keep typing.","No se pudieron mostrar las opciones. Continúa escribiendo o marca el punto en el mapa.":"We couldn’t display suggestions. Keep typing or mark the location on the map.","No se pudo actualizar la cotización:":"Could not update the quote:","Selecciona una sugerencia válida para el origen y el destino.":"Select a valid suggestion for both pickup and destination.","La distancia calculada está fuera del rango permitido. Revisa las ubicaciones.":"The calculated distance is outside the allowed range. Please check the locations.","Enviando tu recomendación...":"Sending your review...","El archivo supera el límite de 50 MB.":"The file exceeds the 50 MB limit.","¡Gracias! Recibimos tu recomendación. La revisaremos antes de publicarla.":"Thank you! We received your review. We’ll review it before publishing.","No pudimos enviar tu recomendación. Inténtalo de nuevo.":"We couldn’t submit your review. Please try again.",
+ "RESUMEN DE TU VIAJE":"YOUR TRIP SUMMARY","Precio estimado":"Estimated price","Distancia de ida":"Outbound distance","Distancia total":"Total distance","Tarifa por km":"Rate per km","Tarifa aplicada":"Applied rate","Tarifa del vehículo":"Vehicle rate","Tipo de viaje":"Trip type","Redondo":"Round trip","Sencillo":"One-way","La tarifa se muestra en pesos mexicanos. El tipo de cambio USD no está disponible en este momento.":"The fare is shown in Mexican pesos. The USD exchange rate is currently unavailable."
+ });
  let sourceNodes=[],sourceAttrs=[];
  function init(){
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -4524,21 +4535,38 @@ async function submitBookingRequest(event) {
  function apply(lang){
   const dict=dictionaries[lang]||{};
   document.documentElement.lang=lang;
+  document.title=lang==='en'?'Qué Onda Travel | Private Transportation in Los Cabos':'Qué Onda Travel | Transporte privado en Los Cabos';
+  const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=lang==='en'?'Private transportation, airport transfers and local experiences in Los Cabos.':'Transporte privado, traslados al aeropuerto y experiencias locales en Los Cabos.';
   sourceNodes.forEach(({node,text})=>{if(node.isConnected){const key=text.trim();if(key)node.nodeValue=text.replace(key,dict[key]||key);}});
   sourceAttrs.forEach(({el,attr,value})=>{if(el.isConnected){if(attr==='placeholder')el.setAttribute(attr,dict[value]||value);else el.textContent=dict[value]||value;}});
   const label=document.querySelector('.qot-language-label');
-  if(label)label.textContent=lang==='fr'?'LANGUE':lang==='en'?'LANGUAGE':'IDIOMA';
+  if(label)label.textContent=lang==='en'?'LANGUAGE':'IDIOMA';
   const menu=document.querySelector('.menu-dropdown summary');
-  if(menu)menu.setAttribute('aria-label',lang==='fr'?'Ouvrir le menu de navigation':lang==='en'?'Open navigation menu':'Abrir menú de navegación');
+  if(menu)menu.setAttribute('aria-label',lang==='en'?'Open navigation menu':'Abrir menú de navegación');
   try{localStorage.setItem('qot-language',lang)}catch(e){}
  }
  window.qotSetLanguage=apply;
  function start(){
   init();
   const selector=document.getElementById('qotLanguage');
-  let saved='es';try{saved=localStorage.getItem('qot-language')||'es'}catch(e){}
+  let saved='en';try{saved=localStorage.getItem('qot-language')||'en'}catch(e){}
   if(selector){selector.value=saved;selector.addEventListener('change',()=>apply(selector.value));}
   apply(saved);
+  const observer=new MutationObserver(records=>{
+   records.forEach(record=>{
+    record.addedNodes.forEach(root=>{
+     const nodes=[];
+     if(root.nodeType===Node.TEXT_NODE)nodes.push(root);
+     else if(root.nodeType===Node.ELEMENT_NODE){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))nodes.push(n);}
+     nodes.forEach(node=>{if(!sourceNodes.some(x=>x.node===node)){sourceNodes.push({node,text:node.nodeValue});const key=node.nodeValue.trim();if(key&&dictionaries[selector?.value||saved]?.[key])node.nodeValue=node.nodeValue.replace(key,dictionaries[selector?.value||saved][key]);}});
+     if(root.nodeType===Node.ELEMENT_NODE){
+      root.querySelectorAll?.('[placeholder]').forEach(el=>{const value=el.getAttribute('placeholder');if(!sourceAttrs.some(x=>x.el===el&&x.attr==='placeholder'))sourceAttrs.push({el,attr:'placeholder',value});const dict=dictionaries[selector?.value||saved]||{};if(dict[value])el.setAttribute('placeholder',dict[value]);});
+      root.querySelectorAll?.('option').forEach(el=>{if(el.id!=='qotLanguage'&&!sourceAttrs.some(x=>x.el===el&&x.attr==='text'))sourceAttrs.push({el,attr:'text',value:el.textContent});const dict=dictionaries[selector?.value||saved]||{};if(dict[el.textContent])el.textContent=dict[el.textContent];});
+     }
+    });
+   });
+  });
+  observer.observe(document.body,{childList:true,subtree:true});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
