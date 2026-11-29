@@ -192,6 +192,109 @@ footer strong{color:#fff5e7!important}
 .post-video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#e9e1d3;cursor:pointer}
 .post-video.video-preview-ready{background:#e9e1d3}
 .post-video.video-preview-error{background:#e9e1d3;object-fit:contain}
+
+/* OPINIONES · COLOR TROPICAL QUÉ ONDA */
+:root{
+ --qot-review-pink:#e83e8c;
+ --qot-review-turquoise:#20aeb0;
+ --qot-review-gold:#e4b94f;
+ --qot-review-green:#176b55;
+ --qot-review-coral:#f07858;
+}
+body{
+ background:
+  radial-gradient(ellipse at 8% 10%,rgba(232,62,140,.11),transparent 28%),
+  radial-gradient(ellipse at 92% 22%,rgba(32,174,176,.13),transparent 30%),
+  linear-gradient(145deg,#fff7eb 0%,#f7efe1 48%,#eaf5ef 100%)!important;
+}
+.hero{position:relative;padding:20px 12px 24px}
+.hero:before{
+ content:"";position:absolute;inset:0;z-index:-1;border-radius:28px;
+ background:linear-gradient(110deg,rgba(232,62,140,.10),rgba(228,185,79,.13) 48%,rgba(32,174,176,.12));
+}
+.kicker{color:#c72d78!important}
+h1 span{color:#e83e8c!important;text-shadow:0 5px 18px #e83e8c24}
+.feed-heading{
+ padding:17px 20px;border-radius:16px;
+ background:linear-gradient(105deg,#073b35,#087d79 58%,#176b55);
+ box-shadow:0 9px 22px rgba(7,59,53,.13);
+}
+.feed-heading h2{color:#fffaf2!important}
+.feed-heading p{color:#e5f5ed!important}
+.feed{gap:23px}
+.post{
+ position:relative;border:1px solid #e4c88e!important;border-radius:19px!important;
+ background:linear-gradient(155deg,#fffdf8 0%,#fff5e8 58%,#edf8f3 100%)!important;
+ box-shadow:0 12px 28px rgba(29,67,57,.11)!important;
+ transition:transform .22s ease,box-shadow .22s ease;
+}
+.post:before{
+ content:"";display:block;height:5px;
+ background:linear-gradient(90deg,#e83e8c 0%,#e4b94f 38%,#20aeb0 72%,#176b55 100%);
+}
+.post:hover{transform:translateY(-4px);box-shadow:0 17px 34px rgba(29,67,57,.16)!important}
+.post-head{background:linear-gradient(100deg,#fff0f5,#fff8e9 58%,#e9f7f2)!important}
+.avatar{
+ background:linear-gradient(135deg,#e83e8c,#20aeb0)!important;
+ border:2px solid #e4b94f!important;color:white!important;
+ box-shadow:0 3px 10px #e83e8c25;
+}
+.post-author{color:#123f3a}
+.post-location{color:#71817a!important}
+.post-media,.post-video{background:#e7eee8!important}
+.post-content{background:linear-gradient(145deg,rgba(255,255,255,.35),rgba(255,247,235,.72))}
+.post-stars{color:#d49b25!important;text-shadow:0 2px 8px #e4b94f55}
+.post-caption{color:#294640!important}
+.post-date{color:#9a8060!important}
+.empty-feed{
+ border:1px dashed #d49a56!important;border-radius:19px!important;
+ color:#315b52!important;
+ background:linear-gradient(120deg,#fff0f5,#fff7e5 50%,#e9f8f1)!important;
+ box-shadow:0 10px 25px #174c3d12;
+}
+.form-wrap{
+ position:relative;overflow:hidden;
+ border:1px solid #e2bd72!important;border-radius:24px!important;
+ background:
+  radial-gradient(circle at 100% 0%,rgba(32,174,176,.14),transparent 32%),
+  radial-gradient(circle at 0% 100%,rgba(232,62,140,.11),transparent 30%),
+  linear-gradient(145deg,#fffdf8,#fff2e5 62%,#eef8f2)!important;
+ box-shadow:0 16px 36px rgba(23,76,61,.13)!important;
+}
+.form-wrap:before{
+ content:"";position:absolute;left:0;top:0;width:100%;height:6px;
+ background:linear-gradient(90deg,#e83e8c,#e4b94f,#20aeb0,#176b55);
+}
+.form-wrap h2{color:#073b35!important}
+.form-intro{color:#617772!important}
+.rating-options span{
+ border:1px solid #d9b96f!important;background:#fffdf8!important;color:#b27e28!important;
+ transition:all .18s ease;
+}
+.rating-options label:nth-child(2) span{border-color:#efb1cb!important}
+.rating-options label:nth-child(3) span{border-color:#e8c27c!important}
+.rating-options label:nth-child(4) span{border-color:#9bd8d0!important}
+.rating-options label:nth-child(5) span{border-color:#85c6ad!important}
+.rating-options label:nth-child(6) span{border-color:#d6b0df!important}
+.rating-options input:checked+span{
+ background:linear-gradient(120deg,#e83e8c,#d92c7c)!important;
+ border-color:#e83e8c!important;color:white!important;
+ box-shadow:0 4px 13px #e83e8c38!important;
+}
+.submit{
+ background:linear-gradient(105deg,#e83e8c 0%,#d92c7c 48%,#087f79 100%)!important;
+ color:white!important;border:1px solid #fff5e7!important;
+ box-shadow:0 8px 20px rgba(217,44,124,.22)!important;
+}
+.submit:hover{filter:saturate(1.12) brightness(1.04);transform:translateY(-2px)}
+#reviewStatus{color:#087f79!important}
+@media(max-width:560px){
+ .hero{padding:13px 8px 19px}
+ .feed-heading{padding:15px 16px}
+ .post{border-radius:16px!important}
+ .form-wrap{border-radius:19px!important}
+}
+
 </style>
 </head>
 <body>
