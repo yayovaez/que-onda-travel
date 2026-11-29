@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 15% 0%,#fff 0,#fff8ed 42%,#f3eee4 100%);color:var(--ink);font-family:Arial,sans-serif}
-header{background:linear-gradient(112deg,#063f47 0%,#075b63 58%,#138181 100%);color:#fff;padding:22px 18px 24px;text-align:center;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
+header{background:linear-gradient(112deg,#063f47 0%,#075b63 58%,#138181 100%);color:#fff;padding:22px 18px 24px;text-align:center;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}.qot-language-control{position:absolute;z-index:3;right:18px;top:16px;display:flex;align-items:center;gap:7px}.qot-language-control label{color:#f7e8cd;font-size:10px;letter-spacing:1px;margin:0}.qot-language-control select{border:1px solid #d8bd88;border-radius:20px;background:#fffaf2;color:#075b63;padding:7px 10px;font-size:12px;font-weight:700}
 header:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff20;border-radius:50%;right:-75px;top:-145px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff06}
 .brand{font:italic 700 34px Georgia,serif;position:relative;z-index:1}.brand small{display:block;color:#ffb1ce;font:700 10px Arial,sans-serif;letter-spacing:6px;margin-top:5px}
 .header-note{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f7e8cd;margin-top:10px}
@@ -68,7 +68,7 @@ input:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px #075b6314}
 @media(max-width:560px){.trust-row{gap:13px 18px}.trust-row span{font-size:14px}.trust-row b{font-size:20px}.note{font-size:14px!important}}
 .note{text-align:center;color:#87938c;font-size:11px;line-height:1.5;margin-top:24px}
 [hidden]{display:none!important}
-@media(max-width:560px){main{margin:18px auto 38px}.panel{border-radius:20px;padding:21px 17px}.summary,.field-grid{grid-template-columns:1fr}.vehicle-grid{grid-template-columns:1fr}.vehicle{padding:13px}.vehicle img{height:175px}.progress{gap:5px}.progress-step{gap:5px;font-size:9px}.progress-step .number{width:24px;height:24px}.progress-line{max-width:24px}.header-note{font-size:10px;letter-spacing:1.4px}}
+@media(max-width:560px){.qot-language-control{top:8px;right:9px}.qot-language-control label{display:none}.qot-language-control select{padding:6px 8px;font-size:11px}header{padding-top:45px}main{margin:18px auto 38px}.panel{border-radius:20px;padding:21px 17px}.summary,.field-grid{grid-template-columns:1fr}.vehicle-grid{grid-template-columns:1fr}.vehicle{padding:13px}.vehicle img{height:175px}.progress{gap:5px}.progress-step{gap:5px;font-size:9px}.progress-step .number{width:24px;height:24px}.progress-line{max-width:24px}.header-note{font-size:10px;letter-spacing:1.4px}}
 .qot-price-before{display:block;color:#87938c;font-size:15px;font-weight:600;text-decoration:line-through;letter-spacing:0;margin-bottom:2px}.qot-price-now{display:block;color:var(--pink);font-size:27px;font-weight:900}.qot-price-discount{display:block;margin-top:5px;color:#087d68;font-size:11px;font-weight:800;letter-spacing:.1px}</style>
 
 <style id="qot-success-experience">
@@ -203,7 +203,7 @@ body.qot-payment-return #reservationForm.qot-success{margin-top:0!important}
 
 </head>
 <body>
-<header><div class="brand">Qué Onda<small>TRAVEL</small></div><div class="header-note">Private transportation · Los Cabos</div></header>
+<header><div class="qot-language-control"><label for="qotLanguage">LANGUAGE</label><select id="qotLanguage" aria-label="Change language"><option value="en">English</option><option value="es">Español</option></select></div><div class="brand">Qué Onda<small>TRAVEL</small></div><div class="header-note">Private transportation · Los Cabos</div></header>
 <main><section class="panel">
 <div class="eyebrow">UNA EXPERIENCIA A TU MEDIDA</div>
 <h1>Your journey starts here</h1>
@@ -459,6 +459,86 @@ if(mpReturn){
   }
  }).catch(err=>{console.error('Mercado Pago return verification:',err);const box=form.querySelector('.qot-celebration');if(box)box.innerHTML='<h2 class="qot-success-title">No pudimos verificar el pago</h2><p class="qot-success-copy">No se registró una reservación. Contacta a Qué Onda Travel para revisar el estado antes de volver a pagar.</p>';});
 }else{render();}
+})();
+</script>
+<script id="qot-bilingual">
+(function(){
+'use strict';
+const dict={
+"en":{
+"Tu reserva | Qué Onda Travel":"Your Booking | Qué Onda Travel",
+"Private transportation · Los Cabos":"Private transportation · Los Cabos",
+"UNA EXPERIENCIA A TU MEDIDA":"A RIDE TAILORED TO YOU",
+"Tu viaje por ":"Your journey through ",
+" merece comenzar de la mejor manera. Revisa tu itinerario, elige tu vehículo y nosotros nos encargamos del resto.":" deserves the best start. Review your itinerary, choose your vehicle, and we’ll take care of the rest.",
+"Progreso de reservación":"Booking progress","Tu viaje":"Your trip","Vehículo":"Vehicle","Tus datos":"Your details",
+"TU ITINERARIO":"YOUR ITINERARY","Desde":"From","Hasta":"To","Fecha y hora":"Date & time","Pasajeros / viaje":"Passengers / trip","Distancia aproximada":"Approximate distance","Tiempo estimado":"Estimated time",
+"ELIGE CÓMO VIAJAR":"CHOOSE YOUR RIDE","Encuentra tu vehículo ideal":"Choose the right vehicle for your trip","Consultando disponibilidad…":"Checking availability…",
+"En este momento no tenemos vehículos disponibles":"No vehicles are available at this time",
+"Lamentamos no poder confirmar un vehículo para el horario que has seleccionado. En Qué Onda Travel trabajamos con tiempos de reservación anticipada para preparar cada unidad, cuidar su limpieza y garantizar que recibas un servicio seguro, cómodo y de calidad. Te invitamos a seleccionar otro horario o realizar tu reservación con mayor anticipación. Será un placer acompañarte durante tu visita a Los Cabos.":"We’re sorry, but we can’t confirm a vehicle for your selected time. Qué Onda Travel requires advance notice to prepare each vehicle, ensure it is clean, and provide a safe, comfortable, high-quality service. Please choose another time or book further in advance. We’ll be delighted to accompany you during your visit to Los Cabos.",
+"ÚLTIMO PASO":"FINAL STEP","Hagámoslo realidad":"Let’s make it happen","Déjanos tus datos y nuestro equipo se pondrá en contacto contigo para dar seguimiento a tu viaje.":"Leave your details and our team will contact you to follow up on your trip.",
+"Nombre completo *":"Full name *","Correo electrónico *":"Email address *","Teléfono / WhatsApp *":"Phone / WhatsApp *","¿Cómo te gustaría pagar tu traslado?":"How would you like to pay for your ride?",
+"💵 Pagar al finalizar el viaje":"💵 Pay at the end of the ride","Realiza tu pago directamente con el conductor al concluir tu traslado.":"Pay your driver directly when your ride is complete.",
+"💳 Tarjeta":"💳 Card","Paga en línea de forma segura con Mercado Pago.":"Pay securely online with Mercado Pago.","Elige tu forma de pago para continuar con la solicitud.":"Choose your payment method to continue.",
+"Continuar con":"Continue with","Enviar solicitud de reservación":"Submit booking request",
+"Si eliges efectivo, tu solicitud llegará al panel de reservas y pagarás al finalizar el viaje. Si eliges tarjeta, pagarás de forma segura en Mercado Pago. Tu reservación se registrará únicamente después de confirmar el pago. La tarifa se calculará y validará antes de cobrar.":"If you choose cash, your request will be sent to our booking dashboard and you’ll pay at the end of the ride. If you choose card, you’ll pay securely through Mercado Pago. Your booking will only be registered after payment is confirmed. The fare will be calculated and validated before payment.",
+"Atención personalizada":"Personalized service","Transporte privado":"Private transportation","Servicio en Los Cabos":"Service in Los Cabos","Qué Onda Travel · Your journey, our pleasure":"Qué Onda Travel · Your journey, our pleasure",
+"Los datos del recorrido no son válidos. Regresa al inicio y vuelve a intentarlo.":"Your trip details are invalid. Please return to the home page and try again.",
+"Los datos del recorrido no son válidos. Regresa al inicio y vuelve a intentarlo.":"Your trip details are invalid. Please return to the home page and try again.",
+"La fecha y hora del viaje deben ser futuras en horario de Los Cabos. Regresa al inicio y selecciona otro horario.":"Your trip date and time must be in the future in Los Cabos time. Please return to the home page and choose another time.",
+"Tarifa estimada · Sujeta a confirmación":"Estimated fare · Subject to confirmation","Elegir este vehículo":"Choose this vehicle","Vehículo seleccionado":"Vehicle selected","No hay vehículos para mostrar.":"No vehicles to display.",
+"Error al procesar reservación:":"Error processing your booking:","No pudimos continuar. No se registró tu reservación. Revisa tus datos e inténtalo de nuevo.":"We couldn’t continue. Your booking was not submitted. Please check your details and try again.",
+"Verificando tu pago…":"Verifying your payment…","Estamos comprobando tu pago de forma segura. Por favor, no cierres esta página.":"We’re securely checking your payment. Please don’t close this page.",
+"No pudimos verificar el pago todavía":"We couldn’t verify your payment yet","No se registró una reservación. Contacta a Qué Onda Travel antes de volver a intentar el cobro.":"No booking was registered. Please contact Qué Onda Travel before attempting another payment.",
+"¡QUÉ EMOCIÓN, TU VIAJE COMIENZA AQUÍ!":"HOW EXCITING — YOUR JOURNEY STARTS HERE!","¡Ya estamos preparando tu aventura!":"We’re already getting your trip ready!","¡ALGO EXTRAORDINARIO ESTÁ POR COMENZAR!":"SOMETHING EXTRAORDINARY IS ABOUT TO BEGIN!","¡Tu pago se confirmó!":"Your payment is confirmed!","¡Bienvenidos a Los Cabos!":"Welcome to Los Cabos!","¡Bienvenido a Los Cabos!":"Welcome to Los Cabos!","Tu próxima aventura":"Your next adventure","Revisión del equipo":"Team review","Comprobaremos vehículo, horario y disponibilidad.":"We’ll check the vehicle, schedule, and availability.","Confirmación contigo":"Confirmation with you","Te contactaremos para cerrar los detalles.":"We’ll contact you to finalize the details.","Total pagado":"Total paid","Pago confirmado":"Payment confirmed","Solicitud recibida":"Request received","Pago completado · Mercado Pago":"Payment completed · Mercado Pago","Solicitud recibida · Efectivo al finalizar":"Request received · Cash at the end of the ride","Tu pago en efectivo":"Your cash payment","Pagarás directamente al conductor":"You’ll pay your driver directly","al finalizar el viaje":"at the end of the ride","El pago aún no está confirmado":"Your payment is not confirmed yet","No pudimos verificar el pago":"We couldn’t verify the payment","Volver al inicio":"Back to home",
+"Pasajeros":"Passengers","pasajeros":"passengers","min aprox.":"min approx.","km":"km","Redondo":"Round trip","Sencillo":"One-way"
+},
+"es":{}
+};
+const selector=document.getElementById('qotLanguage');
+const originals=new WeakMap();
+const attrOriginals=new WeakMap();
+let current='en',busy=false;
+function rememberText(node){if(!originals.has(node))originals.set(node,node.nodeValue);}
+function translateText(node){
+ if(!node||node.nodeType!==Node.TEXT_NODE)return;
+ rememberText(node);
+ const raw=originals.get(node),key=raw.trim(),translation=(dict[current]||{})[key];
+ if(translation!==undefined&&node.nodeValue!==translation){busy=true;node.nodeValue=raw.replace(key,translation);busy=false;}
+ else if(current==='es'&&node.nodeValue!==raw){busy=true;node.nodeValue=raw;busy=false;}
+}
+function rememberAttrs(el){
+ if(!attrOriginals.has(el)){
+  const vals={};['placeholder','title','aria-label'].forEach(a=>{if(el.hasAttribute(a))vals[a]=el.getAttribute(a);});
+  attrOriginals.set(el,vals);
+ }
+ const vals=attrOriginals.get(el),d=dict[current]||{};
+ Object.entries(vals).forEach(([a,v])=>{if(d[v])el.setAttribute(a,d[v]);else if(current==='es')el.setAttribute(a,v);});
+}
+function scan(root){
+ const nodes=[];
+ if(root.nodeType===Node.TEXT_NODE)nodes.push(root);
+ else if(root.nodeType===Node.ELEMENT_NODE){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))nodes.push(n);if(root.matches?.('input,textarea,button,select,label'))rememberAttrs(root);root.querySelectorAll?.('input,textarea,button,select,label').forEach(rememberAttrs);}
+ nodes.forEach(translateText);
+}
+function apply(lang){
+ current=lang==='es'?'es':'en';
+ document.documentElement.lang=current;
+ document.title=current==='en'?'Your Booking | Qué Onda Travel':'Tu reserva | Qué Onda Travel';
+ document.querySelectorAll('body *').forEach(el=>{if(el.childNodes.length===0)rememberAttrs(el);});
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))translateText(n);
+ document.querySelectorAll('input,textarea,button,select,label').forEach(rememberAttrs);
+ const lab=document.querySelector('.qot-language-control label');if(lab)lab.textContent=current==='en'?'LANGUAGE':'IDIOMA';
+ try{localStorage.setItem('qot-language',current)}catch(e){}
+}
+if(selector){
+ let saved='en';try{saved=localStorage.getItem('qot-language')||'en'}catch(e){}
+ selector.value=saved==='es'?'es':'en';
+ selector.addEventListener('change',()=>apply(selector.value));
+ apply(selector.value);
+}
+const observer=new MutationObserver(records=>{if(busy)return;records.forEach(r=>r.addedNodes.forEach(scan));});
+observer.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
