@@ -314,7 +314,7 @@ async function render(){
   const available=enough&&capacity&&!blocked.has(v.name);
   if(available)availableCount++;
   const card=document.createElement('article');card.className='vehicle';card.dataset.vehicle=v.name;
-  const img=v.image?document.createElement('img'):document.createElement('div');if(v.image){img.src=v.image;img.alt=v.label;}else{img.className='vehicle-placeholder';img.textContent='Hyundai Elantra · 2018';img.setAttribute('role','img');img.setAttribute('aria-label','Hyundai Elantra blanco con techo negro, 2018');}
+  const img=v.image?document.createElement('img'):document.createElement('div');if(v.image){img.src=v.image;img.alt=v.label;}else{img.className='vehicle-placeholder';img.textContent=v.label;img.setAttribute('role','img');img.setAttribute('aria-label',v.label);}
   const title=document.createElement('h3');title.textContent=v.label;
   const rate=document.createElement('div');rate.className='rate';rate.textContent=airportTransfer?'Tarifa fija de aeropuerto':'$'+v.rate+' MXN por km';
   const total=document.createElement('div');
