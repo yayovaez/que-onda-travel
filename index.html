@@ -5247,7 +5247,7 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
      if(chosen)return;
      chosen=true;
      if(e)e.preventDefault();
-     input.value=item.detail||item.name;
+     input.value=item.name||item.detail;
      input.dataset.locationName=item.name||item.detail||'';
      input.dataset.longitude=String(item.coords[0]);
      input.dataset.latitude=String(item.coords[1]);
