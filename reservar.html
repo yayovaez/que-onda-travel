@@ -286,7 +286,13 @@ const vehicles=[
 const grid=document.getElementById('vehicleGrid'),form=document.getElementById('reservationForm');
 let selected=null;
 let usdMxnRate=null;
-function fareLabel(amount){const mxn='
+function fareLabel(amount){
+ const mxn='$'+Number(amount).toLocaleString('es-MX')+' MXN';
+ return preferredLanguage==='en'&&usdMxnRate
+  ? '$'+(Number(amount)/usdMxnRate).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' USD <span style="font-size:12px;color:#71817c">(≈ '+mxn+')</span>'
+  : mxn;
+}
+const usdRatePromise=fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN').then(r=>{if(!r.ok)throw new Error('FX unavailable');return r.json();}).then(data=>{const rate=Number(data?.rates?.MXN);if(Number.isFinite(rate)&&rate>0)usdMxnRate=rate;}).catch(()=>{});
 function originalPrice(v){const base=airportTransfer?airportRates[v.name]:Math.max(80,trip.km*v.rate);return Math.round(base*multiplier);} function price(v){const before=originalPrice(v);return trip.trip==='Redondo'?Math.round(before*0.85):before;}
 function requiredAdvanceHours(v){if(v.name==='Atlas'||v.name==='Tiguan')return 4;return airportTransfer?2:0.75;}
 async function render(){
