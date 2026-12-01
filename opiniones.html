@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Opiniones y experiencias reales de viajeros con Qué Onda Travel en Los Cabos.">
-<title>Opiniones de viajeros | Qué Onda Travel</title>
+<meta name="description" content="Real guest reviews and travel experiences with Qué Onda Travel in Los Cabos.">
+<title>Guest Reviews | Qué Onda Travel</title>
 <style>
 :root{--pink:#ff3e9d;--pink2:#f01887;--lime:#b7ff4a;--black:#080708;--panel:#151015;--muted:#b9aeb7}
 *{box-sizing:border-box}
@@ -13,6 +13,10 @@ a{text-decoration:none;color:inherit}
 .site-header{padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #51223d;background:#0d090d}
 .brand{font:italic 32px Georgia,serif;color:#fff;line-height:1}
 .brand span{display:block;text-align:center;font:10px Arial,sans-serif;letter-spacing:7px;color:var(--pink);margin-top:5px}
+.language-control{display:flex;align-items:center;gap:8px;color:#ffb2d4;font-size:10px;font-weight:800;letter-spacing:1.2px}
+.language-control select{background:#171017;color:#fff;border:1px solid #9b3c70;border-radius:20px;padding:9px 12px;font-weight:700}
+.language-control option{background:#171017;color:#fff}
+@media(max-width:560px){.language-control{font-size:9px}.language-control select{padding:8px 10px}}
 nav{display:flex;gap:22px;flex-wrap:wrap;font-size:13px}
 nav a{color:#fff;text-shadow:0 0 9px #ff3e9d}
 nav a:hover{color:var(--lime)}
@@ -302,38 +306,39 @@ h1 span{color:#e83e8c!important;text-shadow:0 5px 18px #e83e8c24}
   <a class="brand" href="index.html">Qué Onda<span>TRAVEL</span></a>
   <nav aria-label="Navegación principal" class="nav-dropdown">
     <details class="menu-dropdown">
-      <summary aria-label="Abrir menú de navegación"><span class="menu-label">MENÚ</span><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <summary aria-label="Open navigation menu"><span class="menu-label" data-i18n="MENU">MENU</span><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></summary>
       <div class="menu-panel">
-        <a href="index.html">Inicio</a>
-        <a href="index.html#experiencias">Experiencias</a>
-        <a href="index.html#reservar">Reservar</a>
-        <a href="opiniones.html" aria-current="page">Opiniones</a>
-        <a href="index.html#contacto">Contacto</a>
+        <a href="index.html" data-i18n="Home">Home</a>
+        <a href="index.html#experiencias" data-i18n="Experiences">Experiences</a>
+        <a href="index.html#reservar" data-i18n="Book now">Book now</a>
+        <a href="opiniones.html" aria-current="page" data-i18n="Reviews">Reviews</a>
+        <a href="index.html#contacto" data-i18n="Contact">Contact</a>
       </div>
     </details>
   </nav>
+  <label class="language-control"><span id="languageLabel">LANGUAGE</span><select id="qotLanguage" aria-label="Change language"><option value="en">English</option><option value="es">Español</option></select></label>
 </header>
 <main>
   <section class="hero">
-    <div class="kicker">VIAJEROS REALES · EXPERIENCIAS REALES</div>
-    <h1>La comunidad <span>Qué Onda</span></h1>
-    <p class="intro">Momentos, recomendaciones y recuerdos compartidos por quienes ya descubrieron Los Cabos con nosotros. ¡Tu experiencia también puede estar aquí!</p>
+    <div class="kicker" data-i18n="kicker">REAL TRAVELLERS · REAL EXPERIENCES</div>
+    <h1 data-i18n="headline">The <span>Qué Onda</span> Community</h1>
+    <p class="intro" data-i18n="intro">Moments, recommendations and memories shared by travellers who have discovered Los Cabos with us. Your experience can be here too!</p>
   </section>
   <div class="feed-heading">
-    <h2>Experiencias de nuestra comunidad</h2>
-    <p>Un vistazo al estilo de un feed social · Fotos, videos y recomendaciones</p>
+    <h2 data-i18n="feedTitle">Community experiences</h2>
+    <p data-i18n="feedSubtitle">A social-style feed · Photos, videos and recommendations</p>
   </div>
   <section id="approvedReviews" class="feed" aria-live="polite">
-    <div class="empty-feed">Todavía no hay publicaciones aprobadas.<br>¡Sé de los primeros en compartir tu experiencia!</div>
+    <div class="empty-feed" data-i18n="emptyFeed">There are no approved posts yet.<br>Be one of the first to share your experience!</div>
   </section>
   <section class="form-wrap">
-    <h2>Comparte tu momento</h2>
-    <p class="form-intro">Sube una foto o video de tu viaje, califica nuestro servicio y cuéntale a la comunidad cómo fue tu experiencia.</p>
+    <h2 data-i18n="shareTitle">Share your moment</h2>
+    <p class="form-intro" data-i18n="formIntro">Upload a photo or video from your trip, rate our service and tell the community about your experience.</p>
     <form id="reviewForm">
-      <label for="reviewName">Tu nombre</label>
-      <input type="text" id="reviewName" name="customer_name" maxlength="80" required placeholder="¿Cómo te llamas?">
+      <label for="reviewName" data-i18n="yourName">Your name</label>
+      <input type="text" id="reviewName" name="customer_name" maxlength="80" required placeholder="What is your name?" data-i18n-placeholder="emptyName">
       <fieldset class="rating-field">
-        <legend>Tu calificación</legend>
+        <legend data-i18n="rating">Your rating</legend>
         <div class="rating-options">
           <label><input type="radio" name="rating" value="0" required><span>0</span></label>
           <label><input type="radio" name="rating" value="1"><span>★</span></label>
@@ -343,18 +348,18 @@ h1 span{color:#e83e8c!important;text-shadow:0 5px 18px #e83e8c24}
           <label><input type="radio" name="rating" value="5"><span>★★★★★</span></label>
         </div>
       </fieldset>
-      <label for="reviewText">Cuéntanos tu experiencia</label>
-      <textarea id="reviewText" name="review_text" minlength="10" maxlength="2000" rows="4" required placeholder="¿Qué fue lo que más disfrutaste de tu viaje?"></textarea>
-      <label for="reviewMedia">Foto o video (opcional)</label>
+      <label for="reviewText" data-i18n="tellUs">Tell us about your experience</label>
+      <textarea id="reviewText" name="review_text" minlength="10" maxlength="2000" rows="4" required placeholder="What did you enjoy most about your trip?" data-i18n-placeholder="emptyReview"></textarea>
+      <label for="reviewMedia" data-i18n="mediaLabel">Photo or video (optional)</label>
       <input id="reviewMedia" name="media" type="file" accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm">
-      <small class="note">Máximo 50 MB. Revisaremos tu publicación antes de mostrarla en la página.</small>
-      <label class="consent"><input type="checkbox" id="reviewConsent" required> Autorizo que mi recomendación y archivo se publiquen en esta página si son aprobados.</label>
-      <button class="submit" type="submit">PUBLICAR MI EXPERIENCIA</button>
+      <small class="note" data-i18n="note">Maximum 50 MB. We will review your post before publishing it.</small>
+      <label class="consent"><input type="checkbox" id="reviewConsent" required> <span data-i18n="consent">I authorize my review and file to be published on this page if approved.</span></label>
+      <button class="submit" type="submit" data-i18n="submit">SHARE MY EXPERIENCE</button>
       <p id="reviewStatus" role="status" aria-live="polite"></p>
     </form>
   </section>
 </main>
-<footer><strong>Qué Onda Travel</strong><p>Mexican Experiences · Private Transportation · Los Cabos</p></footer>
+<footer><strong>Qué Onda Travel</strong><p data-i18n="footer">Mexican Experiences · Private Transportation · Los Cabos</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
@@ -365,15 +370,70 @@ h1 span{color:#e83e8c!important;text-shadow:0 5px 18px #e83e8c24}
   const status = document.getElementById("reviewStatus");
   const list = document.getElementById("approvedReviews");
   const endpoint = SUPABASE_URL + "/functions/v1/approved-reviews";
+  const translations = {
+    en: {
+      MENU:"MENU",Home:"Home",Experiences:"Experiences","Book now":"Book now",Reviews:"Reviews",Contact:"Contact",
+      kicker:"REAL TRAVELLERS · REAL EXPERIENCES",headline:"The <span>Qué Onda</span> Community",intro:"Moments, recommendations and memories shared by travellers who have discovered Los Cabos with us. Your experience can be here too!",
+      feedTitle:"Community experiences",feedSubtitle:"A social-style feed · Photos, videos and recommendations",emptyFeed:"There are no approved posts yet.<br>Be one of the first to share your experience!",
+      shareTitle:"Share your moment",formIntro:"Upload a photo or video from your trip, rate our service and tell the community about your experience.",
+      yourName:"Your name",rating:"Your rating",tellUs:"Tell us about your experience",mediaLabel:"Photo or video (optional)",
+      note:"Maximum 50 MB. We will review your post before publishing it.",consent:"I authorize my review and file to be published on this page if approved.",
+      submit:"SHARE MY EXPERIENCE",footer:"Mexican Experiences · Private Transportation · Los Cabos",
+      emptyStars:"0 stars",verified:"Experience verified by our team",emptyName:"What is your name?",emptyReview:"What did you enjoy most about your trip?",
+      loading:"Loading reviews…",loadError:"We couldn't load posts right now. Please try again later.",
+      sending:"Submitting your experience…",fileError:"The file exceeds the 50 MB limit.",
+      thanks:"Thank you! We received your experience. We will review it before publishing.",
+      submitError:"We couldn't submit your experience. Please try again.",photoAlt:"A memory shared by"
+    },
+    es: {
+      MENU:"MENÚ",Home:"Inicio",Experiences:"Experiencias","Book now":"Reservar",Reviews:"Opiniones",Contact:"Contacto",
+      kicker:"VIAJEROS REALES · EXPERIENCIAS REALES",headline:"La comunidad <span>Qué Onda</span>",intro:"Momentos, recomendaciones y recuerdos compartidos por quienes ya descubrieron Los Cabos con nosotros. ¡Tu experiencia también puede estar aquí!",
+      feedTitle:"Experiencias de nuestra comunidad",feedSubtitle:"Un vistazo al estilo de un feed social · Fotos, videos y recomendaciones",emptyFeed:"Todavía no hay publicaciones aprobadas.<br>¡Sé de los primeros en compartir tu experiencia!",
+      shareTitle:"Comparte tu momento",formIntro:"Sube una foto o video de tu viaje, califica nuestro servicio y cuéntale a la comunidad cómo fue tu experiencia.",
+      yourName:"Tu nombre",rating:"Tu calificación",tellUs:"Cuéntanos tu experiencia",mediaLabel:"Foto o video (opcional)",
+      note:"Máximo 50 MB. Revisaremos tu publicación antes de mostrarla en la página.",consent:"Autorizo que mi recomendación y archivo se publiquen en esta página si son aprobados.",
+      submit:"PUBLICAR MI EXPERIENCIA",footer:"Experiencias mexicanas · Transporte privado · Los Cabos",
+      emptyStars:"0 estrellas",verified:"Experiencia verificada por nuestro equipo",emptyName:"¿Cómo te llamas?",emptyReview:"¿Qué fue lo que más disfrutaste de tu viaje?",
+      loading:"Cargando opiniones…",loadError:"No pudimos cargar las publicaciones en este momento. Intenta de nuevo más tarde.",
+      sending:"Enviando tu experiencia…",fileError:"El archivo supera el límite de 50 MB.",
+      thanks:"¡Gracias! Recibimos tu experiencia. La revisaremos antes de publicarla.",
+      submitError:"No pudimos enviar tu experiencia. Inténtalo de nuevo.",photoAlt:"Recuerdo compartido por"
+    }
+  };
+  let currentLanguage="en";
+  const t=key=>(translations[currentLanguage]||translations.en)[key]||translations.en[key]||key;
+  let approvedReviews=[];
+  function renderApprovedReviews(){}
+  function applyLanguage(language){
+    currentLanguage=language==="es"?"es":"en";
+    document.documentElement.lang=currentLanguage;
+    document.title=currentLanguage==="en"?"Guest Reviews | Qué Onda Travel":"Opiniones de viajeros | Qué Onda Travel";
+    const description=document.querySelector('meta[name="description"]');
+    if(description)description.content=currentLanguage==="en"?"Real guest reviews and travel experiences with Qué Onda Travel in Los Cabos.":"Opiniones y experiencias reales de viajeros con Qué Onda Travel en Los Cabos.";
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+      const key=el.dataset.i18n,value=t(key);
+      if(key==="emptyFeed"||key==="headline")el.innerHTML=value;else el.textContent=value;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.setAttribute("placeholder",t(el.dataset.i18nPlaceholder)));
+    document.getElementById("languageLabel").textContent=currentLanguage==="en"?"LANGUAGE":"IDIOMA";
+    document.getElementById("qotLanguage").value=currentLanguage;
+    document.querySelector(".menu-dropdown summary").setAttribute("aria-label",currentLanguage==="en"?"Open navigation menu":"Abrir menú de navegación");
+    try{localStorage.setItem("qot-language",currentLanguage);}catch(_){}
+    if(list.dataset.loaded==="true")renderApprovedReviews();
+  }
+  const selector=document.getElementById("qotLanguage");
+  let savedLanguage="en";
+  try{savedLanguage=localStorage.getItem("qot-language")||"en";}catch(_){}
+  applyLanguage(savedLanguage);
+  selector.addEventListener("change",()=>applyLanguage(selector.value));
 
-  async function loadApprovedReviews() {
-    try {
-      const response = await fetch(endpoint, { headers: { apikey: SUPABASE_KEY } });
-      if (!response.ok) throw new Error("No se pudieron cargar las opiniones.");
-      const payload = await response.json();
-      if (!payload.reviews || !payload.reviews.length) return;
+  function renderApprovedReviews() {
+      if (!approvedReviews.length) {
+        list.innerHTML='<div class="empty-feed">'+t("emptyFeed")+'</div>';
+        return;
+      }
       list.innerHTML = "";
-      payload.reviews.forEach(review => {
+      approvedReviews.forEach(review => {
         const card = document.createElement("article");
         card.className = "post";
         const head = document.createElement("div");
@@ -419,27 +479,37 @@ h1 span{color:#e83e8c!important;text-shadow:0 5px 18px #e83e8c24}
             }, { once: true });
             media.addEventListener("error", () => media.classList.add("video-preview-error"), { once: true });
           }
-          else { media.alt = "Recuerdo compartido por " + review.customer_name; media.loading = "lazy"; }
+          else { media.alt = t("photoAlt") + " " + review.customer_name; media.loading = "lazy"; }
           card.append(media);
         }
         const content = document.createElement("div");
         content.className = "post-content";
         const stars = document.createElement("div");
         stars.className = "post-stars";
-        stars.textContent = review.rating ? "★".repeat(review.rating) : "0 estrellas";
+        stars.textContent = review.rating ? "★".repeat(review.rating) : t("emptyStars");
         const caption = document.createElement("p");
         caption.className = "post-caption";
         caption.textContent = review.review_text;
         const date = document.createElement("div");
         date.className = "post-date";
-        date.textContent = "Experiencia verificada por nuestro equipo";
+        date.textContent = t("verified");
         content.append(stars, caption, date);
         card.append(content);
         list.append(card);
       });
+  }
+  async function loadApprovedReviews() {
+    list.innerHTML='<div class="empty-feed">'+t("loading")+'</div>';
+    try {
+      const response = await fetch(endpoint, { headers: { apikey: SUPABASE_KEY } });
+      if (!response.ok) throw new Error("Unable to load reviews");
+      const payload = await response.json();
+      approvedReviews=payload.reviews||[];
+      list.dataset.loaded="true";
+      renderApprovedReviews();
     } catch (error) {
       console.warn(error);
-      list.innerHTML = '<div class="empty-feed">No pudimos cargar las publicaciones en este momento. Intenta de nuevo más tarde.</div>';
+      list.innerHTML='<div class="empty-feed">'+t("loadError")+'</div>';
     }
   }
 
@@ -448,13 +518,13 @@ h1 span{color:#e83e8c!important;text-shadow:0 5px 18px #e83e8c24}
     if (!form.reportValidity()) return;
     const submit = form.querySelector("button[type=submit]");
     submit.disabled = true;
-    status.textContent = "Enviando tu experiencia...";
+    status.textContent = t("sending");
     try {
       const data = new FormData(form);
       const file = document.getElementById("reviewMedia").files[0];
       let mediaPath = null, mediaType = null;
       if (file) {
-        if (file.size > 50 * 1024 * 1024) throw new Error("El archivo supera el límite de 50 MB.");
+        if (file.size > 50 * 1024 * 1024) throw new Error(t("fileError"));
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
         mediaPath = crypto.randomUUID() + "/" + safeName;
         mediaType = file.type.startsWith("video/") ? "video" : "image";
@@ -470,10 +540,10 @@ h1 span{color:#e83e8c!important;text-shadow:0 5px 18px #e83e8c24}
       });
       if (error) throw error;
       form.reset();
-      status.textContent = "¡Gracias! Recibimos tu experiencia. La revisaremos antes de publicarla.";
+      status.textContent = t("thanks");
     } catch (error) {
       console.error(error);
-      status.textContent = error.message || "No pudimos enviar tu experiencia. Inténtalo de nuevo.";
+      status.textContent = error.message || t("submitError");
     } finally { submit.disabled = false; }
   });
   loadApprovedReviews();
