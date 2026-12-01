@@ -5463,11 +5463,11 @@ window.qotCaboLocalDateTime = function (date) {
     return airportPattern.test(pickup) || airportPattern.test(destination);
   }
   function updateAirportNote() { if (airportNote) airportNote.hidden = !isAirportTransfer(); }
-  function requiredAdvanceHours() { return isAirportTransfer() ? 2 : (vehicleSelect.value === 'Jetta' ? 0.75 : 2); }
+  function requiredAdvanceHours() { return vehicleSelect.value === 'Jetta' ? (isAirportTransfer() ? 2 : 0.75) : 4; }
 
   updateVehicleNotice = function () {
     const hours = requiredAdvanceHours();
-    if (isAirportTransfer()) vehicleNotice.textContent = 'Los traslados al aeropuerto requieren mínimo 2 horas de anticipación.';
+    if (isAirportTransfer() && vehicleSelect.value === 'Jetta') vehicleNotice.textContent = 'Los traslados al aeropuerto en Jetta requieren mínimo 2 horas de anticipación.';
     else if (vehicleSelect.value === 'Jetta') vehicleNotice.textContent = 'El Jetta está sujeto a disponibilidad; no tiene un margen de espera automático entre viajes.';
     else vehicleNotice.textContent = 'Este vehículo requiere reservarse con mínimo ' + hours + ' horas de anticipación.';
     updateAirportNote();
