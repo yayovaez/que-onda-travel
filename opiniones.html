@@ -402,6 +402,7 @@ h1 span{color:#e83e8c!important;text-shadow:0 5px 18px #e83e8c24}
   };
   let currentLanguage="en";
   const t=key=>(translations[currentLanguage]||translations.en)[key]||translations.en[key]||key;
+  function setReviewStatus(key){status.dataset.i18n=key;status.textContent=t(key);}
   let approvedReviews=[];
   function renderApprovedReviews(){}
   function applyLanguage(language){
@@ -419,6 +420,7 @@ h1 span{color:#e83e8c!important;text-shadow:0 5px 18px #e83e8c24}
     document.getElementById("qotLanguage").value=currentLanguage;
     document.querySelector(".menu-dropdown summary").setAttribute("aria-label",currentLanguage==="en"?"Open navigation menu":"Abrir menú de navegación");
     try{localStorage.setItem("qot-language",currentLanguage);}catch(_){}
+    if(status.dataset.i18n)status.textContent=t(status.dataset.i18n);
     if(list.dataset.loaded==="true")renderApprovedReviews();
   }
   const selector=document.getElementById("qotLanguage");
@@ -518,7 +520,7 @@ h1 span{color:#e83e8c!important;text-shadow:0 5px 18px #e83e8c24}
     if (!form.reportValidity()) return;
     const submit = form.querySelector("button[type=submit]");
     submit.disabled = true;
-    status.textContent = t("sending");
+    setReviewStatus("sending");
     try {
       const data = new FormData(form);
       const file = document.getElementById("reviewMedia").files[0];
@@ -540,10 +542,10 @@ h1 span{color:#e83e8c!important;text-shadow:0 5px 18px #e83e8c24}
       });
       if (error) throw error;
       form.reset();
-      status.textContent = t("thanks");
+      setReviewStatus("thanks");
     } catch (error) {
       console.error(error);
-      status.textContent = error.message || t("submitError");
+      setReviewStatus(error.message === t("fileError") ? "fileError" : "submitError");
     } finally { submit.disabled = false; }
   });
   loadApprovedReviews();
