@@ -250,7 +250,7 @@ body.qot-payment-return #reservationForm.qot-success{margin-top:0!important}
 <script>
 (function(){
 'use strict';
-const preferredLanguage=(function(){try{return localStorage.getItem('qot-language')==='en'?'en':'es';}catch(_){return 'es';}})();
+function getPreferredLanguage(){try{return localStorage.getItem('qot-language')==='en'?'en':'es';}catch(_){return 'es';}}
 const params=new URLSearchParams(location.search);
 const get=k=>params.get(k)||'';
 const required=['pickup','destination','pickupLng','pickupLat','destinationLng','destinationLat','date','time','passengers','trip','km'];
@@ -288,7 +288,7 @@ let selected=null;
 let usdMxnRate=null;
 function fareLabel(amount){
  const mxn='$'+Number(amount).toLocaleString('es-MX')+' MXN';
- return preferredLanguage==='en'&&usdMxnRate
+ return getPreferredLanguage()==='en'&&usdMxnRate
   ? '$'+(Number(amount)/usdMxnRate).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' USD <span style="font-size:12px;color:#71817c">(≈ '+mxn+')</span>'
   : mxn;
 }
@@ -422,7 +422,7 @@ form.addEventListener('submit',async function(event){
  }
  try{
   if(paymentMethod==='cash'){
-   const cashPayload={...payload,preferred_language:preferredLanguage,payment_method:'cash',estimated_total_mxn:price(selected),status:'pending'};
+   const cashPayload={...payload,preferred_language:getPreferredLanguage(),payment_method:'cash',estimated_total_mxn:price(selected),status:'pending'};
    const {error}=await client.from('booking_requests').insert(cashPayload);
    if(error)throw error;
    showConfirmation(false,price(selected));
