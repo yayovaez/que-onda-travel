@@ -5443,7 +5443,7 @@ window.qotCaboLocalDateTime = function (date) {
 
 (function () {
   'use strict';
-  const airportRates = { Jetta: 980, Atlas: 1499, Tiguan: 1800 };
+  const airportRates = { Jetta: 980, Atlas: 1499, Tiguan: 1250 };
   const airportPattern = /\b(aeropuerto|airport|sjd)\b/i;
   function caboLocalDateTime(date) {
     const parts = new Intl.DateTimeFormat('en-CA', {
@@ -5502,7 +5502,7 @@ window.qotCaboLocalDateTime = function (date) {
     const oneWayFare = airportTransfer ? airportRates[selectedVehicle.value] : localFare;
     const totalKm = distance * multiplier;
     const total = Math.round(oneWayFare * multiplier);
-     const airportUsd = airportTransfer && selectedVehicle.value === 'Jetta' ? 58 * multiplier : null;
+     const airportUsd = airportTransfer ? (selectedVehicle.value === 'Jetta' ? 58 * multiplier : selectedVehicle.value === 'Tiguan' ? 64 * multiplier : null) : null;
     const fareLabel = airportTransfer ? 'Tarifa fija de aeropuerto' : (distance * rate < 80 ? 'Tarifa mínima local' : 'Tarifa por kilómetro');
     const airportUsdLabel = airportUsd ? ' · $' + airportUsd.toLocaleString('en-US') + ' USD' : '';
     const rateLabel = airportTransfer ? 'Tarifa fija de aeropuerto' : '$' + rate.toLocaleString('es-MX') + ' MXN por km';
