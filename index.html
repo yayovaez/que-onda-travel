@@ -4364,6 +4364,7 @@ async function submitBookingRequest(event) {
       travel_time: data.get('time'),
       passengers: Number(data.get('passengers')),
       estimated_total_mxn: quote.total,
+      preferred_language: (localStorage.getItem('qot-language') === 'en' ? 'en' : 'es'),
       status: 'pending'
     });
     if (error) throw error;
