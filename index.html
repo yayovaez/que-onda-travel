@@ -5423,10 +5423,10 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
 <script id="qot-booking-functional-fixes">
 
 var usdMxnRate = null;
-fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN')
+fetch('https://hubfiscal.mx/api/v1/public/fx/today')
   .then(response => { if (!response.ok) throw new Error('Exchange rate unavailable'); return response.json(); })
   .then(data => {
-    const marketRate = Number(data?.rates?.MXN);
+    const marketRate = Number(data?.rate);
     if (Number.isFinite(marketRate) && marketRate > 1) {
       usdMxnRate = marketRate - 1;
       if (typeof getQuote === 'function') getQuote();
