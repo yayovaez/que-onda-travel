@@ -469,7 +469,25 @@ if(mpReturn){
    box.innerHTML='<h2 class="qot-success-title">El pago aún no está confirmado</h2><p class="qot-success-copy">'+safeReturn(data.message||'Mercado Pago todavía no confirma el pago. Tu reservación no se ha registrado.')+'</p><p class="qot-success-copy">Si realizaste el pago, espera un momento y contacta a nuestro equipo para verificarlo antes de intentar nuevamente.</p>';
   }
  }).catch(err=>{console.error('Mercado Pago return verification:',err);const box=form.querySelector('.qot-celebration');if(box)box.innerHTML='<h2 class="qot-success-title">No pudimos verificar el pago</h2><p class="qot-success-copy">No se registró una reservación. Contacta a Qué Onda Travel para revisar el estado antes de volver a pagar.</p>';});
-}else{render();usdRatePromise.then(()=>{if(usdMxnRate&&!selected)render();});}
+}else{
+ render();
+ usdRatePromise.then(()=>{
+  if(!usdMxnRate)return;
+  document.querySelectorAll('#vehicleGrid .vehicle').forEach(card=>{
+   const vehicle=vehicles.find(item=>item.name===card.dataset.vehicle);
+   const priceNode=card.querySelector('.price');
+   if(!vehicle||!priceNode)return;
+   if(trip.trip==='Redondo'){
+    const before=priceNode.querySelector('.qot-price-before');
+    const now=priceNode.querySelector('.qot-price-now');
+    if(before)before.innerHTML=fareLabel(originalPrice(vehicle));
+    if(now)now.innerHTML=fareLabel(price(vehicle));
+   }else{
+    priceNode.innerHTML=fareLabel(price(vehicle));
+   }
+  });
+ });
+}
 })();
 </script>
 <script id="qot-bilingual">
