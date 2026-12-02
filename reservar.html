@@ -429,7 +429,7 @@ form.addEventListener('submit',async function(event){
    return;
   }
 
-  const {data:checkout,error:checkoutError}=await client.functions.invoke('mercadopago-checkout',{body:{action:'create',...payload,preferred_language:preferredLanguage,return_url:location.href}});
+  const {data:checkout,error:checkoutError}=await client.functions.invoke('mercadopago-checkout',{body:{action:'create',...payload,preferred_language:getPreferredLanguage(),return_url:location.href}});
   if(checkoutError||!checkout?.checkout_url)throw checkoutError||new Error(checkout?.error||'No se pudo iniciar Mercado Pago');
   status.textContent='Abriendo el pago seguro de Mercado Pago…';
   window.location.assign(checkout.checkout_url);
