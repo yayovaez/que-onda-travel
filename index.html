@@ -3905,17 +3905,7 @@ function renderMapboxSuggestions(container, kind, features) {
     option.append(title, detail);
     option.addEventListener('click', async () => {
       option.disabled = true;
-      let selected = feature;
-      if (feature.place_id) {
-        try {
-          mapboxRouteStatus.textContent = 'Obteniendo ubicación exacta…';
-          selected = await callMapboxProxy({ action: 'googleDetails', place_id: feature.place_id });
-        } catch (error) {
-          option.disabled = false;
-          mapboxRouteStatus.textContent = error.message || 'No pudimos ubicar ese lugar. Prueba otra sugerencia.';
-          return;
-        }
-      }
+      const selected = feature;
       const [longitude, latitude] = selected.center || [];
       if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) {
         option.disabled = false;
