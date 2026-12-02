@@ -46,8 +46,10 @@ else{
 }
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(!pending||!form.reportValidity())return;
- const target=new Date(pending.date+'T'+pending.time+':00');
- const minHours=pending.vehicle==='Jetta'?0:4;
+ const target=new Date(pending.date+'T'+pending.time+':00-07:00');
+ const airportPattern=/\\b(aeropuerto|airport|sjd)\\b/i;
+ const airportTransfer=airportPattern.test(String(pending.pickupText||''))||airportPattern.test(String(pending.destinationText||''));
+ const minHours=pending.vehicle==='Atlas'||pending.vehicle==='Tiguan'?4:airportTransfer?2:0.75;
  if(target.getTime()<Date.now()+minHours*3600000){status.textContent='Este vehículo requiere '+minHours+' horas de anticipación. Vuelve al buscador y elige otro horario.';return;}
  button.disabled=true;status.textContent='Enviando tu solicitud…';
  try{
