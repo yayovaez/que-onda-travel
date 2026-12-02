@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073f47">
+<title>Thank You | Qué Onda Travel</title>
+<style>
+:root{--teal:#075b63;--deep:#073b43;--pink:#df287d;--gold:#d8bd88;--cream:#fffaf2;--ink:#24494b;--muted:#71817c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#fff 0,#fff8ed 42%,#f3eee4 100%);color:var(--ink);font-family:Arial,sans-serif}
+header{background:linear-gradient(112deg,#063f47 0%,#075b63 58%,#138181 100%);color:#fff;padding:28px 18px 25px;text-align:center;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff20;border-radius:50%;right:-75px;top:-145px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff06}
+.brand{font:italic 700 38px Georgia,serif;position:relative;z-index:1}.brand small{display:block;color:#ffb1ce;font:700 10px Arial,sans-serif;letter-spacing:6px;margin-top:5px}
+.header-note{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f7e8cd;margin-top:12px;position:relative;z-index:1}
+main{width:min(760px,calc(100% - 28px));margin:30px auto 56px}
+.panel{background:rgba(255,250,242,.97);border:1px solid #e4d3b2;border-radius:26px;padding:clamp(20px,5vw,42px);box-shadow:0 18px 50px #173b4312;text-align:center}
+.kicker{color:#c62e79;font-size:11px;font-weight:800;letter-spacing:3px}
+.hero{width:100%;height:clamp(190px,42vw,310px);object-fit:cover;object-position:center 68%;border-radius:18px;margin:20px 0 24px}
+.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #a7d8c6;background:#e8f8ef;color:#16734f;border-radius:99px;padding:11px 17px;font-weight:800;font-size:13px;line-height:1.45}
+.pill i{width:9px;height:9px;border-radius:50%;background:#24a66d;box-shadow:0 0 0 4px #24a66d20;flex:0 0 auto}
+h1{font:700 clamp(34px,7vw,54px)/1.08 Georgia,serif;color:var(--deep);margin:24px auto 14px}
+.copy{font-size:clamp(16px,2.5vw,19px);line-height:1.7;color:#6f817c;max-width:600px;margin:0 auto 22px}
+.next{margin:24px auto 22px;padding:19px;border:1px solid #e7d9c1;border-radius:18px;background:rgba(255,255,255,.8);text-align:left;max-width:590px}
+.next h2{font:700 20px Georgia,serif;color:#174f53;margin:0 0 9px}
+.next p{margin:0;color:#61766f;line-height:1.7;font-size:14px}
+.cta{display:inline-block;margin:8px auto 4px;padding:14px 25px;border-radius:999px;background:linear-gradient(110deg,#e91e78,#c91b70);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 6px 16px #df287d24}
+.foot{color:#71817c;font-size:12px;line-height:1.7;margin:22px 0 0}.foot strong{color:var(--teal)}
+.notice{display:none;color:#7a6250;font-size:14px;line-height:1.6}
+body.invalid .success{display:none}body.invalid .notice{display:block}
+@media(max-width:560px){header{padding-top:25px}.brand{font-size:34px}.panel{border-radius:20px;padding:19px 16px}.pill{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Qué Onda<small>TRAVEL</small></div><div class="header-note">PRIVATE TRANSPORTATION · LOS CABOS</div></header>
+<main><section class="panel">
+<div class="success">
+<div class="kicker" id="kicker">HOSPITALIDAD MEXICANA</div>
+<img class="hero" src="https://images.pexels.com/photos/12291858/pexels-photo-12291858.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="El Arco de Cabo San Lucas">
+<div class="pill"><i></i><span id="status">Reservation confirmed · Payment approved</span></div>
+<h1 id="title">Your ride is 100% confirmed!</h1>
+<p class="copy" id="copy">Thank you for choosing Qué Onda Travel. Your payment has been verified and your private transportation is confirmed. Our driver will contact you to coordinate the details of your pickup.</p>
+<div class="next"><h2 id="nextTitle">Your Los Cabos experience starts here</h2><p id="nextCopy">If you are arriving at Los Cabos International Airport, our meeting point is the parking area in front of the terminal. Your driver will contact you to coordinate the meeting.</p></div>
+<a class="cta" href="index.html" id="cta">Back to Qué Onda Travel&nbsp; →</a>
+<p class="foot">Qué Onda Travel · Los Cabos<br><strong>Your journey, our pleasure.</strong></p>
+</div>
+<div class="notice" id="notice">This page is displayed after a confirmed reservation. To make a reservation, please return to Qué Onda Travel.</div>
+</section></main>
+<script>
+(function(){
+ const params=new URLSearchParams(location.search);
+ const verified=params.get('purchase')==='verified';
+ if(!verified){document.body.classList.add('invalid');return;}
+ const lang=params.get('lang')==='es'?'es':'en';
+ document.documentElement.lang=lang;
+ if(lang==='es'){
+  document.title='Gracias por tu reservación | Qué Onda Travel';
+  document.getElementById('kicker').textContent='HOSPITALIDAD MEXICANA';
+  document.getElementById('status').textContent='Reservación confirmada · Pago acreditado';
+  document.getElementById('title').textContent='¡Tu viaje está 100% confirmado!';
+  document.getElementById('copy').textContent='Gracias por elegir Qué Onda Travel. Tu pago fue verificado y tu transporte privado está confirmado. Nuestro conductor se pondrá en contacto contigo para coordinar los detalles de tu recogida.';
+  document.getElementById('nextTitle').textContent='Tu experiencia en Los Cabos comienza aquí';
+  document.getElementById('nextCopy').textContent='Si llegas al Aeropuerto Internacional de Los Cabos, nuestro punto de encuentro será el área de estacionamiento frente a la terminal. Tu conductor te contactará para coordinar el encuentro.';
+  document.getElementById('cta').textContent='Volver a Qué Onda Travel  →';
+ }
+})();
+</script>
+</body>
+</html>
