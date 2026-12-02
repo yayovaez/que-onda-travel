@@ -3913,7 +3913,7 @@ function renderMapboxSuggestions(container, kind, features) {
         return;
       }
       const input = kind === 'pickup' ? pickupInput : destinationInput;
-      input.value = selected.place_name || selected.text;
+      input.value = selected.text || selected.place_name;
       selectedPlaces[kind] = { longitude, latitude, label: input.value };
       updateMapMarker(kind, selectedPlaces[kind]);
       if (bookingMap) bookingMap.setView([latitude,longitude],14);
