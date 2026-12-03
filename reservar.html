@@ -352,7 +352,7 @@ input:focus{border-color:var(--qot-teal);box-shadow:0 0 0 4px rgba(7,91,99,.10)}
 .payment-option{border-radius:14px;background:#fffdf9}
 .payment-option:has(input:checked){border-color:var(--qot-teal);background:#f1f8f4;box-shadow:0 7px 18px rgba(7,91,99,.08)}
 .submit{border-radius:15px;background:linear-gradient(110deg,#075b63,#0a9991);box-shadow:0 9px 22px rgba(7,91,99,.19)}
-#continuePayPal{background:linear-gradient(110deg,#f5c75b,#e5a92f)!important;color:#173e46!important}
+#continueMercadoPago{background:linear-gradient(110deg,#f5c75b,#e5a92f)!important;color:#173e46!important}
 .trust-row{gap:12px 24px;margin-top:30px}
 .trust-row span{font-size:14px;background:rgba(255,255,255,.68);border:1px solid rgba(199,166,107,.26);border-radius:999px;padding:10px 14px;box-shadow:0 4px 12px rgba(7,59,67,.035)}
 .trust-row b{font-size:18px}
@@ -732,7 +732,7 @@ html:lang(es) #vehicleGrid .vehicle[data-vehicle="Tiguan"]:before{
  line-height:1.65;
 }
 #reservationForm:not(.qot-success) #sendReservation,
-#reservationForm:not(.qot-success) #continuePayPal{
+#reservationForm:not(.qot-success) #continueMercadoPago{
  min-height:54px;
  border-radius:13px;
  background:linear-gradient(105deg,#b94f75 0%,#a94c70 48%,#176d68 100%)!important;
@@ -976,7 +976,7 @@ h2{
  color:#718078!important;
 }
 #reservationForm:not(.qot-success) #sendReservation,
-#reservationForm:not(.qot-success) #continuePayPal{
+#reservationForm:not(.qot-success) #continueMercadoPago{
  background:linear-gradient(105deg,#b45d78 0%,#a95873 45%,#1b6c63 100%)!important;
  border:1px solid rgba(198,168,115,.45)!important;
  box-shadow:0 10px 23px rgba(125,69,82,.15)!important;
@@ -1022,17 +1022,17 @@ h2{
  color:#087c55!important;
 }
 #vehicleGrid .vehicle .qot-price-before{color:#89938a!important}
-#reservationForm:not(.qot-success) #continuePayPal{
+#reservationForm:not(.qot-success) #continueMercadoPago{
  color:#fff!important;
  background:linear-gradient(105deg,#087c68 0%,#0b8b70 52%,#126a59 100%)!important;
  border:1px solid #b8d3b9!important;
  box-shadow:0 10px 23px rgba(8,124,85,.22)!important;
 }
-#reservationForm:not(.qot-success) #continuePayPal:hover{
+#reservationForm:not(.qot-success) #continueMercadoPago:hover{
  background:linear-gradient(105deg,#066a59 0%,#08785f 52%,#105a4c 100%)!important;
  box-shadow:0 12px 26px rgba(8,124,85,.28)!important;
 }
-#reservationForm:not(.qot-success) #continuePayPal:disabled{
+#reservationForm:not(.qot-success) #continueMercadoPago:disabled{
  opacity:.72;cursor:wait;
 }
 </style>
@@ -1094,7 +1094,7 @@ h2{
  
 </div>
 <fieldset class="payment-choice"><legend>¿Cómo te gustaría pagar tu traslado?</legend><div class="payment-options"><label class="payment-option"><input type="radio" name="paymentMethod" value="cash" required><span><strong>💵 Pagar al finalizar el viaje</strong><small>Realiza tu pago directamente con el conductor al concluir tu traslado.</small></span></label><label class="payment-option"><input type="radio" name="paymentMethod" value="card" required><span><strong>💳 Tarjeta</strong><small>Paga en línea de forma segura con Mercado Pago.</small></span></label></div><p class="payment-help">Elige tu forma de pago para continuar con la solicitud.</p></fieldset>
- <button id="continuePayPal" class="submit" type="button" hidden style="background:#ffc439;color:#123047;box-shadow:none">Continuar con <strong>Mercado Pago</strong> →</button>
+ <button id="continueMercadoPago" class="submit" type="button" hidden style="background:#ffc439;color:#123047;box-shadow:none">Continuar con <strong>Mercado Pago</strong> →</button>
 <p class="consent">Si eliges efectivo, tu solicitud llegará al panel de reservas y pagarás al finalizar el viaje. Si eliges tarjeta, pagarás de forma segura en Mercado Pago. Tu reservación se registrará únicamente después de confirmar el pago. La tarifa se calculará y validará antes de cobrar.</p>
 <button id="sendReservation" class="submit" type="submit">Enviar solicitud de reservación</button>
 <div id="formStatus" role="status" aria-live="polite"></div>
@@ -1252,16 +1252,16 @@ async function render(){
  if(noAvailability)noAvailability.hidden=availableCount>0;
 }
 window.addEventListener('qot-language-change',()=>{updateAirportTerminalFields();if(!form.classList.contains('qot-success'))render();});
-const payPalChoice=form.querySelector('input[name="paymentMethod"][value="card"]');
-const payPalCta=document.getElementById('continuePayPal');
+const mercadoPagoChoice=form.querySelector('input[name="paymentMethod"][value="card"]');
+const mercadoPagoCta=document.getElementById('continueMercadoPago');
 const submitCta=document.getElementById('sendReservation');
 function updatePaymentCta(){
- const cardSelected=!!payPalChoice?.checked;
- payPalCta.hidden=!cardSelected;
+ const cardSelected=!!mercadoPagoChoice?.checked;
+ mercadoPagoCta.hidden=!cardSelected;
  submitCta.hidden=cardSelected;
 }
 form.querySelectorAll('input[name="paymentMethod"]').forEach(function(input){input.addEventListener('change',updatePaymentCta);});
-payPalCta.addEventListener('click',function(){form.requestSubmit();});
+mercadoPagoCta.addEventListener('click',function(){form.requestSubmit();});
 updatePaymentCta();
 form.addEventListener('submit',async function(event){
  event.preventDefault();
@@ -1269,7 +1269,7 @@ form.addEventListener('submit',async function(event){
  if(!form.reportValidity())return;
  const paymentMethod=form.querySelector('input[name="paymentMethod"]:checked')?.value;
  if(!paymentMethod){document.getElementById('formStatus').textContent='Selecciona cómo deseas pagar.';return;}
- const button=paymentMethod==='card'?payPalCta:submitCta;
+ const button=paymentMethod==='card'?mercadoPagoCta:submitCta;
  const status=document.getElementById('formStatus');
  button.disabled=true;status.textContent=paymentMethod==='card'?'Preparando tu pago seguro…':'Enviando tu solicitud…';
  const payload={
