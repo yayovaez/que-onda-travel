@@ -27,19 +27,20 @@ self.addEventListener("push", event => {
 
   const originalTitle = payload.title || "Qué Onda Travel";
   const isBooking = /reservaci[oó]n/i.test(originalTitle);
+  const isPaidBooking = isBooking && /(pagad[ao]|tarjeta|mercado pago|pago acreditado)/i.test(originalTitle + " " + (payload.body || ""));
   const isReview = /opini[oó]n/i.test(originalTitle);
 
-  const title = isBooking
-    ? "🚨 ¡NUEVA RESERVACIÓN!"
-    : isReview
-      ? "🔔 ¡NUEVA OPINIÓN!"
-      : "🚨 Qué Onda Travel · Nueva alerta";
+  const title = isPaidBooking
+    ? "💳 ¡RESERVACIÓN PAGADA!"
+    : isBooking
+      ? "🚨 ¡NUEVA SOLICITUD PENDIENTE!"
+      : isReview
+        ? "🔔 ¡NUEVA OPINIÓN!"
+        : "🚨 Qué Onda Travel · Nueva alerta";
 
-  const body = isBooking
-    ? "Tienes una solicitud nueva pendiente. Toca aquí para revisarla ahora."
-    : isReview
-      ? "Un cliente acaba de dejar una opinión. Toca aquí para revisarla."
-      : (payload.body || "Tienes una nueva notificación.");
+  const body = isBooking || isReview
+    ? (payload.body || (isPaidBooking ? "Pago acreditado en Mercado Pago." : "Toca aquí para revisarla ahora."))
+    : (payload.body || "Tienes una nueva notificación.");
 
   const options = {
     body,
