@@ -6452,8 +6452,31 @@ window.qotCaboLocalDateTime = function (date) {
 }
 .qot-calendar-day:disabled{color:#c3ccc7;background:transparent}
 .qot-calendar-day:not(:disabled):hover{background:#e1f4ef}
-.qot-calendar-day.is-selected{background:linear-gradient(145deg,#e91e63,#c91f70);color:#fff;box-shadow:0 5px 12px rgba(201,31,112,.22)}
-.qot-calendar-day.is-today:not(.is-selected){border:1px solid #00A6A6;color:#008f98}
+/* Día actual en verde; fecha del viaje en rosa mexicano, con contraste alto */
+.qot-calendar-day.is-today:not(.is-selected){
+  background:linear-gradient(145deg,#159B62,#087C4B)!important;
+  color:#fff!important;
+  border:2px solid #087C4B!important;
+  box-shadow:0 4px 11px rgba(8,124,75,.24)!important;
+  font-weight:900!important;
+}
+.qot-calendar-day.is-selected{
+  background:linear-gradient(145deg,#E91E63,#C2185B)!important;
+  color:#fff!important;
+  border:2px solid #A90F4B!important;
+  box-shadow:0 5px 14px rgba(194,24,91,.34)!important;
+  font-weight:900!important;
+  transform:scale(1.04);
+}
+.qot-calendar-day.is-selected.is-today{
+  background:linear-gradient(145deg,#E91E63,#C2185B)!important;
+  border-color:#A90F4B!important;
+}
+.qot-calendar-legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px;padding:9px 11px;border:1px solid #e0ebe5;border-radius:11px;background:#fff}
+.qot-calendar-legend span{display:inline-flex;align-items:center;gap:7px;color:#5d7770;font:700 10px 'Manrope',sans-serif}
+.qot-calendar-legend i{width:11px;height:11px;border-radius:4px;display:inline-block}
+.qot-calendar-legend .legend-today{background:#159B62}
+.qot-calendar-legend .legend-selected{background:#E91E63}
 .qot-picker-actions{display:flex;gap:10px;margin-top:18px}
 .qot-picker-actions button{flex:1;min-height:46px;border-radius:13px;font:800 13px 'Manrope',sans-serif}
 .qot-picker-cancel{border:1px solid #d3e3db;background:#fff;color:#55736e}
@@ -6537,6 +6560,9 @@ window.qotCaboLocalDateTime = function (date) {
     const weekdays=document.createElement('div');weekdays.className='qot-calendar-weekdays';
     const names=lang()==='es-MX'?['D','L','M','M','J','V','S']:['S','M','T','W','T','F','S'];
     names.forEach(n=>{const s=document.createElement('span');s.textContent=n;weekdays.append(s)});content.append(weekdays);
+    const legend=document.createElement('div');legend.className='qot-calendar-legend';
+    legend.innerHTML='<span><i class="legend-today"></i>'+(lang()==='es-MX'?'Hoy':'Today')+'</span><span><i class="legend-selected"></i>'+(lang()==='es-MX'?'Fecha de tu viaje':'Trip date')+'</span>';
+    content.append(legend);
     const grid=document.createElement('div');grid.className='qot-calendar-days';
     const offset=new Date(year,month,1).getDay(),count=new Date(year,month+1,0).getDate();
     for(let i=0;i<offset;i++){const blank=document.createElement('span');grid.append(blank)}
