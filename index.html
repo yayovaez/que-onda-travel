@@ -4164,6 +4164,24 @@ const LOCAL_CABO_PLACES = [
   {text:'Aeropuerto Internacional de La Paz (LAP)',place_name:'Aeropuerto Internacional Manuel Márquez de León, La Paz, Baja California Sur, México',center:[-110.3620,24.0720],aliases:['lap','aeropuerto la paz','la paz airport']},
   {text:'Playa El Tesoro',place_name:'Bahía de La Paz, Baja California Sur, México',center:[-110.3550,24.3000],aliases:['el tesoro','playa el tesoro la paz']}
 ];
+let regionalPlacesCache = null;
+let regionalPlacesPromise = null;
+function loadRegionalPlaces() {
+  if (regionalPlacesCache) return Promise.resolve(regionalPlacesCache);
+  if (regionalPlacesPromise) return regionalPlacesPromise;
+  regionalPlacesPromise = callMapboxProxy({ action: 'placesCatalog' })
+    .then(result => {
+      regionalPlacesCache = Array.isArray(result.features) ? result.features : [];
+      console.info('Catálogo regional OSM cargado:', regionalPlacesCache.length, 'lugares');
+      return regionalPlacesCache;
+    })
+    .catch(error => {
+      console.warn('No se pudo cargar el catálogo regional; continúa el buscador normal.', error);
+      return [];
+    })
+    .finally(() => { regionalPlacesPromise = null; });
+  return regionalPlacesPromise;
+}
 function searchMapboxPlaces(input, container, kind) {
   const query = input.value.trim();
   const requestId = ++routeSearchSequence[kind];
@@ -4182,6 +4200,16 @@ function searchMapboxPlaces(input, container, kind) {
     : 'Buscando hoteles, comercios y lugares cercanos…';
 
   const requestIsCurrent = () => requestId === routeSearchSequence[kind] && input.value.trim() === query;
+  let regionalMatches = [];
+  loadRegionalPlaces().then(places => {
+    if (!requestIsCurrent()) return;
+    regionalMatches = places.filter(place => {
+      const haystack = normalize([place.text, place.place_name, place.secondary_text].join(' '));
+      return haystack.includes(normalized) || normalized.split(/\\s+/).every(word => haystack.includes(word));
+    });
+    const combined = [...localMatches, ...regionalMatches].slice(0, 12);
+    if (combined.length) renderMapboxSuggestions(container, kind, combined);
+  });
   if (query.length < 3) return;
 
   // Photon (OpenStreetMap) supports global POI search and autocomplete for Los Cabos, Mexico.
@@ -4190,14 +4218,14 @@ function searchMapboxPlaces(input, container, kind) {
     try {
       const result = await callMapboxProxy({ action: 'photonSearch', query });
       if (!requestIsCurrent()) return;
-      const seen = new Set(localMatches.map(f => normalize(f.text || f.place_name)));
+      const seen = new Set([...localMatches, ...regionalMatches].map(f => normalize(f.text || f.place_name)));
       const extra = (result.features || []).filter(f => {
         const key = normalize(f.text || f.place_name);
         if (!key || seen.has(key) || !Array.isArray(f.center)) return false;
         seen.add(key);
         return true;
       });
-      let combined = [...localMatches, ...extra];
+      let combined = [...localMatches, ...regionalMatches, ...extra];
       // Consultar el catálogo secundario incluso cuando Photon devuelve algunos resultados:
       // así no ocultamos hoteles, comercios y POI que falten en su índice.
       if (extra.length < 6) {
