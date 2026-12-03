@@ -2594,7 +2594,9 @@ a:focus-visible,button:focus-visible{outline-color:#d4c1a2!important}
 .booking-form{overflow:visible}
 .booking .field{position:relative;min-width:0;overflow:visible}
 .booking .field:focus-within{z-index:120}
-.mapbox-suggestions{position:absolute;z-index:9999;top:calc(100% + 8px);left:0;right:0;display:block;width:100%;box-sizing:border-box;background:#fffefa;border:1px solid #b8d5cf;border-radius:16px;box-shadow:0 16px 38px rgba(7,55,68,.2);overflow-y:auto;overflow-x:hidden;margin:0;max-height:min(42vh,360px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.mapbox-suggestions{position:absolute;z-index:9999;top:calc(100% + 8px);left:0;right:0;display:block;width:100%;box-sizing:border-box;background:#fffefa;border:1px solid #b8d5cf;border-radius:16px;box-shadow:0 16px 38px rgba(7,55,68,.2);overflow-y:auto;overflow-x:hidden;margin:0;max-height:min(42vh,360px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;isolation:isolate;animation:qotSuggestionsIn .16s ease-out both}
+@keyframes qotSuggestionsIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.mapbox-suggestions{animation:none}}
 .mapbox-suggestions[hidden]{display:none!important}
 .mapbox-suggestions button{display:block;width:100%;min-height:62px;padding:12px 15px;text-align:left;background:#fffefa;border:0;border-bottom:1px solid #e9eee9;color:#164b50;font:inherit;cursor:pointer;touch-action:manipulation}
 .mapbox-suggestions .suggestion-error{padding:14px;color:#6c7774;font-size:13px}
@@ -3940,18 +3942,26 @@ function positionMapboxSuggestions(container, kind) {
   const input = kind === 'pickup' ? pickupInput : destinationInput;
   if (container.parentElement !== document.body) document.body.appendChild(container);
   const place = () => {
+    if (!input.isConnected || container.hidden) return;
     const rect = input.getBoundingClientRect();
-    const gap = 8;
-    const below = Math.max(120, window.innerHeight - rect.bottom - 18);
-    const above = Math.max(120, rect.top - 18);
+    const gap = 7, edge = 12;
+    const viewportHeight = document.documentElement.clientHeight || window.innerHeight;
+    const below = Math.max(0, viewportHeight - rect.bottom - edge);
+    const above = Math.max(0, rect.top - edge);
     const openBelow = below >= 190 || below >= above;
-    const maxHeight = Math.max(150, Math.min(420, (openBelow ? below : above) - gap));
+    const available = Math.max(130, (openBelow ? below : above) - gap);
+    const maxHeight = Math.min(420, available);
+    const width = Math.min(rect.width, window.innerWidth - edge * 2);
+    const left = Math.max(edge, Math.min(rect.left, window.innerWidth - width - edge));
     Object.assign(container.style, {
-      position: 'fixed', left: Math.max(10, rect.left) + 'px',
-      width: Math.min(rect.width, window.innerWidth - 20) + 'px',
+      position: 'fixed',
+      left: left + 'px',
+      width: width + 'px',
+      right: 'auto',
       top: openBelow ? (rect.bottom + gap) + 'px' : 'auto',
-      bottom: openBelow ? 'auto' : (window.innerHeight - rect.top + gap) + 'px',
-      maxHeight: maxHeight + 'px', zIndex: '2147483000'
+      bottom: openBelow ? 'auto' : (viewportHeight - rect.top + gap) + 'px',
+      maxHeight: maxHeight + 'px',
+      zIndex: '2147483000'
     });
   };
   if (container._qotReposition) {
@@ -3961,7 +3971,7 @@ function positionMapboxSuggestions(container, kind) {
   container._qotReposition = place;
   place();
   window.addEventListener('scroll', place, { capture: true, passive: true });
-  window.addEventListener('resize', place);
+  window.addEventListener('resize', place, { passive: true });
 }
 function renderMapboxSuggestions(container, kind, features) {
   container.innerHTML = '';
@@ -3970,6 +3980,7 @@ function renderMapboxSuggestions(container, kind, features) {
     empty.className = 'suggestion-error';
     empty.textContent = 'No encontramos coincidencias. Prueba con el nombre del hotel, comercio o una referencia cercana.';
     container.appendChild(empty);
+    positionMapboxSuggestions(container, kind);
     container.hidden = false;
     return;
   }
