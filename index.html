@@ -4223,7 +4223,17 @@ function searchMapboxPlaces(input, container, kind) {
   if (query.length < 2) { clearMapboxSuggestions(container); return; }
 
   const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const normalized = normalize(query);
+  const normalized = normalize(query)
+    .replace(/\b(farmacias|pharmacies)\b/g,'farmacia')
+    .replace(/\b(taquerias|tacos|taco shops)\b/g,'taqueria')
+    .replace(/\b(restaurantes|restaurants|comida)\b/g,'restaurante')
+    .replace(/\b(bars|cantinas|bares)\b/g,'bar')
+    .replace(/\b(playas|beaches)\b/g,'playa')
+    .replace(/\b(hoteles|hotels|resorts)\b/g,'hotel')
+    .replace(/\b(cafeterias|coffee shops|cafes)\b/g,'cafe')
+    .replace(/\b(supermercados|supermarkets|groceries)\b/g,'supermercado')
+    .replace(/\b(gasolineras|gas stations)\b/g,'gasolinera')
+    .replace(/\b( tiendas|shops|stores)\b/g,'tienda');
   const localMatches = LOCAL_CABO_PLACES.filter(place => {
     const haystack = normalize([place.text, place.place_name, ...(place.aliases || [])].join(' '));
     return haystack.includes(normalized) || normalized.split(/\s+/).every(word => haystack.includes(word));
