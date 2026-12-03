@@ -3441,6 +3441,44 @@ html,body{
 </style>
 
 <style id="qot-hide-legacy-bottom-booking">#reservar{display:none!important}</style>
+
+<style id="qot-uber-style-location-results">
+/* Autocomplete estilo app de movilidad: panel independiente del formulario para evitar recortes y fallos de scroll en iPhone */
+.mapbox-suggestions{
+  position:fixed!important;z-index:2147483000!important;
+  display:block!important;max-height:min(58dvh,420px);overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;
+  background:#fffefa!important;border:1px solid #d7e5df!important;border-radius:18px!important;
+  box-shadow:0 18px 48px rgba(9,48,57,.24)!important;padding:7px!important;
+  scrollbar-width:thin;isolation:isolate;
+}
+.mapbox-suggestions[hidden]{display:none!important}
+.mapbox-suggestions [role="group"]{display:block}
+.mapbox-suggestions button{
+  display:flex!important;align-items:center;gap:12px;width:100%;min-height:68px!important;
+  padding:12px 13px!important;border:0!important;border-bottom:1px solid #edf1ed!important;
+  border-radius:11px!important;background:#fffefa!important;color:#164b50!important;
+  text-align:left!important;touch-action:pan-y!important;white-space:normal;
+}
+.mapbox-suggestions button:before{
+  content:"⌖";display:flex;align-items:center;justify-content:center;flex:0 0 36px;height:36px;
+  border-radius:50%;background:#e5f3ed;color:#087b78;font-size:21px;font-weight:700;
+}
+.mapbox-suggestions button span{display:block;color:#164b50!important;font-size:15px!important;font-weight:750!important;line-height:1.3}
+.mapbox-suggestions button small{display:block;color:#71827e!important;font-size:12px!important;line-height:1.4;margin-top:4px}
+.mapbox-suggestions button.suggestion-more,.mapbox-suggestions .suggestion-more{
+  display:block!important;position:sticky;bottom:0;z-index:2;min-height:48px!important;
+  margin-top:6px;padding:13px!important;border:1px solid #d9e9e2!important;border-radius:12px!important;
+  background:#edf7f1!important;color:#08736f!important;text-align:center!important;font-weight:800!important;
+}
+.mapbox-suggestions .suggestion-error{padding:16px;color:#62736f;font-size:13px}
+@media(max-width:620px){
+ .mapbox-suggestions{max-height:58dvh!important;border-radius:18px!important;padding:6px!important}
+ .mapbox-suggestions button{min-height:66px!important;padding:12px!important}
+}
+#reservar .booking-form .field:has(#pickupLocation):focus-within,
+#reservar .booking-form .field:has(#destinationLocation):focus-within{transform:none!important}
+</style>
 </head>
 
 <body>
@@ -3892,6 +3930,38 @@ async function callMapboxProxy(payload) {
 function clearMapboxSuggestions(container) {
   container.innerHTML = '';
   container.hidden = true;
+  if (container._qotReposition) {
+    window.removeEventListener('scroll', container._qotReposition, true);
+    window.removeEventListener('resize', container._qotReposition);
+    container._qotReposition = null;
+  }
+}
+function positionMapboxSuggestions(container, kind) {
+  const input = kind === 'pickup' ? pickupInput : destinationInput;
+  if (container.parentElement !== document.body) document.body.appendChild(container);
+  const place = () => {
+    const rect = input.getBoundingClientRect();
+    const gap = 8;
+    const below = Math.max(120, window.innerHeight - rect.bottom - 18);
+    const above = Math.max(120, rect.top - 18);
+    const openBelow = below >= 190 || below >= above;
+    const maxHeight = Math.max(150, Math.min(420, (openBelow ? below : above) - gap));
+    Object.assign(container.style, {
+      position: 'fixed', left: Math.max(10, rect.left) + 'px',
+      width: Math.min(rect.width, window.innerWidth - 20) + 'px',
+      top: openBelow ? (rect.bottom + gap) + 'px' : 'auto',
+      bottom: openBelow ? 'auto' : (window.innerHeight - rect.top + gap) + 'px',
+      maxHeight: maxHeight + 'px', zIndex: '2147483000'
+    });
+  };
+  if (container._qotReposition) {
+    window.removeEventListener('scroll', container._qotReposition, true);
+    window.removeEventListener('resize', container._qotReposition);
+  }
+  container._qotReposition = place;
+  place();
+  window.addEventListener('scroll', place, true, { passive: true });
+  window.addEventListener('resize', place);
 }
 function renderMapboxSuggestions(container, kind, features) {
   container.innerHTML = '';
@@ -3949,19 +4019,20 @@ function renderMapboxSuggestions(container, kind, features) {
     const more = document.createElement('button');
     more.type = 'button';
     more.className = 'suggestion-more';
-    more.textContent = 'Ver más opciones (' + (features.length-visibleCount) + ')';
+    more.textContent = 'Mostrar más lugares · ' + (features.length-visibleCount);
     more.addEventListener('click', () => {
-      const oldHeight = container.scrollHeight;
+      const currentScroll = container.scrollTop;
       visibleCount = Math.min(visibleCount + pageSize, features.length);
       draw();
       if (visibleCount < features.length) {
-        more.textContent = 'Ver más opciones (' + (features.length-visibleCount) + ')';
+        more.textContent = 'Mostrar más lugares · ' + (features.length-visibleCount);
         container.appendChild(more);
       } else more.remove();
-      container.scrollTop = oldHeight;
+      container.scrollTop = currentScroll;
     });
     container.appendChild(more);
   }
+  positionMapboxSuggestions(container, kind);
   container.hidden = false;
 }
 const LOCAL_CABO_PLACES = [
@@ -4257,7 +4328,7 @@ function searchMapboxPlaces(input, container, kind) {
       const haystack = normalize([place.text, place.place_name, place.secondary_text].join(' '));
       return haystack.includes(normalized) || normalized.split(/\s+/).every(word => haystack.includes(word));
     });
-    const combined = [...localMatches, ...regionalMatches].slice(0, 12);
+    const combined = [...localMatches, ...regionalMatches];
     if (combined.length) renderMapboxSuggestions(container, kind, combined);
   });
   if (query.length < 3) return;
