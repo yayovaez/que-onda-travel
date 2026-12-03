@@ -1045,6 +1045,135 @@ h2{
 .airport-terminal-field select{width:100%;min-height:48px;border:1px solid #cbd9d0;border-radius:11px;padding:10px 12px;background:#fff;color:#24483d;font:inherit}
 .airport-terminal-help{display:block;margin-top:7px;color:#71817a;font-size:12px;line-height:1.4}
 </style>
+
+<style id="qot-whitexican-reservation-refresh">
+/* QUÉ ONDA TRAVEL · RESERVATION / WHITEXICAN COASTAL LUXURY
+   Visual-only layer. No booking, terminal, availability, payment or language logic changed. */
+:root{
+ --teal:#176f5c!important;--deep:#173f35!important;--pink:#b58a58!important;
+ --gold:#c5a56c!important;--cream:#f8f5ed!important;--ink:#29463b!important;
+ --muted:#718078!important;--line:#e3d8c5!important;
+}
+body{background:radial-gradient(ellipse at 12% 0%,#fffdf8 0,#f8f5ed 48%,#eee7da 100%)!important;color:#29463b!important}
+header{
+ background:linear-gradient(120deg,#f8f5ed 0%,#f2ecdf 100%)!important;
+ color:#173f35!important;border-bottom:1px solid #d4c09a!important;
+ box-shadow:0 9px 30px rgba(35,51,40,.08)!important;
+}
+header:after{border-color:#c5a56c33!important;box-shadow:0 0 0 24px #c5a56c10,0 0 0 48px #c5a56c08!important}
+.brand{color:#173f35!important;font-style:normal!important;font-weight:500!important;letter-spacing:-1.4px!important}
+.brand small{color:#16836b!important;letter-spacing:5px!important}
+.header-note{color:#8a714b!important;letter-spacing:2.3px!important}
+.qot-language-control label{color:#52675b!important}
+.qot-language-control select{background:#fffdf8!important;color:#173f35!important;border-color:#c5a56c!important}
+.panel{
+ background:linear-gradient(145deg,#fffdf8 0%,#f7f2e8 100%)!important;
+ border:1px solid #dfd0b5!important;border-radius:28px!important;
+ box-shadow:0 22px 55px rgba(37,51,41,.10)!important;
+}
+.eyebrow{color:#9b7947!important;letter-spacing:3.2px!important}
+h1,h2{color:#173f35!important;font-family:Georgia,serif!important;font-style:normal!important;font-weight:500!important}
+.intro{color:#627469!important}
+.intro strong{color:#16836b!important}
+.progress-step.active{color:#176f5c!important}
+.progress-step.active .number{background:linear-gradient(135deg,#176f5c,#16836b)!important;box-shadow:0 0 0 4px #16836b18!important}
+.progress-line{background:#ddd2bf!important}
+.section-kicker{color:#9b7947!important;letter-spacing:2.3px!important}
+.section-kicker:before,.section-kicker:after{background:#c5a56c!important}
+.summary div{
+ background:#fffefa!important;border-color:#e5dccd!important;
+ box-shadow:0 7px 20px rgba(40,54,43,.045)!important;
+}
+.summary div:first-child,.summary div:nth-child(2){border-left-color:#16836b!important}
+.summary span{color:#8a948b!important}
+.summary strong{color:#29463b!important}
+#routeDistance{color:#16836b!important}
+.vehicle{
+ background:#fffefa!important;border:1px solid #e3d8c5!important;border-radius:20px!important;
+ box-shadow:0 10px 28px rgba(40,54,43,.07)!important;
+}
+.vehicle.selected{border:2px solid #16836b!important;box-shadow:0 13px 30px rgba(22,131,107,.14)!important}
+.vehicle h3{color:#173f35!important}
+.vehicle .rate,.vehicle p{color:#718078!important}
+.price,.qot-price-now{color:#087c55!important}
+.vehicle button{
+ background:linear-gradient(110deg,#176f5c,#16836b)!important;color:#fffdf8!important;
+ border:1px solid #b7d4c2!important;box-shadow:0 8px 20px rgba(22,111,92,.16)!important;
+}
+.vehicle button:hover{background:linear-gradient(110deg,#125b4c,#0f6e59)!important}
+.qot-no-availability{
+ background:linear-gradient(135deg,#fffdf8,#edf4ec)!important;border-color:#d8c5a3!important;
+ border-left-color:#16836b!important;color:#29463b!important;
+}
+.qot-no-availability strong{color:#173f35!important}
+.qot-no-availability p{color:#68786e!important}
+form{border-top-color:#e3d8c5!important}
+#reservationForm:not(.qot-success){
+ background:rgba(255,253,248,.76)!important;border:1px solid #e3d8c5!important;
+ border-radius:22px!important;box-shadow:0 12px 32px rgba(40,54,43,.045)!important;
+}
+#reservationForm:not(.qot-success) label{color:#52675b!important}
+#reservationForm:not(.qot-success) input,
+#reservationForm:not(.qot-success) select,
+#reservationForm:not(.qot-success) textarea{
+ background:#fffefa!important;color:#29463b!important;border-color:#d9d1c1!important;
+ border-radius:13px!important;
+}
+#reservationForm:not(.qot-success) input:focus,
+#reservationForm:not(.qot-success) select:focus,
+#reservationForm:not(.qot-success) textarea:focus{
+ border-color:#16836b!important;box-shadow:0 0 0 3px rgba(22,131,107,.13)!important;
+}
+.airport-terminal-field{
+ background:linear-gradient(145deg,#fffdf8,#edf4ec)!important;
+ border-color:#d5dfd2!important;border-radius:16px!important;
+}
+.airport-terminal-field label{color:#176f5c!important}
+.airport-terminal-field select{border-color:#d2d9cc!important;color:#29463b!important;background:#fffefa!important}
+.payment-choice{background:#fffdf8!important;border-color:#e3d8c5!important}
+.payment-choice legend{color:#173f35!important}
+.payment-option{background:#fffefa!important;border-color:#e1d9cc!important}
+.payment-option:has(input:checked){border-color:#16836b!important;background:#edf5ed!important;box-shadow:0 7px 18px rgba(22,131,107,.09)!important}
+.payment-option input{accent-color:#16836b!important}
+.payment-option strong{color:#29463b!important}
+.payment-option small,.payment-help{color:#718078!important}
+.consent{background:#f1ecdf!important;border:1px solid #e3d8c5!important;color:#68786e!important}
+#reservationForm:not(.qot-success) #sendReservation,
+#reservationForm:not(.qot-success) #continuePayPal,
+.submit{
+ background:linear-gradient(105deg,#176f5c 0%,#16836b 100%)!important;
+ color:#fffdf8!important;border:1px solid #b7d4c2!important;
+ border-radius:14px!important;box-shadow:0 10px 24px rgba(22,111,92,.17)!important;
+}
+#reservationForm:not(.qot-success) #sendReservation:hover,
+#reservationForm:not(.qot-success) #continuePayPal:hover,
+.submit:hover{background:linear-gradient(105deg,#125b4c,#0f6e59)!important}
+#formStatus{color:#176f5c!important}
+.trust-row span{
+ background:#fffdf8!important;border:1px solid #e3d8c5!important;
+ color:#426756!important;box-shadow:0 5px 15px rgba(40,54,43,.04)!important;
+}
+.trust-row span:nth-child(2){color:#55796c!important}
+.trust-row span:nth-child(3){color:#9b7947!important}
+.trust-row b{color:#16836b!important}
+.note{color:#718078!important}
+.qot-price-before{color:#89938a!important}
+.qot-price-discount{color:#16836b!important}
+#reservationForm.qot-success{
+ border:1px solid #d8c5a3!important;
+ background:radial-gradient(circle at 8% 5%,rgba(22,131,107,.10),transparent 25%),
+ linear-gradient(145deg,#fffdf8 0%,#f5efe3 55%,#edf5ed 100%)!important;
+}
+.qot-success-title{color:#173f35!important}
+.qot-success-kicker{color:#176f5c!important;background:linear-gradient(100deg,#e5f1e8,#fff4e1,#f7eee2)!important;border-color:#d8c5a3!important}
+.qot-success-pill{background:#e8f3e9!important;border-color:#b8d4bd!important;color:#176f5c!important}
+@media(max-width:560px){
+ header{background:linear-gradient(120deg,#f8f5ed,#f2ecdf)!important}
+ .panel{border-radius:22px!important}
+ #reservationForm:not(.qot-success){background:#fffdf8!important}
+}
+</style>
+
 </head>
 <body>
 <header><div class="qot-language-control"><label for="qotLanguage">LANGUAGE</label><select id="qotLanguage" aria-label="Change language"><option value="en">English</option><option value="es">Español</option></select></div><div class="brand">Qué Onda<small>TRAVEL</small></div><div class="header-note">Private transportation · Los Cabos</div></header>
