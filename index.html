@@ -6508,10 +6508,12 @@ window.qotCaboLocalDateTime = function (date) {
 .qot-time-choice:after{content:"";width:8px;height:8px;flex:0 0 8px;border-right:2px solid #C2185B;border-bottom:2px solid #C2185B;transform:rotate(45deg) translateY(-2px)}
 .qot-time-choice[aria-expanded="true"]{border-color:#E91E63;box-shadow:0 0 0 2px rgba(233,30,99,.10),0 0 12px rgba(233,30,99,.13)}
 .qot-time-options{
-  position:absolute;left:0;right:0;top:calc(100% + 7px);z-index:5;
-  max-height:190px;overflow-y:auto;overscroll-behavior:contain;
+  position:fixed;z-index:2147483602;
+  max-height:min(42vh,250px);overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   padding:5px;border:1px solid #ead5df;border-radius:12px;
-  background:#fff;box-shadow:0 12px 28px rgba(33,24,30,.16);
+  background:#fff;box-shadow:0 12px 28px rgba(33,24,30,.18);
+  touch-action:pan-y;
 }
 .qot-time-options[hidden]{display:none}
 .qot-time-option{
@@ -6582,7 +6584,7 @@ window.qotCaboLocalDateTime = function (date) {
    backdrop.querySelector('.qot-picker-subtitle').textContent=subtitle;
    backdrop.querySelector('.qot-picker-cancel').textContent=t.cancel;
    backdrop.querySelector('.qot-picker-confirm').textContent=t.confirm;
-   const close=()=>{backdrop.remove();document.removeEventListener('keydown',onKey)};
+   const close=()=>{backdrop.querySelectorAll('.qot-time-options').forEach(el=>el.remove());backdrop.remove();document.removeEventListener('keydown',onKey)};
    const onKey=e=>{if(e.key==='Escape')close()};
    backdrop.addEventListener('click',e=>{if(e.target===backdrop)close()});
    backdrop.querySelector('.qot-picker-close').addEventListener('click',close);
@@ -6664,7 +6666,20 @@ window.qotCaboLocalDateTime = function (date) {
      content.querySelectorAll('.qot-time-choice').forEach(el=>el.setAttribute('aria-expanded','false'));
      menu.hidden=!opening;trigger.setAttribute('aria-expanded',opening?'true':'false');
     });
-    wrap.append(l,trigger,menu);units.append(wrap);
+    wrap.append(l,trigger);units.append(wrap);
+    shell.backdrop.append(menu);
+    trigger.addEventListener('click',()=>{
+     if(menu.hidden)return;
+     const rect=trigger.getBoundingClientRect();
+     const menuHeight=Math.min(menu.scrollHeight,Math.round(window.innerHeight*.42),250);
+     const spaceBelow=window.innerHeight-rect.bottom-16;
+     const top=spaceBelow>=Math.min(menuHeight,130)?rect.bottom+7:Math.max(12,rect.top-menuHeight-7);
+     menu.style.left=Math.max(12,Math.min(rect.left,window.innerWidth-rect.width-12))+'px';
+     menu.style.top=top+'px';
+     menu.style.width=Math.min(rect.width,window.innerWidth-24)+'px';
+     const selectedIndex=values.findIndex(v=>String(v)===current);
+     menu.scrollTop=Math.max(0,selectedIndex*44-menu.clientHeight/2+22);
+    },true);
     return {get value(){return current}};
    }
    const hours=unit(t.hour,Array.from({length:12},(_,i)=>i+1),displayHour);
