@@ -382,6 +382,110 @@ input:focus{border-color:var(--qot-teal);box-shadow:0 0 0 4px rgba(7,91,99,.10)}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style id="qot-boutique-booking-style">
+/* BOUTIQUE COASTAL REDESIGN · Qué Onda Travel */
+:root{
+ --teal:#075b63;--deep:#073f47;--pink:#d72d7b;--gold:#c9a96e;
+ --cream:#fffaf3;--ink:#24494b;--muted:#74827d;--line:#e9e1d5;
+}
+html{background:#f5f2eb}
+body{
+ background:linear-gradient(180deg,#eaf4f0 0,#f7f4ed 230px,#f7f4ed 100%);
+ color:var(--ink);font-family:"DM Sans",sans-serif;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility
+}
+header{
+ background:linear-gradient(118deg,#063f47 0%,#075b63 58%,#16817e 100%);
+ border-bottom:2px solid var(--gold);padding:25px 18px 27px
+}
+.brand{font-family:"Playfair Display",serif;font-style:normal;font-weight:600;letter-spacing:.4px}
+.brand small{font-family:"DM Sans",sans-serif;font-weight:700;letter-spacing:5px}
+.header-note{font-family:"DM Sans",sans-serif;font-size:10px;letter-spacing:2.4px}
+main{width:min(920px,calc(100% - 30px));margin:28px auto 56px}
+.panel{
+ background:rgba(255,253,248,.97);border:1px solid rgba(201,169,110,.58);
+ border-radius:28px;padding:clamp(23px,4.3vw,46px);
+ box-shadow:0 22px 65px rgba(7,63,71,.09)
+}
+.eyebrow{font-family:"DM Sans",sans-serif;color:var(--pink);font-size:10px;letter-spacing:3.4px;font-weight:800}
+h1,h2{font-family:"Playfair Display",Georgia,serif;color:var(--deep);font-style:normal}
+h1{font-size:clamp(32px,5.3vw,48px);font-weight:600;line-height:1.12;letter-spacing:-.8px;margin:15px 0 13px}
+.intro{font-family:"DM Sans",sans-serif;color:#55716d;font-size:15px;line-height:1.8;max-width:650px;margin-bottom:27px}
+.intro strong{color:var(--pink);font-weight:800}
+.progress{gap:10px;margin:24px auto 30px;max-width:550px}
+.progress-step{font-family:"DM Sans",sans-serif;font-size:10px;font-weight:700;letter-spacing:.1px;gap:7px}
+.progress-step .number{width:25px;height:25px;border-radius:50%;font-family:"DM Sans",sans-serif;font-size:11px;background:#edf0eb;color:#87948d}
+.progress-step.active{color:var(--teal)}
+.progress-step.active .number{background:var(--teal);box-shadow:0 0 0 4px rgba(7,91,99,.09)}
+.progress-line{height:1px;background:#d9c9aa;max-width:42px}
+.section-kicker{font-family:"DM Sans",sans-serif;color:#ad8950;font-size:10px;letter-spacing:2.5px;font-weight:800;margin:29px 0 10px}
+.summary{gap:12px;margin:20px 0 31px}
+.summary div{
+ background:#fff;border:1px solid #ebe5db;border-radius:16px;
+ padding:17px 18px;box-shadow:0 4px 15px rgba(25,58,55,.025)
+}
+.summary div:first-child,.summary div:nth-child(2){border-left:1px solid #ebe5db}
+.summary span{font-family:"DM Sans",sans-serif;color:#9a9e96;font-size:9px;letter-spacing:1.6px;font-weight:700;margin-bottom:8px}
+.summary strong{font-family:"DM Sans",sans-serif;color:#174b50;font-size:14px;font-weight:700;line-height:1.5}
+#routeDistance{color:var(--teal)}
+h2{font-size:clamp(25px,4vw,32px);font-weight:600;letter-spacing:-.3px;margin:12px 0 19px}
+.vehicle-grid{gap:17px;margin:20px 0 32px}
+.vehicle{background:#fff;border:1px solid #e9e2d7;border-radius:19px;padding:15px;gap:10px;box-shadow:0 7px 22px rgba(7,63,71,.045)}
+.vehicle.selected{border:1.5px solid var(--pink);padding:14.5px;box-shadow:0 12px 28px rgba(215,45,123,.11);transform:translateY(-1px)}
+.vehicle img{border-radius:13px}
+.vehicle-placeholder{border-radius:13px;background:linear-gradient(135deg,#e5f1eb,#f9e8ef);font-family:"Playfair Display",serif;font-weight:600}
+.vehicle h3{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600}
+.vehicle .rate{font-family:"DM Sans",sans-serif;font-size:11px}
+.price{font-family:"DM Sans",sans-serif;font-size:27px;font-weight:800;color:var(--pink)}
+.vehicle p{font-family:"DM Sans",sans-serif;font-size:12px;line-height:1.6}
+button{font-family:"DM Sans",sans-serif;background:var(--teal);border-radius:12px;box-shadow:0 7px 17px rgba(7,91,99,.14);font-size:13px;font-weight:800;letter-spacing:.1px}
+button:hover{background:#08727a;box-shadow:0 9px 20px rgba(7,91,99,.2)}
+.vehicle button{border-radius:11px}
+.qot-no-availability{border-radius:17px;box-shadow:0 8px 24px rgba(7,63,76,.045)}
+.qot-no-availability strong{font-family:"Playfair Display",Georgia,serif;font-size:20px;font-weight:600}
+form{border-top:1px solid #ece4d8;padding-top:30px}
+form h2{font-family:"Playfair Display",Georgia,serif}
+label{font-family:"DM Sans",sans-serif;color:#55716d;font-size:11px;font-weight:700;letter-spacing:.2px}
+input{font-family:"DM Sans",sans-serif;border:1px solid #e4e5dc;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(7,91,99,.09)}
+.payment-choice{border:1px solid #ebe3d7;border-radius:17px;background:#fffdf9}
+.payment-choice legend{font-family:"Playfair Display",Georgia,serif;font-size:18px;font-weight:600}
+.payment-option{border:1px solid #e8e5dc;border-radius:13px}
+.payment-option:has(input:checked){border:1.5px solid var(--teal);padding:13.5px;box-shadow:0 5px 15px rgba(7,91,99,.07)}
+.consent{background:#f5f2ea;border:1px solid #eee6d9;border-radius:13px}
+.submit{background:linear-gradient(105deg,#d72d7b 0%,#c82a78 55%,#087b7e 100%);border-radius:13px;box-shadow:0 9px 23px rgba(195,43,118,.16);font-size:14px}
+.trust-row span{font-family:"DM Sans",sans-serif}
+.note{font-family:"DM Sans",sans-serif}
+@media(max-width:560px){
+ header{padding-top:47px;padding-bottom:22px}
+ main{width:calc(100% - 24px);margin:17px auto 36px}
+ .panel{border-radius:23px;padding:25px 18px}
+ .eyebrow{font-size:9px;letter-spacing:2.7px}
+ h1{font-size:clamp(32px,9vw,39px);line-height:1.12;margin:13px 0}
+ .intro{font-size:14px;line-height:1.75;margin-bottom:22px}
+ .progress{gap:5px;margin:23px auto 27px}
+ .progress-step{font-size:9px;gap:5px}
+ .progress-step .number{width:23px;height:23px}
+ .progress-line{max-width:25px}
+ .summary{gap:9px;margin:17px 0 27px}
+ .summary div{min-height:74px;padding:14px 14px;border-radius:14px}
+ .summary span{font-size:9px}
+ .summary strong{font-size:13px}
+ .section-kicker{margin:25px 0 9px;font-size:9px}
+ .vehicle-grid{grid-template-columns:1fr;gap:13px}
+ .vehicle{padding:13px;border-radius:17px}
+ .vehicle img{height:175px}
+ .vehicle.selected{padding:12.5px}
+ .field-grid{grid-template-columns:1fr}
+ .trust-row{gap:12px 17px}
+ .trust-row span{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.vehicle,button{transition:none!important}}
+</style>
 </head>
 <body>
 <header><div class="qot-language-control"><label for="qotLanguage">LANGUAGE</label><select id="qotLanguage" aria-label="Change language"><option value="en">English</option><option value="es">Español</option></select></div><div class="brand">Qué Onda<small>TRAVEL</small></div><div class="header-note">Private transportation · Los Cabos</div></header>
