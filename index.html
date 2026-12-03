@@ -4205,7 +4205,7 @@ function searchMapboxPlaces(input, container, kind) {
     if (!requestIsCurrent()) return;
     regionalMatches = places.filter(place => {
       const haystack = normalize([place.text, place.place_name, place.secondary_text].join(' '));
-      return haystack.includes(normalized) || normalized.split(/\\s+/).every(word => haystack.includes(word));
+      return haystack.includes(normalized) || normalized.split(/\s+/).every(word => haystack.includes(word));
     });
     const combined = [...localMatches, ...regionalMatches].slice(0, 12);
     if (combined.length) renderMapboxSuggestions(container, kind, combined);
