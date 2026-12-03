@@ -1013,6 +1013,30 @@ h2{
 }
 </style>
 
+
+<style id="qot-payment-jade-price-fix">
+/* Strong jade for the main fare; clear jade-green Mercado Pago CTA */
+#vehicleGrid .vehicle .price,
+#vehicleGrid .vehicle .price .qot-price-now,
+#vehicleGrid .vehicle .price strong{
+ color:#087c55!important;
+}
+#vehicleGrid .vehicle .qot-price-before{color:#89938a!important}
+#reservationForm:not(.qot-success) #continuePayPal{
+ color:#fff!important;
+ background:linear-gradient(105deg,#087c68 0%,#0b8b70 52%,#126a59 100%)!important;
+ border:1px solid #b8d3b9!important;
+ box-shadow:0 10px 23px rgba(8,124,85,.22)!important;
+}
+#reservationForm:not(.qot-success) #continuePayPal:hover{
+ background:linear-gradient(105deg,#066a59 0%,#08785f 52%,#105a4c 100%)!important;
+ box-shadow:0 12px 26px rgba(8,124,85,.28)!important;
+}
+#reservationForm:not(.qot-success) #continuePayPal:disabled{
+ opacity:.72;cursor:wait;
+}
+</style>
+
 </head>
 <body>
 <header><div class="qot-language-control"><label for="qotLanguage">LANGUAGE</label><select id="qotLanguage" aria-label="Change language"><option value="en">English</option><option value="es">Español</option></select></div><div class="brand">Qué Onda<small>TRAVEL</small></div><div class="header-note">Private transportation · Los Cabos</div></header>
@@ -1065,17 +1089,18 @@ h2{
 function getPreferredLanguage(){const selector=document.getElementById('qotLanguage');if(selector&&['en','es'].includes(selector.value))return selector.value;try{return localStorage.getItem('qot-language')==='en'?'en':'es';}catch(_){return 'en';}}
 const params=new URLSearchParams(location.search);
 const get=k=>params.get(k)||'';
+const isMpReturn=params.has('mp_return');
 const required=['pickup','destination','pickupLng','pickupLat','destinationLng','destinationLat','date','time','passengers','trip','km'];
-if(required.some(k=>!get(k))){document.getElementById('vehicleGrid').textContent='No encontramos los datos completos de tu recorrido. Regresa al inicio y vuelve a calcular tu viaje.';return;}
-const trip={pickup:get('pickup'),destination:get('destination'),date:get('date'),time:get('time'),passengers:Number(get('passengers')),trip:get('trip'),km:Number(get('km')),minutes:Number(get('minutes'))||0};
-if(!Number.isFinite(trip.km)||trip.km<=0||!Number.isFinite(trip.passengers)||trip.passengers<1){document.getElementById('vehicleGrid').textContent='Los datos del recorrido no son válidos. Regresa al inicio y vuelve a intentarlo.';return;}
+if(!isMpReturn&&required.some(k=>!get(k))){document.getElementById('vehicleGrid').textContent='No encontramos los datos completos de tu recorrido. Regresa al inicio y vuelve a calcular tu viaje.';return;}
+const trip={pickup:get('pickup'),destination:get('destination'),date:get('date')||'2000-01-01',time:get('time')||'00:00',passengers:Number(get('passengers'))||1,trip:get('trip')||'Sencillo',km:Number(get('km'))||1,minutes:Number(get('minutes'))||0};
+if(!isMpReturn&&(!Number.isFinite(trip.km)||trip.km<=0||!Number.isFinite(trip.passengers)||trip.passengers<1)){document.getElementById('vehicleGrid').textContent='Los datos del recorrido no son válidos. Regresa al inicio y vuelve a intentarlo.';return;}
 function caboLocalDateTime(date){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mazatlan',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date);
  const part=key=>parts.find(item=>item.type===key)?.value||'00';
  return part('year')+'-'+part('month')+'-'+part('day')+'T'+part('hour')+':'+part('minute');
 }
 const requestedDateTime=trip.date+'T'+trip.time;
-if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(requestedDateTime)||requestedDateTime<caboLocalDateTime(new Date())){document.getElementById('vehicleGrid').textContent='La fecha y hora del viaje deben ser futuras en horario de Los Cabos. Regresa al inicio y selecciona otro horario.';return;}
+if(!isMpReturn&&(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(requestedDateTime)||requestedDateTime<caboLocalDateTime(new Date()))){document.getElementById('vehicleGrid').textContent='La fecha y hora del viaje deben ser futuras en horario de Los Cabos. Regresa al inicio y selecciona otro horario.';return;}
 const airportPattern=/\b(aeropuerto|airport|sjd)\b/i;
 const airportTransfer=airportPattern.test(trip.pickup)||airportPattern.test(trip.destination);
 const airportRates={Jetta:{currency:"MXN",amount:999},Atlas:{currency:"USD",amount:99},Tiguan:{currency:"USD",amount:59}};
@@ -1252,7 +1277,7 @@ form.addEventListener('submit',async function(event){
    return;
   }
 
-  const {data:checkout,error:checkoutError}=await client.functions.invoke('mercadopago-checkout',{body:{action:'create',...payload,preferred_language:getPreferredLanguage(),return_url:location.href}});
+  const {data:checkout,error:checkoutError}=await client.functions.invoke('mercadopago-checkout',{body:{action:'create',...payload,preferred_language:getPreferredLanguage(),return_url:location.origin+location.pathname}});
   if(checkoutError||!checkout?.checkout_url)throw checkoutError||new Error(checkout?.error||'No se pudo iniciar Mercado Pago');
   status.textContent='Abriendo el pago seguro de Mercado Pago…';
   window.location.assign(checkout.checkout_url);
