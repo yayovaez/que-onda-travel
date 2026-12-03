@@ -6543,7 +6543,16 @@ window.qotCaboLocalDateTime = function (date) {
   const dateField=dateInput.closest('.qot-search-field');
   const timeField=timeInput.closest('.qot-search-field');
   dateField.classList.add('qot-date-field');timeField.classList.add('qot-time-field');
-  [dateInput,timeInput].forEach(el=>el.classList.add('qot-native-value'));
+  [dateInput,timeInput].forEach(el=>{
+   el.classList.add('qot-native-value');
+   el.tabIndex=-1;
+   el.setAttribute('aria-hidden','true');
+   el.style.pointerEvents='none';
+  });
+  /* Evitar que la etiqueta active el calendario/reloj nativo de iOS.
+     Los controles visibles personalizados son los únicos que abren los selectores. */
+  dateField.querySelector('label[for="qotDate"]')?.removeAttribute('for');
+  timeField.querySelector('label[for="qotTime"]')?.removeAttribute('for');
   const lang=()=>document.getElementById('qotLanguage')?.value==='es'?'es-MX':'en-US';
   const words=()=>lang()==='es-MX'?{
    date:'Selecciona tu fecha',dateSub:'Elige el día de tu traslado',time:'Selecciona la hora',timeSub:'¿A qué hora pasamos por ti?',
@@ -6555,6 +6564,7 @@ window.qotCaboLocalDateTime = function (date) {
   function makeTrigger(input,field,placeholder,kind){
    const b=document.createElement('button');b.type='button';b.className='qot-picker-trigger';
    b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label',placeholder);
+   b.setAttribute('data-qot-picker-kind',kind);
    b.innerHTML='<span></span>';field.appendChild(b);
    const refresh=()=>{
     let display=placeholder;
@@ -6725,6 +6735,17 @@ window.qotCaboLocalDateTime = function (date) {
 }
 .vehicle-limited-offer:before{content:"✦";font-size:11px;color:#E91E63}
 @media(max-width:760px){.vehicle-limited-offer{margin:0 0 10px}}
+</style>
+<style id="qot-prevent-native-picker-activation">
+#qotSearch .qot-native-value{
+  pointer-events:none!important;
+  position:absolute!important;
+  width:1px!important;height:1px!important;
+  opacity:0!important;
+  clip-path:inset(50%)!important;
+  overflow:hidden!important;
+}
+#qotSearch .qot-picker-trigger{position:relative;z-index:2;pointer-events:auto!important}
 </style>
 </body>
 </html>
