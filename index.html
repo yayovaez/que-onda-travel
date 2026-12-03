@@ -3731,14 +3731,20 @@ button,input,select,textarea{font-family:inherit}
 <style id="qot-featured-tiguan">
 /* Tiguan destacada en la flota sin alterar las tarifas de cálculo */
 .fleet-grid .vehicle-featured{
-  order:-1;
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);
+  align-items:stretch;
   position:relative;
   border:2px solid #00A6A6;
-  background:linear-gradient(150deg,#fff 0%,#f0faf6 100%);
+  background:linear-gradient(120deg,#fff 0%,#f0faf6 100%);
   box-shadow:0 16px 36px rgba(7,91,99,.17);
-  transform:translateY(-3px);
+  transform:none;
 }
-.vehicle-featured .vehicle-photo{height:215px}
+.vehicle-featured .vehicle-photo{height:100%;min-height:285px}
+.vehicle-featured .vehicle-info{align-self:center;padding:clamp(20px,3vw,34px)}
+.vehicle-featured .vehicle-info h3{font-size:clamp(28px,3vw,36px)}
+.vehicle-featured .vehicle-airport-special{max-width:440px}
 .vehicle-featured .vehicle-info h3{color:#075B63}
 .vehicle-featured-badge{
   display:inline-flex;
@@ -3773,8 +3779,13 @@ button,input,select,textarea{font-family:inherit}
 }
 .vehicle-featured .vehicle-link:hover{background:#c81755}
 @media(max-width:760px){
- .fleet-grid .vehicle-featured{transform:none}
- .vehicle-featured .vehicle-photo{height:205px}
+ .fleet-grid .vehicle-featured{
+   grid-column:auto;
+   display:block;
+   transform:none;
+ }
+ .vehicle-featured .vehicle-photo{height:205px;min-height:0}
+ .vehicle-featured .vehicle-info{padding:19px}
 }
 </style>
 </head>
@@ -3995,9 +4006,9 @@ button,input,select,textarea{font-family:inherit}
     <div class="field">
       <label>Vehículo</label>
       <select name="vehicle" id="vehicle" required>
-        <option value="Jetta" data-rate="26" selected>Volkswagen Jetta</option>
+        <option value="Tiguan" data-rate="75" selected>★ Volkswagen Tiguan · Recomendada · Ahorra $500 al aeropuerto</option>
+        <option value="Jetta" data-rate="26">Volkswagen Jetta</option>
         <option value="Atlas" data-rate="70">Volkswagen Atlas</option>
-        <option value="Tiguan" data-rate="75">★ Volkswagen Tiguan · Recomendada</option>
       </select>
     </div>
 
@@ -6603,5 +6614,15 @@ window.qotCaboLocalDateTime = function (date) {
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initQotBrandedPickers);else initQotBrandedPickers();
 })();
 </script>
+<style id="qot-tiguan-reservation-priority">
+/* Prioridad visual también dentro del selector de reserva */
+#reservar #vehicle{
+  border:2px solid #00A6A6!important;
+  background:linear-gradient(100deg,#f0faf6,#fff)!important;
+  color:#075B63!important;
+  font-weight:800!important;
+}
+#reservar #vehicle option:first-child{font-weight:800}
+</style>
 </body>
 </html>
