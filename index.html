@@ -2315,6 +2315,82 @@ button:disabled{opacity:.65;cursor:wait;transform:none!important}
   #experiencias .experience-intro{font-size:16px!important;line-height:1.65!important}
 }
 
+
+/* QOT · ACABADOS PREMIUM SUTILES (solo presentación) */
+:root{
+  --qot-shadow-soft:0 10px 28px rgba(7,43,47,.09);
+  --qot-shadow-hover:0 16px 34px rgba(7,43,47,.14);
+}
+header{
+  border-bottom:1px solid rgba(216,173,81,.72)!important;
+  box-shadow:0 5px 22px rgba(3,28,30,.12)!important;
+}
+nav a{
+  transition:color .2s ease,opacity .2s ease!important;
+}
+nav a:hover{opacity:.88}
+.language{
+  backdrop-filter:blur(8px);
+  transition:background .2s ease,color .2s ease,transform .2s ease!important;
+}
+.language:hover{
+  background:rgba(216,173,81,.12)!important;
+  transform:translateY(-1px);
+}
+.booking{
+  box-shadow:var(--qot-shadow-soft)!important;
+}
+.booking-form,.quote-preview,.booking-notice{
+  border-radius:16px!important;
+}
+.field input,.field select{
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease!important;
+}
+.field input:focus,.field select:focus{
+  outline:none!important;
+  border-color:#32aab0!important;
+  box-shadow:0 0 0 3px rgba(50,170,176,.15)!important;
+}
+.service,.vehicle,.experience{
+  border-radius:18px!important;
+  overflow:hidden;
+  box-shadow:var(--qot-shadow-soft)!important;
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease!important;
+}
+.service:hover,.vehicle:hover,.experience:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:var(--qot-shadow-hover)!important;
+}
+.service-icon{
+  filter:drop-shadow(0 3px 5px rgba(7,43,47,.12));
+}
+.vehicle-photo img,.experience-photo img{
+  transition:transform .45s ease!important;
+}
+.vehicle:hover .vehicle-photo img,.experience:hover .experience-photo img{
+  transform:scale(1.025);
+}
+.section-kicker{
+  letter-spacing:2.2px!important;
+}
+.section-title{
+  text-wrap:balance;
+}
+footer{
+  border-top:1px solid rgba(216,173,81,.45)!important;
+}
+:focus-visible{
+  outline:2px solid #32aab0!important;
+  outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+  nav a,.language,.field input,.field select,.service,.vehicle,.experience,
+  .vehicle-photo img,.experience-photo img{
+    transition:none!important;
+  }
+  .service:hover,.vehicle:hover,.experience:hover{transform:none!important}
+}
+
 </style>
 
 <style>
