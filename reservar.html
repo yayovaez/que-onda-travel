@@ -223,6 +223,165 @@ html:lang(es) .vehicle[data-vehicle="Tiguan"]:before{content:"OFERTA DESTACADA �
  padding:7px 10px;margin-top:8px;
 }
 </style>
+<style id="qot-waldorf-inspired-booking">
+:root{
+ --qot-teal:#075b63;--qot-deep:#073b43;--qot-pink:#d72d7b;
+ --qot-gold:#c7a66b;--qot-cream:#fffaf2;--qot-mint:#e8f4ef;
+}
+body{
+ background:
+  radial-gradient(ellipse at 4% 12%,rgba(215,45,123,.075),transparent 28rem),
+  radial-gradient(ellipse at 96% 30%,rgba(8,133,132,.10),transparent 30rem),
+  linear-gradient(180deg,#f7f1e6 0%,#fffdf8 42%,#f2f7f2 100%);
+ font-family:"Avenir Next","Segoe UI",Arial,sans-serif;
+}
+header{
+ min-height:188px;padding:34px 18px 30px;
+ background:
+  radial-gradient(circle at 82% 5%,rgba(255,255,255,.13),transparent 11rem),
+  radial-gradient(circle at 12% 100%,rgba(215,45,123,.12),transparent 16rem),
+  linear-gradient(118deg,#063f47 0%,#075b63 52%,#0a8582 100%);
+ border-bottom:4px solid var(--qot-gold);
+ box-shadow:0 12px 32px rgba(7,59,67,.14);
+}
+header:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;
+ background:repeating-linear-gradient(135deg,transparent 0 34px,rgba(255,255,255,.08) 35px,transparent 36px 70px);
+}
+header:after{
+ width:260px;height:260px;right:-70px;top:-155px;
+ border-color:rgba(255,255,255,.18);
+ box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 46px rgba(255,255,255,.025);
+}
+.brand{font-size:clamp(38px,7vw,54px);letter-spacing:-1.4px;text-shadow:0 3px 18px rgba(0,0,0,.12)}
+.brand small{font-size:11px;letter-spacing:7px;margin-top:7px}
+.header-note{font-size:11px;letter-spacing:2.3px;margin-top:14px}
+main{width:min(920px,calc(100% - 30px));margin:28px auto 64px}
+.panel{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,rgba(255,253,248,.98),rgba(255,249,239,.97) 62%,rgba(246,251,246,.98));
+ border:1px solid rgba(199,166,107,.56);border-radius:30px;
+ padding:clamp(22px,4.4vw,48px);
+ box-shadow:0 24px 70px rgba(7,59,67,.10),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.panel:before{
+ content:"";position:absolute;top:-125px;right:-120px;width:280px;height:280px;
+ border:1px solid rgba(7,91,99,.10);border-radius:50%;
+ box-shadow:0 0 0 22px rgba(7,91,99,.025),0 0 0 46px rgba(7,91,99,.02);
+ pointer-events:none;
+}
+.panel:after{
+ content:"";position:absolute;left:0;top:0;width:100%;height:5px;
+ background:linear-gradient(90deg,var(--qot-pink),var(--qot-gold),#0a9690);
+}
+.eyebrow{position:relative;margin:5px 0 12px;color:var(--qot-pink);font-size:11px;letter-spacing:3.5px}
+h1{position:relative;font-size:clamp(34px,6.5vw,51px);line-height:1.08;letter-spacing:-.8px;margin:14px auto 15px;max-width:720px}
+.intro{font-size:clamp(15px,2.2vw,17px);line-height:1.72;max-width:660px;color:#315e5c;margin-bottom:28px}
+.progress{margin:30px auto 34px;gap:10px}
+.progress-step{font-size:11px;letter-spacing:.15px}
+.progress-step .number{width:31px;height:31px;font-size:13px}
+.progress-step.active .number{box-shadow:0 0 0 5px rgba(7,91,99,.10),0 4px 12px rgba(7,91,99,.18)}
+.progress-line{height:2px;background:linear-gradient(90deg,#d8bd88,#e8dfd0)}
+.section-kicker{
+ display:flex;align-items:center;justify-content:center;gap:12px;
+ color:#ad8549;font-size:10px;letter-spacing:2.7px;margin:32px 0 13px;
+}
+.section-kicker:before,.section-kicker:after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,#d8bd88)}
+.section-kicker:after{transform:rotate(180deg)}
+.summary{gap:12px;margin:22px 0 34px}
+.summary div{
+ min-height:88px;padding:17px 18px 15px 20px;border-radius:17px;
+ background:linear-gradient(145deg,#fff 0%,#fffdf8 100%);
+ border:1px solid rgba(216,189,136,.43);
+ box-shadow:0 5px 16px rgba(7,59,67,.035);
+ transition:transform .2s,box-shadow .2s;
+}
+.summary div:first-child,.summary div:nth-child(2){border-left:3px solid var(--qot-teal)}
+.summary span{font-size:9px;letter-spacing:1.6px;color:#879790}
+.summary strong{font-size:14px;line-height:1.5;color:#123f45}
+h2{font-size:clamp(25px,4.5vw,34px);letter-spacing:-.35px;margin:8px 0 20px}
+.vehicle-grid{gap:17px;margin:20px 0 34px}
+.vehicle{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(199,166,107,.42);border-radius:22px;
+ padding:15px;background:linear-gradient(155deg,#fff 0%,#fffdf8 70%,#f4faf6 100%);
+ box-shadow:0 8px 24px rgba(7,59,67,.055);
+ transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+.vehicle:after{
+ content:"";position:absolute;z-index:-1;right:-48px;bottom:-65px;width:150px;height:150px;
+ border:1px solid rgba(7,91,99,.08);border-radius:50%;
+}
+.vehicle.selected{border:2px solid var(--qot-pink);padding:14px;box-shadow:0 14px 34px rgba(215,45,123,.15);transform:translateY(-3px)}
+.vehicle img{height:170px;border-radius:15px;box-shadow:0 5px 16px rgba(7,59,67,.08)}
+.vehicle h3{font-size:21px;letter-spacing:-.2px}
+.vehicle .rate{font-size:11px;color:#71857e}
+.price{font-size:27px}
+.qot-price-before{font-size:14px}
+.qot-price-now{font-size:29px;letter-spacing:-.6px}
+.qot-price-discount{font-size:11px;letter-spacing:.2px}
+.vehicle p{font-size:12px;line-height:1.6}
+.vehicle button{
+ border-radius:13px;min-height:48px;
+ background:linear-gradient(110deg,#075b63,#0a918b);
+ box-shadow:0 7px 17px rgba(7,91,99,.17);
+ letter-spacing:.15px;
+}
+.vehicle button:hover{box-shadow:0 10px 22px rgba(7,91,99,.23);transform:translateY(-1px)}
+.vehicle[data-vehicle="Tiguan"]{
+ border:2px solid rgba(215,45,123,.56)!important;
+ background:linear-gradient(150deg,#fff 0%,#fff9fc 58%,#f5fbf7 100%);
+ box-shadow:0 14px 32px rgba(215,45,123,.11)!important;
+}
+.vehicle[data-vehicle="Tiguan"]:before{
+ top:12px;left:12px;padding:8px 13px;border-radius:999px;
+ font-size:9px;letter-spacing:1.1px;
+}
+.vehicle[data-vehicle="Tiguan"] img{height:185px}
+.vehicle[data-vehicle="Tiguan"] .vehicle button{background:linear-gradient(110deg,#d72d7b,#b91f68)}
+.vehicle[data-vehicle="Tiguan"] .qot-tiguan-offer{
+ display:inline-flex;align-items:center;width:fit-content;
+ padding:8px 12px;border:1px solid rgba(8,125,104,.12);
+ background:linear-gradient(90deg,#e5f5ed,#f2faf5);color:#087d68;
+}
+form{border-top:1px solid rgba(199,166,107,.4);padding-top:30px}
+form h2{margin-bottom:10px}
+input{border-radius:13px;border-color:#d8e2dc;background:#fffdf9}
+input:focus{border-color:var(--qot-teal);box-shadow:0 0 0 4px rgba(7,91,99,.10)}
+.payment-choice{border-color:rgba(199,166,107,.45);border-radius:18px;background:linear-gradient(145deg,#fff,#fffaf2)}
+.payment-option{border-radius:14px;background:#fffdf9}
+.payment-option:has(input:checked){border-color:var(--qot-teal);background:#f1f8f4;box-shadow:0 7px 18px rgba(7,91,99,.08)}
+.submit{border-radius:15px;background:linear-gradient(110deg,#075b63,#0a9991);box-shadow:0 9px 22px rgba(7,91,99,.19)}
+#continuePayPal{background:linear-gradient(110deg,#f5c75b,#e5a92f)!important;color:#173e46!important}
+.trust-row{gap:12px 24px;margin-top:30px}
+.trust-row span{font-size:14px;background:rgba(255,255,255,.68);border:1px solid rgba(199,166,107,.26);border-radius:999px;padding:10px 14px;box-shadow:0 4px 12px rgba(7,59,67,.035)}
+.trust-row b{font-size:18px}
+.note{font-size:12px!important;letter-spacing:.35px;color:#41696a!important}
+.qot-no-availability{border-radius:18px}
+@media(max-width:560px){
+ header{min-height:174px;padding:42px 16px 25px}
+ .brand{font-size:43px}
+ .header-note{font-size:9px;letter-spacing:1.5px}
+ main{width:calc(100% - 22px);margin:15px auto 34px}
+ .panel{border-radius:24px;padding:25px 17px 24px}
+ h1{font-size:36px;line-height:1.12}
+ .intro{font-size:15px;line-height:1.65;margin-bottom:22px}
+ .progress{margin:24px auto 29px;gap:5px}
+ .progress-step{font-size:9px}
+ .progress-step .number{width:27px;height:27px}
+ .progress-line{max-width:25px}
+ .summary{gap:9px;margin:18px 0 29px}
+ .summary div{min-height:78px;padding:14px 13px;border-radius:14px}
+ .summary strong{font-size:13px}
+ .section-kicker{margin:27px 0 12px;font-size:9px;letter-spacing:2.2px}
+ .vehicle-grid{gap:13px}
+ .vehicle{padding:13px;border-radius:19px}
+ .vehicle img{height:175px}
+ .vehicle[data-vehicle="Tiguan"] img{height:190px}
+ .trust-row span{font-size:12px;padding:9px 11px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
 <header><div class="qot-language-control"><label for="qotLanguage">LANGUAGE</label><select id="qotLanguage" aria-label="Change language"><option value="en">English</option><option value="es">Español</option></select></div><div class="brand">Qué Onda<small>TRAVEL</small></div><div class="header-note">Private transportation · Los Cabos</div></header>
