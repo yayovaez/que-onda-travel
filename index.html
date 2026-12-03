@@ -3960,7 +3960,7 @@ function positionMapboxSuggestions(container, kind) {
   }
   container._qotReposition = place;
   place();
-  window.addEventListener('scroll', place, true, { passive: true });
+  window.addEventListener('scroll', place, { capture: true, passive: true });
   window.addEventListener('resize', place);
 }
 function renderMapboxSuggestions(container, kind, features) {
@@ -4378,7 +4378,7 @@ function searchMapboxPlaces(input, container, kind) {
 function attachMapboxAutocomplete(input, container, kind) {
   // No cancelar pointerdown: en Safari/iOS puede impedir que se dispare el click de la sugerencia.
   // El blur ya espera 450 ms antes de ocultar la lista, dando tiempo al toque para seleccionar.
-  input.addEventListener('focus',()=>{activeRouteField=kind;});
+  input.addEventListener('focus',()=>{activeRouteField=kind; clearMapboxSuggestions(kind === 'pickup' ? destinationSuggestions : pickupSuggestions);});
   input.addEventListener('click',()=>{activeRouteField=kind;});
   input.addEventListener('input', () => {
     activeRouteField = kind;
