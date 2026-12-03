@@ -468,7 +468,7 @@ const vehicles=[
 ];
 const grid=document.getElementById('vehicleGrid'),form=document.getElementById('reservationForm');
 let selected=null;
-let usdMxnRate=null;
+let usdMxnRate=17.5; // Fallback only; replaced by the live rate before refreshing displayed fares.
 function fareLabel(amount){
  const mxn='$'+Number(amount).toLocaleString('es-MX')+' MXN';
  const usd=usdMxnRate?'$'+(Number(amount)/usdMxnRate).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' USD':null;
@@ -476,7 +476,7 @@ function fareLabel(amount){
  return usd?mxn+' <span style="font-size:12px;color:#71817c">· aprox. '+usd+'</span>':mxn;
 }
 const usdRatePromise=fetch('https://hubfiscal.mx/api/v1/public/fx/today').then(r=>{if(!r.ok)throw new Error('FX unavailable');return r.json();}).then(data=>{const rate=Number(data?.rate);if(Number.isFinite(rate)&&rate>1)usdMxnRate=rate-1;}).catch(()=>{});
-function regularFare(v){return Math.round((airportTransfer?airportRates[v.name]:Math.max(80,trip.km*v.rate))*multiplier);}
+function regularFare(v){const airportBase=airportTransfer?(v.name==='Atlas'?Math.round(95*usdMxnRate):airportRates[v.name]):Math.max(80,trip.km*v.rate);return Math.round(airportBase*multiplier);}
 function originalPrice(v){return v.name==='Tiguan'?regularFare(v)+500*multiplier:regularFare(v);}
 function price(v){const base=regularFare(v);return trip.trip==='Redondo'?Math.round(base*0.85):base;}
 function requiredAdvanceHours(v){if(v.name==='Atlas'||v.name==='Tiguan')return 4;return airportTransfer?2:0.75;}
