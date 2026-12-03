@@ -351,7 +351,8 @@ async function render(){
   const card=document.createElement('article');card.className='vehicle';card.dataset.vehicle=v.name;
   const img=v.image?document.createElement('img'):document.createElement('div');if(v.image){img.src=v.image;img.alt=v.label;}else{img.className='vehicle-placeholder';img.textContent=v.label;img.setAttribute('role','img');img.setAttribute('aria-label',v.label);}
   const title=document.createElement('h3');title.textContent=v.label;
-  const rate=document.createElement('div');rate.className='rate';rate.textContent=airportTransfer?(getPreferredLanguage()==='en'?'Fixed airport transfer fare':'Tarifa fija de aeropuerto'):(getPreferredLanguage()==='en'?'
+  const rate=document.createElement('div');rate.className='rate';rate.textContent=airportTransfer?(getPreferredLanguage()==='en'?'Fixed airport transfer fare':'Tarifa fija de aeropuerto'):(getPreferredLanguage()==='en'?'$'+v.rate+' MXN per km':'$'+v.rate+' MXN por km');
+  const total=document.createElement('div');
   total.className='price';
   if(v.name==='Tiguan'||trip.trip==='Redondo'){
    const before=document.createElement('span');
