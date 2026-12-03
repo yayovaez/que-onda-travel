@@ -594,7 +594,7 @@ header{
 <script>
 (function(){
 'use strict';
-function getPreferredLanguage(){try{return localStorage.getItem('qot-language')==='en'?'en':'es';}catch(_){return 'es';}}
+function getPreferredLanguage(){const selector=document.getElementById('qotLanguage');if(selector&&['en','es'].includes(selector.value))return selector.value;try{return localStorage.getItem('qot-language')==='en'?'en':'es';}catch(_){return 'en';}}
 const params=new URLSearchParams(location.search);
 const get=k=>params.get(k)||'';
 const required=['pickup','destination','pickupLng','pickupLat','destinationLng','destinationLat','date','time','passengers','trip','km'];
@@ -617,7 +617,7 @@ const fmtDate=new Date(trip.date+'T12:00:00').toLocaleDateString(preferredLocale
 const displayTime=new Date('2000-01-01T'+trip.time+':00').toLocaleTimeString(preferredLocale,{hour:'2-digit',minute:'2-digit',hour12:getPreferredLanguage()==='en'});
 document.getElementById('pickupText').textContent=trip.pickup;
 document.getElementById('destinationText').textContent=trip.destination;
-document.getElementById('dateText').textContent=fmtDate+' · '+displayTime;
+const dateTextNode=document.getElementById('dateText');dateTextNode.dataset.isoDate=trip.date;dateTextNode.dataset.time=trip.time;dateTextNode.textContent=fmtDate+' · '+displayTime;
 document.getElementById('passengerText').textContent=trip.passengers+' · '+(getPreferredLanguage()==='en'?(trip.trip==='Redondo'?'Round trip':'One-way'):(trip.trip==='Redondo'?'Redondo':'Sencillo'));
 document.getElementById('routeDistance').textContent=trip.km.toLocaleString('es-MX',{maximumFractionDigits:1})+' km';
 document.getElementById('routeTime').textContent=trip.minutes+' min aprox.';
@@ -715,10 +715,11 @@ async function render(){
   });
   card.append(img,title,rate,total,detail,button);grid.append(card);
  });
- if(!grid.children.length)grid.textContent='No hay vehículos para mostrar.';
+ if(!grid.children.length)grid.textContent=getPreferredLanguage()==='en'?'No vehicles to display.':'No hay vehículos para mostrar.';
  const noAvailability=document.getElementById('noVehicleAvailability');
  if(noAvailability)noAvailability.hidden=availableCount>0;
 }
+window.addEventListener('qot-language-change',()=>{if(!form.classList.contains('qot-success'))render();});
 const payPalChoice=form.querySelector('input[name="paymentMethod"][value="card"]');
 const payPalCta=document.getElementById('continuePayPal');
 const submitCta=document.getElementById('sendReservation');
@@ -859,6 +860,7 @@ const dict={
 "Private transportation · Los Cabos":"Private transportation · Los Cabos",
 "UNA EXPERIENCIA A TU MEDIDA":"A RIDE TAILORED TO YOU",
 "Tu viaje por ":"Your journey through ",
+"merece comenzar de la mejor manera. Revisa tu itinerario, elige tu vehículo y nosotros nos encargamos del resto.":"deserves the best start. Review your itinerary, choose your vehicle, and we’ll take care of the rest.",
 " merece comenzar de la mejor manera. Revisa tu itinerario, elige tu vehículo y nosotros nos encargamos del resto.":" deserves the best start. Review your itinerary, choose your vehicle, and we’ll take care of the rest.",
 "Progreso de reservación":"Booking progress","Tu viaje":"Your trip","Vehículo":"Vehicle","Tus datos":"Your details",
 "TU ITINERARIO":"YOUR ITINERARY","Desde":"From","Hasta":"To","Fecha y hora":"Date & time","Pasajeros / viaje":"Passengers / trip","Distancia aproximada":"Approximate distance","Tiempo estimado":"Estimated time",
@@ -875,7 +877,7 @@ const dict={
 "Los datos del recorrido no son válidos. Regresa al inicio y vuelve a intentarlo.":"Your trip details are invalid. Please return to the home page and try again.",
 "Los datos del recorrido no son válidos. Regresa al inicio y vuelve a intentarlo.":"Your trip details are invalid. Please return to the home page and try again.",
 "La fecha y hora del viaje deben ser futuras en horario de Los Cabos. Regresa al inicio y selecciona otro horario.":"Your trip date and time must be in the future in Los Cabos time. Please return to the home page and choose another time.",
-"Tarifa estimada · Sujeta a confirmación":"Estimated fare · Subject to confirmation","Elegir este vehículo":"Choose this vehicle","Vehículo seleccionado":"Vehicle selected","No hay vehículos para mostrar.":"No vehicles to display.",
+"Tarifa fija de aeropuerto":"Fixed airport transfer fare","Aprox. ":"Approx. ","Cobro en MXN":"Charged in MXN","Sujeto a disponibilidad · Tarifa estimada":"Subject to availability · Estimated fare","OFERTA ESPECIAL · Ahorras $500 MXN por traslado":"SPECIAL OFFER · Save $500 MXN per transfer","Tarifa estimada · Sujeta a confirmación":"Estimated fare · Subject to confirmation","Elegir este vehículo":"Choose this vehicle","Vehículo seleccionado":"Vehicle selected","No hay vehículos para mostrar.":"No vehicles to display.",
 "Error al procesar reservación:":"Error processing your booking:","No pudimos continuar. No se registró tu reservación. Revisa tus datos e inténtalo de nuevo.":"We couldn’t continue. Your booking was not submitted. Please check your details and try again.",
 "Verificando tu pago…":"Verifying your payment…","Estamos comprobando tu pago de forma segura. Por favor, no cierres esta página.":"We’re securely checking your payment. Please don’t close this page.",
 "No pudimos verificar el pago todavía":"We couldn’t verify your payment yet","No se registró una reservación. Contacta a Qué Onda Travel antes de volver a intentar el cobro.":"No booking was registered. Please contact Qué Onda Travel before attempting another payment.",
@@ -919,7 +921,9 @@ function apply(lang){
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))translateText(n);
  document.querySelectorAll('input,textarea,button,select,label').forEach(rememberAttrs);
  const lab=document.querySelector('.qot-language-control label');if(lab)lab.textContent=current==='en'?'LANGUAGE':'IDIOMA';
- try{localStorage.setItem('qot-language',current)}catch(e){}
+ const dateNode=document.getElementById('dateText');if(dateNode?.dataset.isoDate){const locale=current==='en'?'en-US':'es-MX';const date=new Date(dateNode.dataset.isoDate+'T12:00:00');const time=new Date('2000-01-01T'+dateNode.dataset.time+':00');dateNode.textContent=date.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+time.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit',hour12:current==='en'});}
+  window.dispatchEvent(new Event('qot-language-change'));
+  try{localStorage.setItem('qot-language',current)}catch(e){}
 }
 if(selector){
  let saved='en';try{saved=localStorage.getItem('qot-language')||'en'}catch(e){}
