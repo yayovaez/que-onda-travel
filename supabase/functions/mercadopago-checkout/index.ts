@@ -19,6 +19,21 @@ Deno.serve(async (req: Request) => {
 
     const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.1");
     const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
+    async function sendBookingConfirmationEmail(bookingId: string): Promise<boolean> {
+      try {
+        const response = await fetch(supabaseUrl + "/functions/v1/send-booking-email", {
+          method: "POST",
+          headers: { "Authorization": "Bearer " + serviceKey, "apikey": serviceKey, "Content-Type": "application/json" },
+          body: JSON.stringify({ booking_id: bookingId, event: "status_changed", status: "confirmed" }),
+        });
+        const result = await response.json().catch(() => ({}));
+        return response.ok && (result?.sent === true || result?.alreadyProcessed === true);
+      } catch (error) {
+        console.error("Automatic customer confirmation email failed", error);
+        return false;
+      }
+    }
+
     const payload = await req.json();
     const action = String(payload?.action || "");
 
@@ -124,7 +139,8 @@ Deno.serve(async (req: Request) => {
         description: "Transporte privado - Qué Onda Travel",
         payer: { email },
         items: [{ title: "Traslado privado " + vehicle + " · " + tripType, quantity: 1, unit_price: amount.toFixed(2), type: "travel", category_id: "travels" }],
-        config: { online: { success_url: successUrl.toString(), failure_url: failureUrl.toString(), pending_url: pendingUrl.toString(), auto_return: "approved" } },
+        notification_url: supabaseUrl + "/functions/v1/mercadopago-webhook",
+      config: { online: { success_url: successUrl.toString(), failure_url: failureUrl.toString(), pending_url: pendingUrl.toString(), auto_return: "approved" } },
       };
       const mpResponse = await fetch("https://api.mercadopago.com/v1/orders", {
         method: "POST",
@@ -150,7 +166,10 @@ Deno.serve(async (req: Request) => {
         .select("*").eq("id", sessionId).maybeSingle();
       if (sessionError) throw sessionError;
       if (!session || !session.mercadopago_order_id) return json({ error: "No encontramos esta sesión de Mercado Pago." }, 404);
-      if (session.booking_id && session.status === "paid") return json({ ok: true, payment_status: "paid", booking_id: session.booking_id, amount_mxn: session.estimated_total_mxn, trip: { customer_name: session.customer_name, pickup: session.pickup, destination: session.destination, travel_date: session.travel_date, travel_time: session.travel_time, passengers: session.passengers, vehicle: session.vehicle, preferred_language: session.preferred_language || "es" } });
+      if (session.booking_id && session.status === "paid") {
+        const emailSent = await sendBookingConfirmationEmail(session.booking_id);
+        return json({ ok: true, payment_status: "paid", booking_status: "confirmed", email_sent: emailSent, booking_id: session.booking_id, amount_mxn: session.estimated_total_mxn, trip: { customer_name: session.customer_name, pickup: session.pickup, destination: session.destination, travel_date: session.travel_date, travel_time: session.travel_time, passengers: session.passengers, vehicle: session.vehicle, preferred_language: session.preferred_language || "es" } });
+      }
       if (session.status !== "created" || new Date(session.expires_at).getTime() < Date.now()) return json({ error: "La sesión de pago venció. Inicia una nueva reservación." }, 409);
 
       const mpResponse = await fetch("https://api.mercadopago.com/v1/orders/" + encodeURIComponent(session.mercadopago_order_id), {
@@ -181,26 +200,11 @@ Deno.serve(async (req: Request) => {
       if (!completionRow?.booking_id) throw new Error("Could not complete paid booking");
       const bookingId = completionRow.booking_id;
       if (completionRow.already_paid) {
-        return json({ ok: true, payment_status: "paid", booking_status: "confirmed", email_sent: false, booking_id: bookingId, amount_mxn: session.estimated_total_mxn, trip: { customer_name: session.customer_name, pickup: session.pickup, destination: session.destination, travel_date: session.travel_date, travel_time: session.travel_time, passengers: session.passengers, vehicle: session.vehicle } });
+        const emailSent = await sendBookingConfirmationEmail(bookingId);
+        return json({ ok: true, payment_status: "paid", booking_status: "confirmed", email_sent: emailSent, booking_id: bookingId, amount_mxn: session.estimated_total_mxn, trip: { customer_name: session.customer_name, pickup: session.pickup, destination: session.destination, travel_date: session.travel_date, travel_time: session.travel_time, passengers: session.passengers, vehicle: session.vehicle } });
       }
 
-      let emailSent = false;
-      try {
-        const emailResponse = await fetch(supabaseUrl + "/functions/v1/send-booking-email", {
-          method: "POST",
-          headers: {
-            "Authorization": "Bearer " + serviceKey,
-            "apikey": serviceKey,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ booking_id: bookingId, event: "status_changed", status: "confirmed" }),
-        });
-        const emailResult = await emailResponse.json().catch(() => ({}));
-        emailSent = emailResponse.ok && emailResult?.sent === true;
-        if (!emailResponse.ok) console.error("Automatic customer confirmation email failed", emailResponse.status, emailResult);
-      } catch (emailError) {
-        console.error("Automatic customer confirmation email failed", emailError);
-      }
+      const emailSent = await sendBookingConfirmationEmail(bookingId);
       return json({ ok: true, payment_status: "paid", booking_status: "confirmed", email_sent: emailSent, booking_id: bookingId, amount_mxn: session.estimated_total_mxn, trip: { customer_name: session.customer_name, pickup: session.pickup, destination: session.destination, travel_date: session.travel_date, travel_time: session.travel_time, passengers: session.passengers, vehicle: session.vehicle } });
     }
     return json({ error: "Unknown action" }, 400);
