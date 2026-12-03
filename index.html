@@ -6494,27 +6494,33 @@ window.qotCaboLocalDateTime = function (date) {
 .qot-picker-confirm{border:0;background:linear-gradient(100deg,#075B63,#00A6A6);color:#fff;box-shadow:0 7px 16px rgba(7,91,99,.2)}
 .qot-time-selects{display:grid;grid-template-columns:1fr 1fr .82fr;gap:10px;margin:22px 0}
 .qot-time-unit select{padding-left:8px;padding-right:24px!important}
-@media(max-width:360px){.qot-time-selects{gap:7px}.qot-time-unit select{font-size:19px!important}}
-.qot-time-unit label{display:block;margin:0 0 7px;color:#68817a;font-size:11px;font-weight:800}
-.qot-time-unit select{
-  width:100%;height:58px;padding:0 14px;border:1px solid #E91E63;border-radius:14px;
-  background:#17131A!important;
-  color:#FF4F9A!important;
-  -webkit-text-fill-color:#FF4F9A!important;
+@media(max-width:360px){.qot-time-selects{gap:7px}.qot-time-unit select{
+  box-sizing:border-box;
+  width:100%;height:58px;padding:0 30px 0 12px!important;
+  border:1.5px solid rgba(233,30,99,.62)!important;
+  border-radius:14px;
+  background-color:#fff!important;
+  color:#202124!important;
+  -webkit-text-fill-color:#202124!important;
   font:800 22px 'Manrope',sans-serif;
   text-align:center;
   appearance:none!important;
   -webkit-appearance:none!important;
-  color-scheme:dark;
-  box-shadow:inset 0 0 0 1px rgba(233,30,99,.16),0 5px 14px rgba(201,31,112,.12);
-  background-image:linear-gradient(45deg,transparent 50%,#FF4F9A 50%),linear-gradient(135deg,#FF4F9A 50%,transparent 50%)!important;
+  color-scheme:light;
+  box-shadow:0 0 0 1px rgba(233,30,99,.08),0 0 12px rgba(233,30,99,.16)!important;
+  background-image:linear-gradient(45deg,transparent 50%,#E91E63 50%),linear-gradient(135deg,#E91E63 50%,transparent 50%)!important;
   background-position:calc(100% - 18px) 25px,calc(100% - 12px) 25px!important;
   background-size:6px 6px,6px 6px!important;
   background-repeat:no-repeat!important;
 }
+.qot-time-unit select:focus{
+  outline:none!important;
+  border-color:#E91E63!important;
+  box-shadow:0 0 0 2px rgba(233,30,99,.12),0 0 16px rgba(233,30,99,.22)!important;
+}
 .qot-time-unit select option{
-  background:#17131A!important;
-  color:#FF4F9A!important;
+  background:#fff!important;
+  color:#202124!important;
 }
 .qot-time-preview{margin:12px 0 0;padding:14px;border-radius:14px;background:#e8f6f1;text-align:center;color:#075B63;font-size:12px;font-weight:700}
 @media(max-width:420px){
