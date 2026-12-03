@@ -209,7 +209,7 @@ body.qot-payment-return #reservationForm.qot-success{margin-top:0!important}
  position:relative;
 }
 .vehicle[data-vehicle="Tiguan"]:before{
- content:"TOP PICK · SPECIAL OFFER";
+ content:"RECOMMENDED";
  position:absolute;z-index:2;top:13px;left:13px;
  padding:7px 12px;border-radius:20px;
  background:linear-gradient(100deg,#d72d7b,#ed5a9b);
@@ -217,7 +217,7 @@ body.qot-payment-return #reservationForm.qot-success{margin-top:0!important}
  box-shadow:0 5px 14px rgba(215,45,123,.25);
 }
 .vehicle[data-vehicle="Tiguan"] .qot-price-now{font-size:30px}
-html:lang(es) .vehicle[data-vehicle="Tiguan"]:before{content:"OFERTA DESTACADA · TIGUAN"}
+html:lang(es) .vehicle[data-vehicle="Tiguan"]:before{content:"RECOMENDADA"}
 .vehicle[data-vehicle="Tiguan"] .qot-tiguan-offer{
  color:#087d68;background:#e7f7f0;border-radius:20px;
  padding:7px 10px;margin-top:8px;
@@ -610,7 +610,7 @@ const requestedDateTime=trip.date+'T'+trip.time;
 if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(requestedDateTime)||requestedDateTime<caboLocalDateTime(new Date())){document.getElementById('vehicleGrid').textContent='La fecha y hora del viaje deben ser futuras en horario de Los Cabos. Regresa al inicio y selecciona otro horario.';return;}
 const airportPattern=/\b(aeropuerto|airport|sjd)\b/i;
 const airportTransfer=airportPattern.test(trip.pickup)||airportPattern.test(trip.destination);
-const airportRates={Jetta:999,Atlas:1499,Tiguan:1250};
+const airportRates={Jetta:{currency:"MXN",amount:999},Atlas:{currency:"USD",amount:99},Tiguan:{currency:"USD",amount:59}};
 const multiplier=trip.trip==='Redondo'?2:1;
 const preferredLocale=getPreferredLanguage()==='en'?'en-US':'es-MX';
 const fmtDate=new Date(trip.date+'T12:00:00').toLocaleDateString(preferredLocale,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -643,8 +643,8 @@ function fareLabel(amount){
  return usd?'<span>'+mxn+'</span><span style="'+secondaryStyle+'">Aprox. '+usd+' · '+note+'</span>':mxn;
 }
 const usdRatePromise=fetch('https://hubfiscal.mx/api/v1/public/fx/today').then(r=>{if(!r.ok)throw new Error('FX unavailable');return r.json();}).then(data=>{const rate=Number(data?.rate);if(Number.isFinite(rate)&&rate>1)usdMxnRate=rate-1;}).catch(()=>{});
-function regularFare(v){const airportBase=airportTransfer?(v.name==='Atlas'?Math.round(99*usdMxnRate):v.name==='Tiguan'?Math.round(59*usdMxnRate):airportRates[v.name]):Math.max(80,trip.km*v.rate);return Math.round(airportBase*multiplier);}
-function originalPrice(v){return v.name==='Tiguan'?regularFare(v)+500*multiplier:regularFare(v);}
+function regularFare(v){const airportFare=airportRates[v.name];const airportBase=airportTransfer?(airportFare.currency==="USD"?Math.round(airportFare.amount*usdMxnRate):airportFare.amount):Math.max(80,trip.km*v.rate);return Math.round(airportBase*multiplier);}
+function originalPrice(v){return regularFare(v);}
 function price(v){const base=regularFare(v);return trip.trip==='Redondo'?Math.round(base*0.85):base;}
 function requiredAdvanceHours(v){if(v.name==='Atlas'||v.name==='Tiguan')return 4;return airportTransfer?2:0.75;}
 async function render(){
@@ -680,7 +680,7 @@ async function render(){
   const rate=document.createElement('div');rate.className='rate';rate.textContent=airportTransfer?(getPreferredLanguage()==='en'?'Fixed airport transfer fare':'Tarifa fija de aeropuerto'):(getPreferredLanguage()==='en'?'$'+v.rate+' MXN per km':'$'+v.rate+' MXN por km');
   const total=document.createElement('div');
   total.className='price';
-  if(v.name==='Tiguan'||trip.trip==='Redondo'){
+  if(trip.trip==='Redondo'){
    const before=document.createElement('span');
    before.className='qot-price-before';
    before.innerHTML=fareLabel(originalPrice(v));
@@ -688,11 +688,6 @@ async function render(){
    now.className='qot-price-now';
    now.innerHTML=fareLabel(price(v));
    total.append(before,now);
-   if(v.name==='Tiguan'){
-    const offer=document.createElement('small');offer.className='qot-price-discount qot-tiguan-offer';
-    offer.textContent=getPreferredLanguage()==='en'?'SPECIAL OFFER · Save $500 MXN per transfer':'OFERTA ESPECIAL · Ahorras $500 MXN por traslado';
-    total.append(offer);
-   }
    if(trip.trip==='Redondo'){
     const label=document.createElement('small');label.className='qot-price-discount';
     label.textContent=getPreferredLanguage()==='en'?'15% off round-trip service':'15% de descuento por viaje redondo';
@@ -783,10 +778,9 @@ form.addEventListener('submit',async function(event){
  }
  try{
   if(paymentMethod==='cash'){
-   const cashPayload={...payload,preferred_language:getPreferredLanguage(),payment_method:'cash',estimated_total_mxn:price(selected),status:'pending'};
-   const {error}=await client.from('booking_requests').insert(cashPayload);
-   if(error)throw error;
-   showConfirmation(false,price(selected));
+   const {data:cashResult,error:cashError}=await client.functions.invoke('mercadopago-checkout',{body:{action:'cash',...payload,preferred_language:getPreferredLanguage()}});
+   if(cashError||!cashResult?.ok)throw cashError||new Error(cashResult?.error||'No se pudo registrar la solicitud.');
+   showConfirmation(false,Number(cashResult.amount_mxn));
    return;
   }
 
