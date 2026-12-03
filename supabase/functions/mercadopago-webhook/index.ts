@@ -37,7 +37,7 @@ Deno.serve(async (req: Request) => {
     if (!accessToken || !webhookSecret || !supabaseUrl || !serviceKey) return json({ error: "Webhook is not configured" }, 503);
     const url = new URL(req.url);
     const body = await req.json().catch(() => ({}));
-    const dataId = String(url.searchParams.get("data.id") || body?.data?.id || "");
+    const dataId = String(url.searchParams.get("data.id") || ""); // Mercado Pago signs the query-string data.id; do not substitute an unsigned body value.
     const eventType = String(url.searchParams.get("type") || body?.type || "");
     if (eventType && eventType !== "order") return json({ ok: true, ignored: true });
     if (!dataId || !(await validSignature(req, dataId, webhookSecret))) return json({ error: "Invalid webhook signature" }, 401);
