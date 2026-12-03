@@ -2592,13 +2592,22 @@ a:focus-visible,button:focus-visible{outline-color:#d4c1a2!important}
 .booking .field{position:relative;z-index:1;overflow:visible}
 .booking .field:focus-within{z-index:80}
 .booking-form{overflow:visible}
-.mapbox-suggestions{position:relative;z-index:100;display:block;width:100%;box-sizing:border-box;background:#171512;border:1px solid #b69a78;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.45);overflow-y:auto;overflow-x:hidden;margin-top:8px;max-height:220px}
+.booking .field{position:relative;min-width:0;overflow:visible}
+.booking .field:focus-within{z-index:120}
+.mapbox-suggestions{position:absolute;z-index:9999;top:calc(100% + 8px);left:0;right:0;display:block;width:100%;box-sizing:border-box;background:#fffefa;border:1px solid #b8d5cf;border-radius:16px;box-shadow:0 16px 38px rgba(7,55,68,.2);overflow-y:auto;overflow-x:hidden;margin:0;max-height:min(42vh,360px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .mapbox-suggestions[hidden]{display:none!important}
-.mapbox-suggestions button{display:block;width:100%;min-height:54px;padding:12px 14px;text-align:left;background:#171512;border:0;border-bottom:1px solid rgba(182,154,120,.2);color:#f5eee5;font:inherit;cursor:pointer;touch-action:manipulation}
-.mapbox-suggestions .suggestion-error{padding:12px 14px;color:#f5d9b5;font-size:13px}
+.mapbox-suggestions button{display:block;width:100%;min-height:62px;padding:12px 15px;text-align:left;background:#fffefa;border:0;border-bottom:1px solid #e9eee9;color:#164b50;font:inherit;cursor:pointer;touch-action:manipulation}
+.mapbox-suggestions .suggestion-error{padding:14px;color:#6c7774;font-size:13px}
 .mapbox-suggestions button:last-child{border-bottom:0}
-.mapbox-suggestions button:hover,.mapbox-suggestions button:focus{background:#30271e;outline:none}
-.mapbox-suggestions small{display:block;color:#b9ad9d;font-size:11px;margin-top:3px}
+.mapbox-suggestions button:hover,.mapbox-suggestions button:focus{background:#f3faf8;outline:none}
+.mapbox-suggestions button span{display:block;font-weight:750;font-size:15px;line-height:1.3}
+.mapbox-suggestions small{display:block;color:#74827e;font-size:12px;line-height:1.35;margin-top:4px}
+.mapbox-suggestions .suggestion-more{position:sticky;bottom:0;background:#f5faf7;color:#08736f;border-top:1px solid #d8e8e2;text-align:center;font-weight:750;min-height:48px}
+@media(max-width:620px){
+ .booking-form .field:has(#pickupSuggestions),.booking-form .field:has(#destinationSuggestions){grid-column:1/-1}
+ .mapbox-suggestions{max-height:min(44vh,390px);border-radius:14px}
+ .mapbox-suggestions button{min-height:60px;padding:13px 14px}
+}
 .mapbox-route-status{min-height:1.2em;color:#f0dfbd;font-size:15px;line-height:1.5;font-weight:600;margin:8px 0 14px}
 .mapbox-route-status:not(:empty){display:block;padding:14px 16px;background:linear-gradient(110deg,rgba(201,164,91,.17),rgba(201,164,91,.07));border:1px solid rgba(201,164,91,.55);border-left:4px solid #c9a45b;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 @media(max-width:620px){.mapbox-route-status:not(:empty){font-size:15px;padding:14px;line-height:1.55}}
@@ -3888,45 +3897,71 @@ function renderMapboxSuggestions(container, kind, features) {
   container.innerHTML = '';
   if (!features.length) {
     const empty = document.createElement('div');
-    empty.textContent = 'No encontramos coincidencias. Prueba con otra referencia.';
-    empty.style.padding = '12px 14px';
-    empty.style.color = '#c2b7a6';
+    empty.className = 'suggestion-error';
+    empty.textContent = 'No encontramos coincidencias. Prueba con el nombre del hotel, comercio o una referencia cercana.';
     container.appendChild(empty);
     container.hidden = false;
     return;
   }
-  features.forEach(feature => {
-    const option = document.createElement('button');
-    option.type = 'button';
-    option.setAttribute('role', 'option');
-    const title = document.createElement('span');
-    title.textContent = feature.text || feature.place_name;
-    const detail = document.createElement('small');
-    detail.textContent = feature.secondary_text || feature.place_name || '';
-    option.append(title, detail);
-    option.addEventListener('click', async () => {
-      option.disabled = true;
-      const selected = feature;
-      const [longitude, latitude] = selected.center || [];
-      if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) {
-        option.disabled = false;
-        mapboxRouteStatus.textContent = 'No encontramos las coordenadas de ese lugar.';
-        return;
-      }
-      const input = kind === 'pickup' ? pickupInput : destinationInput;
-      input.value = selected.text || selected.place_name;
-      selectedPlaces[kind] = { longitude, latitude, label: input.value };
-      updateMapMarker(kind, selectedPlaces[kind]);
-      if (bookingMap) bookingMap.setView([latitude,longitude],14);
-      clearMapboxSuggestions(container);
-      distanceInput.value = '';
-      getQuote();
-      mapboxRouteStatus.textContent = kind === 'pickup'
-        ? 'Origen seleccionado. Ahora elige tu destino.'
-        : 'Destino seleccionado. Calcula la ruta para conocer los kilómetros y la tarifa.';
+  const pageSize = 12;
+  let visibleCount = Math.min(pageSize, features.length);
+  const list = document.createElement('div');
+  list.setAttribute('role','group');
+  const draw = () => {
+    list.innerHTML = '';
+    features.slice(0,visibleCount).forEach(feature => {
+      const option = document.createElement('button');
+      option.type = 'button';
+      option.setAttribute('role', 'option');
+      const title = document.createElement('span');
+      title.textContent = feature.text || feature.place_name || 'Lugar sin nombre';
+      const detail = document.createElement('small');
+      const category = feature.secondary_text ? String(feature.secondary_text).replace(/_/g,' ') : '';
+      detail.textContent = [category,feature.place_name].filter(Boolean).join(' · ');
+      option.append(title, detail);
+      option.addEventListener('click', () => {
+        option.disabled = true;
+        const selected = feature;
+        const [longitude, latitude] = selected.center || [];
+        if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) {
+          option.disabled = false;
+          mapboxRouteStatus.textContent = 'No encontramos las coordenadas exactas de ese lugar. Prueba otra opción.';
+          return;
+        }
+        const input = kind === 'pickup' ? pickupInput : destinationInput;
+        input.value = selected.text || selected.place_name;
+        selectedPlaces[kind] = { longitude, latitude, label: input.value };
+        updateMapMarker(kind, selectedPlaces[kind]);
+        if (bookingMap) bookingMap.setView([latitude,longitude],15);
+        clearMapboxSuggestions(container);
+        distanceInput.value = '';
+        getQuote();
+        mapboxRouteStatus.textContent = kind === 'pickup'
+          ? 'Punto de partida seleccionado. Ahora elige tu destino.'
+          : 'Destino seleccionado. Calcula la ruta para conocer la distancia y tarifa.';
+      });
+      list.appendChild(option);
     });
-    container.appendChild(option);
-  });
+  };
+  draw();
+  container.appendChild(list);
+  if (features.length > visibleCount) {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'suggestion-more';
+    more.textContent = 'Ver más opciones (' + (features.length-visibleCount) + ')';
+    more.addEventListener('click', () => {
+      const oldHeight = container.scrollHeight;
+      visibleCount = Math.min(visibleCount + pageSize, features.length);
+      draw();
+      if (visibleCount < features.length) {
+        more.textContent = 'Ver más opciones (' + (features.length-visibleCount) + ')';
+        container.appendChild(more);
+      } else more.remove();
+      container.scrollTop = oldHeight;
+    });
+    container.appendChild(more);
+  }
   container.hidden = false;
 }
 const LOCAL_CABO_PLACES = [
