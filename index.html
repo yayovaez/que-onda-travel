@@ -6553,7 +6553,20 @@ window.qotCaboLocalDateTime = function (date) {
    const b=document.createElement('button');b.type='button';b.className='qot-picker-trigger';
    b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label',placeholder);
    b.innerHTML='<span></span>';field.appendChild(b);
-   const refresh=()=>{b.querySelector('span').textContent=input.value?(kind==='date'?new Date(input.value+'T12:00:00').toLocaleDateString(lang(),{weekday:'short',day:'numeric',month:'short',year:'numeric'}):input.value):placeholder};
+   const refresh=()=>{
+    let display=placeholder;
+    if(input.value){
+     if(kind==='date') display=new Date(input.value+'T12:00:00').toLocaleDateString(lang(),{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+     else{
+      const parts=input.value.split(':');
+      let hour=Number(parts[0]||0),minute=parts[1]||'00';
+      const period=hour>=12?'PM':'AM';
+      hour=hour%12||12;
+      display=String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0')+' '+period;
+     }
+    }
+    b.querySelector('span').textContent=display;
+   };
    refresh();input.addEventListener('change',refresh);
    b.addEventListener('click',()=>kind==='date'?openDate(input,refresh):openTime(input,refresh));
    return b;
