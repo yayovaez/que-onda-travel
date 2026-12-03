@@ -2588,7 +2588,36 @@ a:focus-visible,button:focus-visible{outline-color:#d4c1a2!important}
 .booking-map-details[open]>summary:after{content:'−'}
 .booking-map-details>summary span{margin-left:auto;margin-right:12px;color:#b9ad9d;font-size:10px;font-weight:400}
 .booking-map-details .booking-map-panel{margin:0;border:0;border-top:1px solid rgba(182,154,120,.25);border-radius:0}
-\n/* Mapbox autocomplete and route feedback */
+\n/* Selector de ruta simplificado estilo app de movilidad */
+.booking-route-selector{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:13px;padding:18px;border:1px solid #c9ddd5;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#f4faf7 100%);box-shadow:0 8px 24px rgba(15,76,72,.07);min-width:0}
+.booking-route-title{grid-column:1/-1;display:flex;align-items:center;gap:11px;color:#164b50}
+.booking-route-step{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#e4f5ee;color:#087f68;font-size:13px;font-weight:800}
+.booking-route-title strong{display:block;font-size:17px;line-height:1.2}
+.booking-route-title small{display:block;margin-top:4px;color:#71817c;font-size:12px}
+.booking-route-fields{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.booking-route-field{padding:12px;border:1px solid #e1eae5;border-radius:14px;background:#fff;min-width:0}
+.booking-route-field label{display:flex;align-items:center;gap:8px;color:#526963;font-size:11px;letter-spacing:.02em}
+.booking-route-field input{width:100%;border:0!important;outline:0!important;box-shadow:none!important;padding:7px 0 2px!important;background:transparent!important;color:#173f43!important;font-size:15px!important;font-weight:650}
+.booking-route-field input::placeholder{color:#a0ada8;font-weight:400}
+.route-pin{width:10px;height:10px;display:inline-block;border-radius:50%;flex:0 0 10px}
+.pickup-pin{background:#15966e;box-shadow:0 0 0 4px #e5f5ee}
+.destination-pin{background:#d39a32;box-shadow:0 0 0 4px #fff4dc}
+.booking-route-swap{justify-self:end;border:1px solid #cbded6;border-radius:20px;padding:8px 13px;background:#fff;color:#17615d;font-size:11px;font-weight:700;cursor:pointer}
+.booking-route-swap:hover{background:#eaf6f1}
+.booking-quick-picks{grid-column:1/-1;min-width:0}
+.booking-quick-picks>span{display:block;margin-bottom:8px;color:#81918b;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.booking-quick-pick-list{display:flex;gap:7px;overflow-x:auto;padding:1px 1px 7px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.booking-quick-pick-list button{flex:0 0 auto;border:1px solid #dce9e2;border-radius:18px;padding:9px 12px;background:#fff;color:#245b57;font-size:11px;font-weight:650;white-space:nowrap;cursor:pointer}
+.booking-quick-pick-list button:hover,.booking-quick-pick-list button:focus{border-color:#7fb8a6;background:#eff8f3;outline:none}
+.booking-quick-picks small{display:block;margin-top:2px;color:#84928d;font-size:10px;line-height:1.4}
+@media(max-width:620px){
+ .booking-route-selector{padding:13px;border-radius:16px;gap:11px}
+ .booking-route-fields{grid-template-columns:minmax(0,1fr);gap:8px}
+ .booking-route-field{padding:11px}
+ .booking-route-swap{grid-column:1/-1;justify-self:end}
+ .booking-quick-pick-list{margin-right:-3px}
+}
+/* Mapbox autocomplete and route feedback */
 .booking .field{position:relative;z-index:1;overflow:visible}
 .booking .field:focus-within{z-index:80}
 .booking-form{overflow:visible}
@@ -3696,16 +3725,36 @@ html,body{
       </select>
     </div>
 
-    <div class="field">
-      <label>¿Dónde te recogemos?</label>
-      <input name="pickup" id="pickupLocation" type="text" placeholder="Ej. Aeropuerto SJD, hotel o colonia" autocomplete="off" required>
-      <div class="mapbox-suggestions" id="pickupSuggestions" role="listbox" aria-label="Sugerencias de recogida" hidden></div>
-    </div>
-
-    <div class="field">
-      <label>¿A dónde vas?</label>
-      <input name="destination" id="destinationLocation" type="text" placeholder="Ej. Costco, Marina o nombre del hotel" autocomplete="off" required>
-      <div class="mapbox-suggestions" id="destinationSuggestions" role="listbox" aria-label="Sugerencias de destino" hidden></div>
+    <div class="booking-route-selector">
+      <div class="booking-route-title">
+        <span class="booking-route-step">01</span>
+        <div><strong>¿De dónde a dónde?</strong><small>Elige tu punto de recogida y tu destino.</small></div>
+      </div>
+      <div class="booking-route-fields">
+        <div class="field booking-route-field pickup-route-field">
+          <label for="pickupLocation"><span class="route-pin pickup-pin"></span> Punto de recogida</label>
+          <input name="pickup" id="pickupLocation" type="text" placeholder="Hotel, Airbnb, aeropuerto..." autocomplete="off" required>
+          <div class="mapbox-suggestions" id="pickupSuggestions" role="listbox" aria-label="Sugerencias de recogida" hidden></div>
+        </div>
+        <div class="field booking-route-field destination-route-field">
+          <label for="destinationLocation"><span class="route-pin destination-pin"></span> ¿A dónde te llevamos?</label>
+          <input name="destination" id="destinationLocation" type="text" placeholder="Busca hotel, restaurante o lugar..." autocomplete="off" required>
+          <div class="mapbox-suggestions" id="destinationSuggestions" role="listbox" aria-label="Sugerencias de destino" hidden></div>
+        </div>
+      </div>
+      <button type="button" class="booking-route-swap" id="swapRouteLocations" aria-label="Intercambiar recogida y destino">↕ Intercambiar puntos</button>
+      <div class="booking-quick-picks">
+        <span>DESTINOS FRECUENTES</span>
+        <div class="booking-quick-pick-list">
+          <button type="button" data-quick-place="Aeropuerto Internacional de Los Cabos (SJD)">✈ Aeropuerto SJD</button>
+          <button type="button" data-quick-place="Marina de Cabo San Lucas">⚓ Marina</button>
+          <button type="button" data-quick-place="Playa El Médano">☀ Playa El Médano</button>
+          <button type="button" data-quick-place="Pedregal de Cabo San Lucas">⌂ Pedregal</button>
+          <button type="button" data-quick-place="Centro de Cabo San Lucas">Centro</button>
+          <button type="button" data-quick-place="Corredor turístico de Los Cabos">Zona hotelera</button>
+        </div>
+        <small>Primero toca el campo que quieres completar; después elige un acceso rápido o escribe el nombre del lugar.</small>
+      </div>
     </div>
     <div class="booking-route-helper"><button type="button" id="openRouteMap" class="route-map-button">Calcular distancia y tarifa</button><small>Escribe desde 2 letras para buscar. Si no aparece, puedes marcar el punto directamente en el mapa.</small></div>
     <p class="mapbox-route-status" id="mapboxRouteStatus" role="status" aria-live="polite"></p>
@@ -4003,23 +4052,7 @@ function renderMapboxSuggestions(container, kind, features) {
       option.addEventListener('click', () => {
         option.disabled = true;
         const selected = feature;
-        const [longitude, latitude] = selected.center || [];
-        if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) {
-          option.disabled = false;
-          mapboxRouteStatus.textContent = 'No encontramos las coordenadas exactas de ese lugar. Prueba otra opción.';
-          return;
-        }
-        const input = kind === 'pickup' ? pickupInput : destinationInput;
-        input.value = selected.text || selected.place_name;
-        selectedPlaces[kind] = { longitude, latitude, label: input.value };
-        updateMapMarker(kind, selectedPlaces[kind]);
-        if (bookingMap) bookingMap.setView([latitude,longitude],15);
-        clearMapboxSuggestions(container);
-        distanceInput.value = '';
-        getQuote();
-        mapboxRouteStatus.textContent = kind === 'pickup'
-          ? 'Punto de partida seleccionado. Ahora elige tu destino.'
-          : 'Destino seleccionado. Calcula la ruta para conocer la distancia y tarifa.';
+        if (!applySelectedRoutePlace(kind, selected)) option.disabled = false;
       });
       list.appendChild(option);
     });
@@ -4356,6 +4389,64 @@ const LOCAL_CABO_PLACES = [
 ];
 let regionalPlacesCache = null;
 let regionalPlacesPromise = null;
+function applySelectedRoutePlace(kind, selected) {
+  const [longitude, latitude] = selected.center || [];
+  if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) {
+    mapboxRouteStatus.textContent = 'No encontramos las coordenadas de ese lugar. Prueba otra opción.';
+    return false;
+  }
+  const input = kind === 'pickup' ? pickupInput : destinationInput;
+  input.value = selected.text || selected.place_name;
+  selectedPlaces[kind] = { longitude, latitude, label: input.value };
+  updateMapMarker(kind, selectedPlaces[kind]);
+  if (bookingMap) bookingMap.setView([latitude, longitude], 15);
+  clearMapboxSuggestions(kind === 'pickup' ? pickupSuggestions : destinationSuggestions);
+  clearMapboxSuggestions(kind === 'pickup' ? destinationSuggestions : pickupSuggestions);
+  distanceInput.value = '';
+  getQuote();
+  if (selectedPlaces.pickup && selectedPlaces.destination) {
+    mapboxRouteStatus.textContent = 'Ambos puntos seleccionados. Calculando tu ruta y tarifa…';
+    calculateMapboxRoute();
+  } else {
+    mapboxRouteStatus.textContent = kind === 'pickup'
+      ? 'Recogida lista. Ahora selecciona tu destino.'
+      : 'Destino listo. Ahora selecciona tu punto de recogida.';
+  }
+  return true;
+}
+function setupBookingRouteShortcuts() {
+  document.querySelectorAll('[data-quick-place]').forEach(button => {
+    button.addEventListener('click', () => {
+      const kind = activeRouteField || 'pickup';
+      const placeName = button.dataset.quickPlace;
+      const place = LOCAL_CABO_PLACES.find(item => item.text === placeName);
+      if (!place) {
+        mapboxRouteStatus.textContent = 'No encontramos ese acceso rápido. Escribe el nombre del lugar.';
+        return;
+      }
+      applySelectedRoutePlace(kind, place);
+    });
+  });
+  const swap = document.getElementById('swapRouteLocations');
+  if (swap) swap.addEventListener('click', () => {
+    if (!pickupInput.value.trim() || !destinationInput.value.trim()) {
+      mapboxRouteStatus.textContent = 'Completa primero la recogida y el destino para intercambiarlos.';
+      return;
+    }
+    const pickupText = pickupInput.value;
+    pickupInput.value = destinationInput.value;
+    destinationInput.value = pickupText;
+    const oldPickup = selectedPlaces.pickup;
+    selectedPlaces.pickup = selectedPlaces.destination;
+    selectedPlaces.destination = oldPickup;
+    if (selectedPlaces.pickup) updateMapMarker('pickup', selectedPlaces.pickup);
+    if (selectedPlaces.destination) updateMapMarker('destination', selectedPlaces.destination);
+    distanceInput.value = '';
+    getQuote();
+    if (selectedPlaces.pickup && selectedPlaces.destination) calculateMapboxRoute();
+    else mapboxRouteStatus.textContent = 'Puntos intercambiados. Confirma las ubicaciones para calcular la ruta.';
+  });
+}
 function loadRegionalPlaces() {
   if (regionalPlacesCache) return Promise.resolve(regionalPlacesCache);
   if (regionalPlacesPromise) return regionalPlacesPromise;
@@ -4490,6 +4581,7 @@ function attachMapboxAutocomplete(input, container, kind) {
 }
 attachMapboxAutocomplete(pickupInput, pickupSuggestions, 'pickup');
 attachMapboxAutocomplete(destinationInput, destinationSuggestions, 'destination');
+setupBookingRouteShortcuts();
 
 async function calculateMapboxRoute() {
   if (!selectedPlaces.pickup || !selectedPlaces.destination) {
