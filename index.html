@@ -3728,6 +3728,51 @@ button,input,select,textarea{font-family:inherit}
   }
 }
 </style>
+<style id="qot-featured-tiguan">
+/* Tiguan destacada en la flota sin alterar las tarifas de cálculo */
+.fleet-grid .vehicle-featured{
+  order:-1;
+  position:relative;
+  border:2px solid #00A6A6;
+  background:linear-gradient(150deg,#fff 0%,#f0faf6 100%);
+  box-shadow:0 16px 36px rgba(7,91,99,.17);
+  transform:translateY(-3px);
+}
+.vehicle-featured .vehicle-photo{height:215px}
+.vehicle-featured .vehicle-info h3{color:#075B63}
+.vehicle-featured-badge{
+  display:inline-flex;
+  align-items:center;
+  margin:0 0 10px;
+  padding:7px 11px;
+  border-radius:20px;
+  background:linear-gradient(90deg,#075B63,#00A6A6);
+  color:#fff;
+  font:800 10px/1.2 'Manrope',sans-serif;
+  letter-spacing:.06em;
+}
+.vehicle-airport-special{
+  margin:12px 0 8px!important;
+  padding:12px 13px;
+  border:1px solid #e7c56e;
+  border-radius:13px;
+  background:linear-gradient(110deg,#fff5dc,#fff);
+  color:#164B50;
+}
+.vehicle-airport-special strong{display:block;font-size:15px;color:#075B63}
+.vehicle-airport-special small{display:block;margin-top:4px;color:#647a73;font-size:11px;line-height:1.4}
+.vehicle-featured .vehicle-link{
+  border:0;
+  background:#e91e63;
+  color:#fff;
+  box-shadow:0 6px 14px rgba(233,30,99,.2);
+}
+.vehicle-featured .vehicle-link:hover{background:#c81755}
+@media(max-width:760px){
+ .fleet-grid .vehicle-featured{transform:none}
+ .vehicle-featured .vehicle-photo{height:205px}
+}
+</style>
 </head>
 
 <body>
@@ -3859,6 +3904,20 @@ button,input,select,textarea{font-family:inherit}
 
   <div class="fleet-grid">
 
+    <article class="vehicle vehicle-featured">
+      <div class="vehicle-photo">
+        <img src="images/tiguan-negra-2018.jpg" alt="Volkswagen Tiguan 2018 negra, fotografía de la flota Qué Onda Travel">
+      </div>
+      <div class="vehicle-info">
+        <span class="vehicle-featured-badge">★ RECOMENDADA · FAVORITA DEL EQUIPO</span>
+        <h3>Volkswagen Tiguan</h3>
+        <p>Volkswagen · Negra<br>Hasta 6 pasajeros</p>
+        <p class="vehicle-rate">Desde $75 MXN / $4.03 USD por km</p>
+        <p class="vehicle-airport-special"><strong>Tarifa especial al aeropuerto: $1,250 MXN</strong><small>Comodidad y espacio para disfrutar el traslado</small></p>
+        <a class="vehicle-link" href="tiguan.html">Ver detalles / View details ›</a>
+      </div>
+    </article>
+
     <article class="vehicle">
       <div class="vehicle-photo">
         <img src="images/jetta-negro-2019.jpg" alt="Volkswagen Jetta 2019 negro, fotografía de la flota Qué Onda Travel">
@@ -3884,17 +3943,7 @@ button,input,select,textarea{font-family:inherit}
       </div>
     </article>
 
-    <article class="vehicle">
-      <div class="vehicle-photo">
-        <img src="images/tiguan-negra-2018.jpg" alt="Volkswagen Tiguan 2018 negra, fotografía de la flota Qué Onda Travel">
-      </div>
-      <div class="vehicle-info">
-        <h3>Volkswagen Tiguan</h3>
-        <p>Volkswagen · Negra<br>Hasta 6 pasajeros</p>
-        <p class="vehicle-rate">Desde $75 MXN / $4.03 USD por km</p>
-        <a class="vehicle-link" href="tiguan.html">Ver detalles / View details ›</a>
-      </div>
-    </article>
+
 
   </div>
 </section>
@@ -3937,9 +3986,9 @@ button,input,select,textarea{font-family:inherit}
     <div class="field">
       <label>Vehículo</label>
       <select name="vehicle" id="vehicle" required>
-        <option value="Jetta" data-rate="26">Volkswagen Jetta</option>
+        <option value="Jetta" data-rate="26" selected>Volkswagen Jetta</option>
         <option value="Atlas" data-rate="70">Volkswagen Atlas</option>
-        <option value="Tiguan" data-rate="75">Volkswagen Tiguan</option>
+        <option value="Tiguan" data-rate="75">★ Volkswagen Tiguan · Recomendada</option>
       </select>
     </div>
 
