@@ -3925,6 +3925,7 @@ button,input,select,textarea{font-family:inherit}
       </div>
       <div class="vehicle-info">
         <span class="vehicle-featured-badge">★ RECOMENDADA · FAVORITA DEL EQUIPO</span>
+        <span class="vehicle-limited-offer">OFERTA POR TIEMPO LIMITADO</span>
         <h3>Volkswagen Tiguan</h3>
         <p>Volkswagen · Negra<br>Hasta 6 pasajeros</p>
         <p class="vehicle-rate">Desde $75 MXN / $4.03 USD por km</p>
@@ -6695,6 +6696,20 @@ window.qotCaboLocalDateTime = function (date) {
   font-weight:800!important;
 }
 #reservar #vehicle option:first-child{font-weight:800}
+</style>
+<style id="qot-tiguan-limited-offer">
+.vehicle-limited-offer{
+  display:inline-flex;align-items:center;gap:6px;
+  margin:0 0 10px 6px;padding:7px 11px;
+  border:1px solid rgba(233,30,99,.28);border-radius:20px;
+  background:linear-gradient(100deg,#fff0f5,#fff8fa);
+  color:#B81758;
+  font:800 9px/1.2 'Manrope','Avenir Next',sans-serif;
+  letter-spacing:.065em;
+  box-shadow:0 3px 10px rgba(233,30,99,.07);
+}
+.vehicle-limited-offer:before{content:"✦";font-size:11px;color:#E91E63}
+@media(max-width:760px){.vehicle-limited-offer{margin:0 0 10px}}
 </style>
 </body>
 </html>
