@@ -1037,6 +1037,13 @@ h2{
 }
 </style>
 
+<style id="qot-airport-terminal-fields">
+.airport-terminal-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 18px}
+.airport-terminal-field{padding:15px;border:1px solid #d7e5d9;border-radius:16px;background:linear-gradient(145deg,#f7fbf6,#fff)}
+.airport-terminal-field label{display:block;font-weight:750;color:#176b55;margin-bottom:8px}
+.airport-terminal-field select{width:100%;min-height:48px;border:1px solid #cbd9d0;border-radius:11px;padding:10px 12px;background:#fff;color:#24483d;font:inherit}
+.airport-terminal-help{display:block;margin-top:7px;color:#71817a;font-size:12px;line-height:1.4}
+</style>
 </head>
 <body>
 <header><div class="qot-language-control"><label for="qotLanguage">LANGUAGE</label><select id="qotLanguage" aria-label="Change language"><option value="en">English</option><option value="es">Español</option></select></div><div class="brand">Qué Onda<small>TRAVEL</small></div><div class="header-note">Private transportation · Los Cabos</div></header>
@@ -1067,6 +1074,18 @@ h2{
 <form id="reservationForm" hidden>
 <div class="section-kicker">ÚLTIMO PASO</div><h2>Hagámoslo realidad</h2>
 <p class="intro">Déjanos tus datos y nuestro equipo se pondrá en contacto contigo para dar seguimiento a tu viaje.</p>
+<div id="airportTerminalFields" class="airport-terminal-fields" hidden>
+ <div id="pickupTerminalWrap" class="airport-terminal-field" hidden>
+  <label for="pickupTerminal">Terminal de recogida en el aeropuerto *</label>
+  <select id="pickupTerminal" name="pickupTerminal"><option value="">Selecciona una terminal</option><option value="Terminal 1">Terminal 1</option><option value="Terminal 2">Terminal 2</option></select>
+  <small class="airport-terminal-help">Indica en qué terminal te esperará nuestro conductor.</small>
+ </div>
+ <div id="destinationTerminalWrap" class="airport-terminal-field" hidden>
+  <label for="destinationTerminal">Terminal de llegada en el aeropuerto *</label>
+  <select id="destinationTerminal" name="destinationTerminal"><option value="">Selecciona una terminal</option><option value="Terminal 1">Terminal 1</option><option value="Terminal 2">Terminal 2</option></select>
+  <small class="airport-terminal-help">Indica en qué terminal debemos dejarte.</small>
+ </div>
+</div>
 <div class="field-grid">
  <div><label for="customerName">Nombre completo *</label><input id="customerName" name="customerName" autocomplete="name" minlength="2" maxlength="100" required></div>
  <div><label for="customerEmail">Correo electrónico *</label><input id="customerEmail" name="customerEmail" type="email" autocomplete="email" maxlength="254" required></div>
@@ -1093,6 +1112,9 @@ const isMpReturn=params.has('mp_return');
 const required=['pickup','destination','pickupLng','pickupLat','destinationLng','destinationLat','date','time','passengers','trip','km'];
 if(!isMpReturn&&required.some(k=>!get(k))){document.getElementById('vehicleGrid').textContent='No encontramos los datos completos de tu recorrido. Regresa al inicio y vuelve a calcular tu viaje.';return;}
 const trip={pickup:get('pickup'),destination:get('destination'),date:get('date')||'2000-01-01',time:get('time')||'00:00',passengers:Number(get('passengers'))||1,trip:get('trip')||'Sencillo',km:Number(get('km'))||1,minutes:Number(get('minutes'))||0};
+const pickupIsAirport=/\b(aeropuerto|airport|sjd)\b/i.test(trip.pickup);
+const destinationIsAirport=/\b(aeropuerto|airport|sjd)\b/i.test(trip.destination);
+
 if(!isMpReturn&&(!Number.isFinite(trip.km)||trip.km<=0||!Number.isFinite(trip.passengers)||trip.passengers<1)){document.getElementById('vehicleGrid').textContent='Los datos del recorrido no son válidos. Regresa al inicio y vuelve a intentarlo.';return;}
 function caboLocalDateTime(date){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mazatlan',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date);
@@ -1123,6 +1145,27 @@ const vehicles=[
  {name:'Atlas',label:'Volkswagen Atlas',rate:70,capacity:5,image:'images/atlas-blanca-2019.jpg'}
 ];
 const grid=document.getElementById('vehicleGrid'),form=document.getElementById('reservationForm');
+const terminalPanel=document.getElementById('airportTerminalFields');
+const pickupTerminalWrap=document.getElementById('pickupTerminalWrap');
+const destinationTerminalWrap=document.getElementById('destinationTerminalWrap');
+const pickupTerminal=document.getElementById('pickupTerminal');
+const destinationTerminal=document.getElementById('destinationTerminal');
+function updateAirportTerminalFields(){
+ const en=getPreferredLanguage()==='en';
+ terminalPanel.hidden=!(pickupIsAirport||destinationIsAirport);
+ pickupTerminalWrap.hidden=!pickupIsAirport;
+ destinationTerminalWrap.hidden=!destinationIsAirport;
+ pickupTerminal.required=pickupIsAirport;
+ destinationTerminal.required=destinationIsAirport;
+ const labels=en?{pickup:'Airport pickup terminal *',destination:'Airport drop-off terminal *',choose:'Choose a terminal',pickupHelp:'Tell us which terminal our driver should meet you at.',destinationHelp:'Tell us which terminal you need to be dropped off at.'}:{pickup:'Terminal de recogida en el aeropuerto *',destination:'Terminal de llegada en el aeropuerto *',choose:'Selecciona una terminal',pickupHelp:'Indica en qué terminal te esperará nuestro conductor.',destinationHelp:'Indica en qué terminal debemos dejarte.'};
+ document.querySelector('label[for="pickupTerminal"]').textContent=labels.pickup;
+ document.querySelector('label[for="destinationTerminal"]').textContent=labels.destination;
+ [pickupTerminal,destinationTerminal].forEach(select=>{if(select.options[0])select.options[0].textContent=labels.choose;});
+ pickupTerminalWrap.querySelector('.airport-terminal-help').textContent=labels.pickupHelp;
+ destinationTerminalWrap.querySelector('.airport-terminal-help').textContent=labels.destinationHelp;
+}
+updateAirportTerminalFields();
+
 let selected=null;
 let usdMxnRate=17.5; // Fallback only; replaced by the live rate before refreshing displayed fares.
 function fareLabel(amount){
@@ -1207,7 +1250,7 @@ async function render(){
  const noAvailability=document.getElementById('noVehicleAvailability');
  if(noAvailability)noAvailability.hidden=availableCount>0;
 }
-window.addEventListener('qot-language-change',()=>{if(!form.classList.contains('qot-success'))render();});
+window.addEventListener('qot-language-change',()=>{updateAirportTerminalFields();if(!form.classList.contains('qot-success'))render();});
 const payPalChoice=form.querySelector('input[name="paymentMethod"][value="card"]');
 const payPalCta=document.getElementById('continuePayPal');
 const submitCta=document.getElementById('sendReservation');
@@ -1236,8 +1279,8 @@ form.addEventListener('submit',async function(event){
   trip_type:trip.trip==='Redondo'?'Redondo':'Sencillo',
   vehicle:selected.name,
   distance_km:trip.km,
-  pickup:trip.pickup,
-  destination:trip.destination,
+  pickup:pickupIsAirport&&pickupTerminal.value?trip.pickup+' · '+pickupTerminal.value:trip.pickup,
+  destination:destinationIsAirport&&destinationTerminal.value?trip.destination+' · '+destinationTerminal.value:trip.destination,
   travel_date:trip.date,
   travel_time:trip.time,
   passengers:trip.passengers
