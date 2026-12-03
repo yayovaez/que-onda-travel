@@ -217,6 +217,7 @@ body.qot-payment-return #reservationForm.qot-success{margin-top:0!important}
  box-shadow:0 5px 14px rgba(215,45,123,.25);
 }
 .vehicle[data-vehicle="Tiguan"] .qot-price-now{font-size:30px}
+html:lang(es) .vehicle[data-vehicle="Tiguan"]:before{content:"OFERTA DESTACADA · TIGUAN"}
 .vehicle[data-vehicle="Tiguan"] .qot-tiguan-offer{
  color:#087d68;background:#e7f7f0;border-radius:20px;
  padding:7px 10px;margin-top:8px;
@@ -363,7 +364,7 @@ async function render(){
    total.append(before,now);
    if(v.name==='Tiguan'){
     const offer=document.createElement('small');offer.className='qot-price-discount qot-tiguan-offer';
-    offer.textContent=getPreferredLanguage()==='en'?'SPECIAL OFFER · Save $500 MXN':'OFERTA ESPECIAL · Ahorras $500 MXN';
+    offer.textContent=getPreferredLanguage()==='en'?'SPECIAL OFFER · Save $500 MXN per transfer':'OFERTA ESPECIAL · Ahorras $500 MXN por traslado';
     total.append(offer);
    }
    if(trip.trip==='Redondo'){
