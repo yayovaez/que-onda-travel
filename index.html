@@ -3756,7 +3756,7 @@ html,body{
         <small>Primero toca el campo que quieres completar; después elige un acceso rápido o escribe el nombre del lugar.</small>
       </div>
     </div>
-    <div class="booking-route-helper"><button type="button" id="openRouteMap" class="route-map-button">Calcular distancia y tarifa</button><small>Escribe desde 2 letras para buscar. Si no aparece, puedes marcar el punto directamente en el mapa.</small></div>
+    <div class="booking-route-helper"><button type="button" id="openRouteMap" class="route-map-button">Ver ruta y precio</button><small>Escribe desde 2 letras para buscar. Si no aparece, puedes marcar el punto directamente en el mapa.</small></div>
     <p class="mapbox-route-status" id="mapboxRouteStatus" role="status" aria-live="polite"></p>
     <details class="booking-map-details"><summary>Ver mapa y ajustar ubicaciones <span>Opcional</span></summary><div class="booking-map-panel">
       <div class="booking-map-heading"><strong>Ubicación y recorrido</strong><small>Elige una zona rápida o toca el mapa para marcar el punto exacto.</small></div>
@@ -3929,7 +3929,9 @@ function initBookingMap(){
     (kind==='pickup'?pickupInput:destinationInput).value=point.label;
     updateMapMarker(kind,point);
     distanceInput.value='';getQuote();
-    mapboxRouteStatus.textContent=(kind==='pickup'?'Recogida':'Destino')+' marcado en el mapa. Selecciona el otro campo y marca el segundo punto.';
+    activeRouteField=kind==='pickup'?'destination':'pickup';
+    if(selectedPlaces.pickup&&selectedPlaces.destination) calculateMapboxRoute();
+    else mapboxRouteStatus.textContent=(kind==='pickup'?'Recogida':'Destino')+' marcado en el mapa. Selecciona el otro punto.';
   });
   setTimeout(()=>bookingMap.invalidateSize(),250);
 }
@@ -3952,7 +3954,8 @@ function updateMapMarker(kind,point){
     const updated={longitude:p.lng,latitude:p.lat,label:isPickup?'Punto de recogida ajustado en el mapa':'Destino ajustado en el mapa'};
     selectedPlaces[kind]=updated;(isPickup?pickupInput:destinationInput).value=updated.label;
     distanceInput.value='';getQuote();
-    mapboxRouteStatus.textContent='Ubicación ajustada. Calcula de nuevo la ruta para actualizar la tarifa.';
+    if(selectedPlaces.pickup&&selectedPlaces.destination) calculateMapboxRoute();
+    else mapboxRouteStatus.textContent='Ubicación ajustada. Selecciona el otro punto para calcular la ruta.';
   });
   if(isPickup)pickupMarker=marker;else destinationMarker=marker;
 }
@@ -4404,6 +4407,7 @@ function applySelectedRoutePlace(kind, selected) {
   clearMapboxSuggestions(kind === 'pickup' ? destinationSuggestions : pickupSuggestions);
   distanceInput.value = '';
   getQuote();
+  activeRouteField = kind === 'pickup' ? 'destination' : 'pickup';
   if (selectedPlaces.pickup && selectedPlaces.destination) {
     mapboxRouteStatus.textContent = 'Ambos puntos seleccionados. Calculando tu ruta y tarifa…';
     calculateMapboxRoute();
@@ -4624,8 +4628,13 @@ async function calculateMapboxRoute() {
       ' km de ida · Tiempo estimado: ' + Number(result.duration_minutes).toLocaleString('es-MX') +
       ' min' + priceSummary + '. El precio final se confirma en pesos mexicanos.';
   } catch (error) {
-    console.warn("Tipo de cambio FIX:", error);
-    quotePreview.dataset.fxStatus = "unavailable";
+    console.warn('No se pudo calcular la ruta:', error);
+    mapboxRouteStatus.textContent = error && error.message
+      ? error.message
+      : 'No pudimos calcular la ruta. Revisa los puntos o inténtalo nuevamente.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Ver ruta y precio';
   }
 }
 function getQuote() {
