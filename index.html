@@ -3982,9 +3982,9 @@ button,input,select,textarea{font-family:inherit}
   <div class="experience-grid">
     <article class="experience"><div class="experience-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/El_Arco%2C_Cabo_San_Lucas%2C_M%C3%A9xico%2C_2024-12-22%2C_DD_03.jpg/1280px-El_Arco%2C_Cabo_San_Lucas%2C_M%C3%A9xico%2C_2024-12-22%2C_DD_03.jpg')"><div><h3>El Arco de Cabo</h3><p>Donde el desierto se encuentra con el mar</p><small class="photo-credit">Foto: Diego Delso · CC BY-SA 4.0</small></div></div></article>
     <article class="experience"><div class="experience-photo" style="background-image:url('https://images.squarespace-cdn.com/content/v1/65b2d584879a7a64d0ba5b9a/c40bf659-5885-4a4e-bac9-0454b01ab054/Marina%2BCabo%2BSan%2BLucas.jpg')"><div><h3>Marina de Cabo San Lucas</h3><p>Yates, aguas azules y una vista panorámica del puerto</p><small class="photo-credit">Foto: Shane Smith · CC BY-SA 3.0</small></div></div></article>
-    <article class="experience"><div class="experience-photo" style="background-image:url('https://www.seaofcortez.guide/assets/images/beach1.jpeg')"><div><h3>Balandra</h3><p>Aguas turquesa y paisajes inolvidables de La Paz</p><small class="photo-credit">Foto: Pequeño mar · CC BY-SA 4.0</small></div></div></article>
+    <article class="experience"><div class="experience-photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Playa_Balandra_in_La_Paz,_Mexico.jpg?width=1280')"><div><h3>Balandra</h3><p>Aguas turquesa y paisajes inolvidables de La Paz</p><small class="photo-credit">Foto: Pequeño mar · CC BY-SA 4.0</small></div></div></article>
     <article class="experience"><div class="experience-photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_California_%2850924772402%29.jpg?width=1400')"><div><h3>Hotel California · Todos Santos</h3><p>Un ícono colorido en el corazón del Pueblo Mágico</p><small class="photo-credit">Foto: Sharon Hahn Darlin · CC BY 2.0</small></div></div></article>
-    <article class="experience"><div class="experience-photo" style="background-image:url('https://cdn.lofty.com/image/fs/844764374318175/website/105713/cmsbuild/2025124_a67b1b934ed540cf.jpeg')"><div><h3>Art Walk · San José del Cabo</h3><p>Galerías, arte mexicano y calles llenas de vida</p></div></div></article>
+    <article class="experience"><div class="experience-photo" style="background-image:url('https://www.artcabo.com/uploads/2/3/6/6/23668009/00376_orig.jpg')"><div><h3>Art Walk · San José del Cabo</h3><p>Galerías, arte mexicano y calles llenas de vida</p><small class="photo-credit">Foto: Art Cabo</small></div></div></article>
     <article class="experience"><div class="experience-photo" style="background-image:url('https://cdn.pixabay.com/photo/2019/07/21/01/36/tacos-al-pastor-4351813_1280.jpg')"><div><h3>Comida mexicana</h3><p>Tacos, sabores tradicionales y buenos momentos</p></div></div></article>
   </div>
 </section>
@@ -7111,6 +7111,70 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
 <style id="qot-hide-obsolete-offer">
 /* La promoción anterior de Tiguan ya no aplica; la tarifa vigente se consulta en el cotizador */
 .vehicle-limited-offer,.vehicle-airport-special{display:none!important}
+</style>
+<style id="qot-experience-editorial-gallery">
+/* Galería editorial de Baja California Sur */
+.experiences .experience-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  align-items:stretch;
+}
+.experiences .experience{
+  min-height:285px!important;
+  border:1px solid rgba(216,185,125,.58)!important;
+  border-radius:20px!important;
+  box-shadow:0 12px 30px rgba(20,37,34,.13)!important;
+  background:#153d3c!important;
+}
+.experiences .experience:first-child{
+  grid-column:span 2;
+  min-height:350px!important;
+}
+.experiences .experience-photo{
+  min-height:inherit!important;
+  min-height:285px!important;
+  background-size:cover!important;
+  background-position:center!important;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.experiences .experience:first-child .experience-photo{min-height:350px!important}
+.experiences .experience-photo:before{
+  background:linear-gradient(0deg,rgba(5,30,31,.88) 0%,rgba(5,30,31,.30) 42%,rgba(5,30,31,.02) 100%)!important;
+}
+.experiences .experience-photo>div{
+  padding:clamp(18px,2.3vw,28px)!important;
+}
+.experiences .experience h3{
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(23px,2.5vw,31px)!important;
+  line-height:1.08!important;
+  letter-spacing:-.025em!important;
+}
+.experiences .experience p{
+  max-width:390px;
+  font-size:13px!important;
+  line-height:1.6!important;
+}
+.experiences .experience .photo-credit{
+  display:inline-block;
+  margin-top:8px;
+  color:#f7dca9!important;
+  font-size:10px!important;
+  letter-spacing:.02em;
+}
+.experiences .experience:hover .experience-photo{
+  transform:scale(1.035);
+}
+@media(max-width:760px){
+  .experiences .experience-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .experiences .experience:first-child{grid-column:span 2;min-height:280px!important}
+  .experiences .experience,.experiences .experience-photo{min-height:230px!important}
+}
+@media(max-width:480px){
+  .experiences .experience-grid{grid-template-columns:1fr}
+  .experiences .experience:first-child{grid-column:span 1;min-height:275px!important}
+  .experiences .experience,.experiences .experience-photo{min-height:245px!important}
+}
 </style>
 </body>
 </html>
