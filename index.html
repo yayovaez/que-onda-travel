@@ -3642,6 +3642,62 @@ button,input,select,textarea{font-family:inherit}
   #reservar .booking-form .field input[type="time"]{font-size:16px!important;min-height:56px;height:56px}
 }
 </style>
+<style id="qot-suggestion-scroll-comfort">
+/* Lista de destinos: deslizar explora; solo un toque quieto selecciona */
+.booking .mapbox-suggestions{
+  touch-action:pan-y!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  scrollbar-width:thin;
+  scroll-behavior:smooth;
+  padding:5px 0;
+  max-height:min(54vh,460px)!important;
+}
+.booking .mapbox-suggestions [role="group"]{
+  display:block;
+  min-width:100%;
+  touch-action:pan-y!important;
+}
+.booking .mapbox-suggestions button{
+  min-height:72px!important;
+  padding:14px 17px!important;
+  margin:0!important;
+  touch-action:pan-y!important;
+  -webkit-tap-highlight-color:rgba(0,166,166,.12);
+  user-select:none;
+  -webkit-user-select:none;
+}
+.booking .mapbox-suggestions button span{
+  font-size:15px!important;
+  line-height:1.4!important;
+}
+.booking .mapbox-suggestions button small{
+  font-size:12px!important;
+  line-height:1.45!important;
+}
+.booking .mapbox-suggestions .suggestion-more{
+  position:sticky;
+  bottom:0;
+  z-index:2;
+  min-height:54px!important;
+  background:#f0faf6!important;
+  color:#075B63!important;
+  border-top:1px solid #c9ddd5!important;
+}
+@media(max-width:620px){
+  .booking .mapbox-suggestions{
+    max-height:min(56vh,480px)!important;
+    border-radius:16px!important;
+    overscroll-behavior:contain!important;
+  }
+  .booking .mapbox-suggestions button{
+    min-height:76px!important;
+    padding:15px 16px!important;
+  }
+}
+</style>
 <style id="qot-location-input-no-zoom">
 /* Evitar zoom automático de Safari iOS en campos de recogida y destino */
 @media screen and (max-width: 820px){
@@ -4187,7 +4243,45 @@ function positionMapboxSuggestions(container, kind) {
   window.addEventListener('scroll', place, { capture: true, passive: true });
   window.addEventListener('resize', place, { passive: true });
 }
+function protectSuggestionListScrolling(container) {
+  if (container.dataset.qotScrollGuard === 'ready') return;
+  container.dataset.qotScrollGuard = 'ready';
+  let startX = 0, startY = 0, moved = false, suppressClickUntil = 0;
+  const begin = event => {
+    const point = event.touches ? event.touches[0] : event;
+    if (!point) return;
+    startX = point.clientX;
+    startY = point.clientY;
+    moved = false;
+  };
+  const move = event => {
+    const point = event.touches ? event.touches[0] : event;
+    if (!point) return;
+    if (Math.abs(point.clientY - startY) > 9 || Math.abs(point.clientX - startX) > 12) {
+      moved = true;
+    }
+  };
+  const end = () => {
+    if (moved) suppressClickUntil = Date.now() + 650;
+  };
+  container.addEventListener('pointerdown', begin, {passive:true});
+  container.addEventListener('pointermove', move, {passive:true});
+  container.addEventListener('pointerup', end, {passive:true});
+  container.addEventListener('pointercancel', end, {passive:true});
+  container.addEventListener('touchstart', begin, {passive:true});
+  container.addEventListener('touchmove', move, {passive:true});
+  container.addEventListener('touchend', end, {passive:true});
+  container.addEventListener('click', event => {
+    if (Date.now() <= suppressClickUntil) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+      suppressClickUntil = 0;
+    }
+  }, true);
+}
 function renderMapboxSuggestions(container, kind, features) {
+  protectSuggestionListScrolling(container);
   container.innerHTML = '';
   if (!features.length) {
     const empty = document.createElement('div');
