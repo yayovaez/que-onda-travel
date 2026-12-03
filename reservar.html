@@ -485,6 +485,65 @@ input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(7,91,99,.09)}
  .trust-row span{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.vehicle,button{transition:none!important}}
+
+/* COLOR REFINEMENT · quitar la franja multicolor y repartir acentos con sutileza */
+.panel:after{display:none!important}
+.panel{
+ background:
+  radial-gradient(ellipse at 100% 0%,rgba(18,151,143,.075),transparent 19rem),
+  radial-gradient(ellipse at 0% 100%,rgba(215,45,123,.055),transparent 17rem),
+  linear-gradient(145deg,#fffdf8 0%,#fff9f1 58%,#f4faf6 100%)!important;
+ border-color:rgba(201,169,110,.48)!important;
+}
+.panel:before{
+ border-color:rgba(12,137,133,.13)!important;
+ box-shadow:0 0 0 22px rgba(12,137,133,.035),0 0 0 46px rgba(215,45,123,.025)!important;
+}
+header{
+ background:
+  radial-gradient(ellipse at 12% 100%,rgba(215,45,123,.22),transparent 34%),
+  radial-gradient(ellipse at 90% 0%,rgba(46,190,177,.24),transparent 38%),
+  linear-gradient(118deg,#063f47 0%,#075b63 48%,#087d7d 100%)!important;
+ border-bottom:2px solid rgba(201,169,110,.7)!important;
+ box-shadow:0 12px 30px rgba(7,63,71,.12)!important;
+}
+.eyebrow{color:#c52d78!important}
+.progress-step.active .number{
+ background:linear-gradient(145deg,#d72d7b,#087e83)!important;
+ box-shadow:0 0 0 4px rgba(215,45,123,.10),0 5px 13px rgba(7,91,99,.12)!important;
+}
+.progress-line{background:linear-gradient(90deg,#e7b5ca,#c8ded5)!important}
+.section-kicker{color:#a77d3e!important}
+.section-kicker:before,.section-kicker:after{
+ background:linear-gradient(90deg,transparent,#d72d7b)!important;
+}
+.section-kicker:after{background:linear-gradient(90deg,transparent,#0b918c)!important}
+.summary div{
+ background:linear-gradient(145deg,#fff 0%,#fffdf9 72%,#f8fbf7 100%)!important;
+ border-color:#e9e2d7!important;
+ box-shadow:0 6px 18px rgba(7,63,71,.045)!important;
+}
+.summary div:nth-child(6n+1){border-left:3px solid #d72d7b!important}
+.summary div:nth-child(6n+2){border-left:3px solid #0b918c!important}
+.summary div:nth-child(6n+3){border-left:3px solid #c9a96e!important}
+.summary div:nth-child(6n+4){border-left:3px solid #8bbda7!important}
+.summary div:nth-child(6n+5){border-left:3px solid #36aeb0!important}
+.summary div:nth-child(6n){border-left:3px solid #e68ab0!important}
+.summary span{color:#8c9991!important}
+.summary strong{color:#164a50!important}
+.price,.qot-price-now{color:#c52d78!important}
+.vehicle.selected{
+ border-color:#d72d7b!important;
+ box-shadow:0 12px 28px rgba(215,45,123,.13)!important;
+}
+.vehicle button{background:linear-gradient(110deg,#075b63,#0b8985)!important}
+.submit{
+ background:linear-gradient(105deg,#d72d7b 0%,#c52b78 52%,#087e80 100%)!important;
+ box-shadow:0 10px 24px rgba(197,45,120,.18)!important;
+}
+.trust-row span:nth-child(1){color:#0b8582!important}
+.trust-row span:nth-child(2){color:#d02d7a!important}
+.trust-row span:nth-child(3){color:#b17d39!important}
 </style>
 </head>
 <body>
