@@ -6832,5 +6832,281 @@ window.qotCaboLocalDateTime = function (date) {
 }
 #qotSearch .qot-picker-trigger{position:relative;z-index:2;pointer-events:auto!important}
 </style>
+
+<style id="qot-premium-tropical-polish">
+/* QUÉ ONDA TRAVEL · lujo tropical mexicano — capa visual, sin alterar funciones */
+:root{
+  --qot-jade:#0c4943;
+  --qot-deep:#082f32;
+  --qot-turq:#16a6a5;
+  --qot-pink:#e84c91;
+  --qot-sand:#f5ead8;
+  --qot-gold:#d6b36a;
+  --qot-ink:#183b39;
+}
+html{scroll-padding-top:100px}
+body{
+  color:var(--qot-ink);
+  background:#fbf7ef;
+  font-family:'Manrope','Avenir Next',Avenir,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  min-height:78px;
+  padding:12px clamp(18px,4vw,64px);
+  background:rgba(7,48,48,.97);
+  border-bottom:1px solid rgba(214,179,106,.5);
+  box-shadow:0 8px 28px rgba(7,35,34,.16);
+}
+.brand{gap:14px}
+.brand-logo{
+  font-family:'Avenir Next',Avenir,Arial,sans-serif;
+  font-style:normal;
+  font-weight:900;
+  letter-spacing:-.065em;
+  font-size:clamp(27px,3vw,36px);
+  line-height:.9;
+}
+.brand-logo span{
+  margin-top:6px;
+  color:#f1c978;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.48em;
+}
+.brand-description{
+  border-left:1px solid rgba(241,201,120,.45);
+  color:#f4ead8;
+  font-family:Georgia,serif;
+  font-size:12px;
+  letter-spacing:.025em;
+}
+.qot-language select,.qot-language{
+  border-radius:999px;
+}
+.hero{
+  min-height:650px;
+  padding:clamp(54px,7vw,92px) 7%;
+  background:
+    linear-gradient(90deg,rgba(5,35,33,.91) 0%,rgba(5,47,45,.72) 48%,rgba(5,35,33,.12) 100%),
+    url("https://images.pexels.com/photos/11128188/pexels-photo-11128188.jpeg?auto=compress&cs=tinysrgb&w=1600") center 48%/cover no-repeat,
+    #0c4946;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.19;
+  background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(244,210,145,.13) 23px 24px,transparent 25px 48px);
+  mask-image:linear-gradient(90deg,#000,transparent 62%);
+}
+.hero-copy{max-width:610px}
+.hero h1{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(54px,7vw,92px);
+  line-height:.94;
+  letter-spacing:-.055em;
+  text-shadow:0 8px 28px rgba(0,0,0,.18);
+}
+.hero h1 span{color:#f2c978}
+.hero-copy p{
+  max-width:520px;
+  color:#fff8eb;
+  font-size:clamp(16px,1.35vw,19px);
+  line-height:1.75;
+}
+.hero-copy .hero-lead{font-size:clamp(19px,1.7vw,23px);color:#fff}
+.hero-features{gap:10px}
+.hero-features span{
+  padding:9px 13px;
+  border:1px solid rgba(255,239,205,.28);
+  border-radius:999px;
+  background:rgba(8,48,46,.34);
+  color:#fff3d8;
+  backdrop-filter:blur(8px);
+  font-size:12px;
+}
+.hero-cta,.contact-button,.gold-button{
+  border:1px solid rgba(255,232,183,.65);
+  border-radius:999px;
+  background:linear-gradient(115deg,#f2cb78,#d9a94e);
+  color:#173d38;
+  box-shadow:0 10px 24px rgba(8,38,35,.18);
+  font-weight:850;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+.hero-cta:hover,.contact-button:hover,.gold-button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 15px 30px rgba(8,38,35,.22);
+  filter:saturate(1.08);
+}
+#qotSearch{
+  position:relative;
+  z-index:8;
+  width:min(1160px,92%);
+  margin:-42px auto 0;
+  padding:clamp(22px,3vw,34px);
+  border:1px solid #e5d4b5;
+  border-radius:26px;
+  background:linear-gradient(145deg,#fffdf8,#f7efe2);
+  box-shadow:0 22px 60px rgba(40,49,39,.14);
+}
+.qot-search-heading{text-align:center;margin-bottom:22px}
+.qot-search-heading>span,.section-kicker{
+  color:#a77a35;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.2em;
+}
+.qot-search-heading h2{
+  margin:8px 0 5px;
+  color:#104a45;
+  font-family:Georgia,serif;
+  font-size:clamp(27px,3.4vw,38px);
+  letter-spacing:-.035em;
+}
+.qot-search-heading p{margin:0;color:#667b70;font-size:14px}
+#qotSearch .qot-search-field{
+  border:1px solid #e4dac9;
+  border-radius:16px;
+  background:#fffefa;
+  box-shadow:0 5px 16px rgba(34,65,55,.045);
+}
+#qotSearch .qot-search-field:focus-within{
+  border-color:#18a3a0;
+  box-shadow:0 0 0 3px rgba(22,166,165,.12);
+}
+#qotSearch .qot-search-field label{
+  color:#28635b;
+  font-weight:850;
+  letter-spacing:.025em;
+}
+#qotSearch .qot-search-field input,
+#qotSearch .qot-search-field select{color:#183b39}
+#qotSearch .qot-search-submit,
+#qotSearch button[type="submit"]{
+  border-radius:999px;
+  background:linear-gradient(115deg,#0c655e,#0a4944);
+  box-shadow:0 9px 20px rgba(12,73,67,.2);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+#qotSearch .qot-search-submit:hover,
+#qotSearch button[type="submit"]:hover{transform:translateY(-2px);box-shadow:0 13px 25px rgba(12,73,67,.25)}
+.services{
+  margin-top:34px;
+  padding:32px 6%;
+  background:linear-gradient(105deg,#0a3e3c,#0b5551 58%,#0a4848);
+  border-top:1px solid rgba(219,184,112,.42);
+  border-bottom:1px solid rgba(219,184,112,.42);
+}
+.service{
+  border-right-color:rgba(240,211,157,.24);
+  color:#fff8ec;
+  font-size:13px;
+  font-weight:700;
+}
+.service-icon{color:#f0c879}
+.fleet,.experiences,.about,.reviews{
+  padding:clamp(52px,7vw,88px) clamp(20px,6vw,90px);
+}
+.section-title{
+  margin:10px 0 30px;
+  color:#104a45;
+  font-family:Georgia,serif;
+  font-size:clamp(34px,4.2vw,52px);
+  letter-spacing:-.045em;
+}
+.vehicle{
+  border:1px solid #e6d9c4;
+  border-radius:22px;
+  background:#fffdf8;
+  box-shadow:0 10px 30px rgba(52,49,35,.07);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.vehicle:hover{
+  transform:translateY(-6px);
+  border-color:#d4b777;
+  box-shadow:0 20px 42px rgba(52,49,35,.13);
+}
+.vehicle-photo{height:clamp(190px,19vw,250px);background:#e9dfcf}
+.vehicle-photo img{transition:transform .55s ease}
+.vehicle:hover .vehicle-photo img{transform:scale(1.035)}
+.vehicle-info{padding:23px}
+.vehicle-info h3{
+  color:#104a45;
+  font-family:Georgia,serif;
+  letter-spacing:-.025em;
+}
+.vehicle-info p{color:#61736b;line-height:1.7}
+.vehicle-link{
+  border:1px solid #c9a45b;
+  border-radius:999px;
+  background:#fffaf0;
+  color:#14524c;
+  transition:background .2s ease,transform .2s ease;
+}
+.vehicle-link:hover{background:#f5e7c9;transform:translateY(-2px)}
+.experiences{
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(232,76,145,.08),transparent 30%),
+    radial-gradient(ellipse at 92% 88%,rgba(22,166,165,.10),transparent 32%),
+    #f1e8d9;
+}
+.experience-grid{gap:18px}
+.experience{
+  min-height:290px;
+  border:1px solid rgba(214,179,106,.55);
+  border-radius:20px;
+  box-shadow:0 12px 28px rgba(38,46,38,.11);
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+.experience:hover{transform:translateY(-5px);box-shadow:0 20px 38px rgba(38,46,38,.17)}
+.experience-photo{border-radius:inherit;overflow:hidden}
+.experience h3{
+  font-family:Georgia,serif;
+  font-size:clamp(23px,2.2vw,29px);
+  letter-spacing:-.025em;
+}
+.experience p{max-width:320px;line-height:1.6}
+.about{background:#fbf7ef}
+.reviews{background:#f5ecdf}
+.contact{
+  padding:clamp(55px,7vw,86px) 6%;
+  background:
+    radial-gradient(circle at 12% 20%,rgba(232,76,145,.18),transparent 22%),
+    radial-gradient(circle at 90% 80%,rgba(22,166,165,.18),transparent 25%),
+    linear-gradient(125deg,#0d4944,#082f32);
+}
+.contact h2{
+  font-family:Georgia,serif;
+  font-size:clamp(34px,4.4vw,50px);
+  letter-spacing:-.04em;
+}
+footer{padding:36px 16px;background:#062c2d;border-top:1px solid rgba(214,179,106,.5)}
+footer .brand-logo{font-size:29px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
+  outline:3px solid rgba(22,166,165,.48);
+  outline-offset:3px;
+}
+@media(max-width:760px){
+  header{gap:8px;padding:12px 4%}
+  .brand-logo{font-size:29px}
+  .brand-description{display:none}
+  .hero{min-height:620px;padding:58px 7% 40px;background-position:58% center}
+  .hero-copy{max-width:100%}
+  .hero h1{font-size:clamp(52px,14vw,72px)}
+  #qotSearch{width:94%;margin:-25px auto 0;padding:20px 15px;border-radius:21px}
+  .services{margin-top:26px;padding:25px 5%}
+  .service{font-size:12px}
+  .fleet,.experiences,.about,.reviews{padding:48px 6%}
+  .vehicle-photo{height:220px}
+  .experience{min-height:245px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+
 </body>
 </html>
