@@ -763,6 +763,256 @@ html:lang(es) #vehicleGrid .vehicle[data-vehicle="Tiguan"]:before{
 }
 </style>
 
+
+<style id="qot-reservation-baja-luxe">
+/* QUÉ ONDA TRAVEL · BAJA LUXE BOOKING EXPERIENCE
+   Visual-only layer. Keeps booking, pricing, availability and payment logic intact. */
+:root{
+ --qot-luxe-jade:#174f49;
+ --qot-luxe-jade-dark:#103b39;
+ --qot-luxe-cream:#f8f5ed;
+ --qot-luxe-paper:#fffdf8;
+ --qot-luxe-champagne:#c6a873;
+ --qot-luxe-rose:#bd7180;
+ --qot-luxe-ink:#254441;
+}
+html{background:var(--qot-luxe-cream)}
+body{
+ color:var(--qot-luxe-ink);
+ background:
+  radial-gradient(ellipse at 4% 8%,rgba(198,168,115,.13),transparent 25rem),
+  radial-gradient(ellipse at 96% 28%,rgba(40,117,103,.09),transparent 27rem),
+  linear-gradient(180deg,#f1f3eb 0%,#f8f5ed 250px,#f8f5ed 100%);
+ font-family:"DM Sans","Avenir Next",sans-serif;
+}
+header{
+ min-height:190px;
+ padding:34px 18px 29px;
+ background:
+  radial-gradient(ellipse at 12% 100%,rgba(189,113,128,.19),transparent 34%),
+  radial-gradient(ellipse at 88% 0%,rgba(202,181,139,.20),transparent 38%),
+  linear-gradient(118deg,#123c3a 0%,#175a53 54%,#26776b 100%)!important;
+ border-bottom:1px solid rgba(210,187,143,.85)!important;
+ box-shadow:0 14px 34px rgba(18,57,52,.13);
+}
+header:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
+ background:repeating-linear-gradient(135deg,transparent 0 38px,rgba(255,255,255,.18) 39px,transparent 40px 78px);
+}
+header:after{
+ width:280px;height:280px;right:-88px;top:-168px;
+ border-color:rgba(239,224,193,.22);
+ box-shadow:0 0 0 22px rgba(239,224,193,.035),0 0 0 46px rgba(239,224,193,.025);
+}
+.brand{
+ font-family:"Playfair Display",Georgia,serif!important;
+ font-size:clamp(40px,7vw,55px)!important;
+ font-style:normal!important;font-weight:600!important;
+ letter-spacing:.1px!important;
+ text-shadow:0 4px 20px rgba(0,0,0,.12);
+}
+.brand small{
+ color:#ead7b4!important;
+ font-family:"DM Sans",sans-serif!important;
+ font-size:10px!important;letter-spacing:6px!important;
+}
+.header-note{
+ color:#f1e8d6!important;
+ font-size:10px!important;letter-spacing:2.5px!important;
+}
+.qot-language-control select{
+ border:1px solid rgba(224,203,165,.9)!important;
+ background:#fffaf0!important;color:#174f49!important;
+ border-radius:999px!important;padding:8px 12px!important;
+ box-shadow:0 4px 14px rgba(0,0,0,.08);
+}
+main{width:min(980px,calc(100% - 30px));margin:31px auto 66px}
+.panel{
+ overflow:hidden;
+ border:1px solid rgba(198,168,115,.55)!important;
+ border-radius:27px!important;
+ background:
+  radial-gradient(ellipse at 100% 0%,rgba(39,125,108,.055),transparent 22rem),
+  linear-gradient(145deg,#fffefa 0%,#fffaf2 64%,#f5f8f1 100%)!important;
+ box-shadow:0 25px 75px rgba(27,58,50,.10),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.panel:before{
+ top:-135px;right:-125px;width:300px;height:300px;
+ border-color:rgba(23,95,83,.10)!important;
+ box-shadow:0 0 0 25px rgba(23,95,83,.025),0 0 0 52px rgba(198,168,115,.035)!important;
+}
+.eyebrow{
+ color:#a57d48!important;
+ font-size:10px!important;letter-spacing:3.5px!important;
+ font-weight:800!important;
+}
+h1,h2{color:#173f3c!important}
+h1{
+ font-family:"Playfair Display",Georgia,serif!important;
+ font-size:clamp(36px,5.8vw,53px)!important;
+ line-height:1.1!important;font-weight:600!important;
+ letter-spacing:-.8px!important;
+}
+.intro{
+ color:#627970!important;
+ font-size:15px!important;line-height:1.8!important;
+}
+.intro strong{color:#a95e76!important}
+.progress{max-width:590px;margin:28px auto 34px!important}
+.progress-step{
+ color:#8a958c!important;font-size:10px!important;
+ letter-spacing:.25px!important;
+}
+.progress-step .number{
+ width:30px!important;height:30px!important;
+ border:1px solid #dfd2b9;
+ background:#f7f2e8!important;color:#8b8e7f!important;
+}
+.progress-step.active{color:#1a5d53!important}
+.progress-step.active .number{
+ color:white!important;background:linear-gradient(145deg,#1b6258,#2a8879)!important;
+ border-color:transparent!important;
+ box-shadow:0 0 0 5px rgba(28,105,91,.09),0 5px 13px rgba(28,105,91,.15)!important;
+}
+.progress-line{height:1px;background:linear-gradient(90deg,#dfcda9,#d5e2d7)!important}
+.section-kicker{
+ color:#a27b45!important;
+ font-size:9px!important;letter-spacing:2.8px!important;
+ font-weight:800!important;
+}
+.section-kicker:before,.section-kicker:after{
+ width:38px!important;
+ background:linear-gradient(90deg,transparent,#c6a873)!important;
+}
+.section-kicker:after{background:linear-gradient(90deg,transparent,#bd7180)!important}
+h2{
+ font-family:"Playfair Display",Georgia,serif!important;
+ font-weight:600!important;letter-spacing:-.35px!important;
+}
+.summary{gap:12px!important}
+.summary div{
+ min-height:84px;
+ border:1px solid #e9e1d4!important;
+ border-radius:15px!important;
+ background:linear-gradient(145deg,#fff 0%,#fffdf8 100%)!important;
+ box-shadow:0 5px 17px rgba(31,62,53,.035)!important;
+ padding:16px 17px!important;
+}
+.summary div:first-child,.summary div:nth-child(2){border-left:1px solid #e9e1d4!important}
+.summary span{
+ color:#a0927d!important;font-size:9px!important;
+ letter-spacing:1.5px!important;font-weight:800!important;
+}
+.summary strong{color:#1b4a45!important;font-size:13px!important}
+#vehicleGrid .vehicle{
+ border:1px solid rgba(198,168,115,.46)!important;
+ border-radius:19px!important;
+ background:linear-gradient(155deg,#fff 0%,#fffdf8 72%,#f4f8f2 100%)!important;
+ box-shadow:0 9px 25px rgba(29,62,53,.055)!important;
+}
+#vehicleGrid .vehicle img{border-radius:14px!important}
+#vehicleGrid .vehicle h3{
+ color:#193f3c!important;
+ font-family:"Playfair Display",Georgia,serif!important;
+ font-weight:600!important;
+}
+#vehicleGrid .vehicle .rate{color:#8a9186!important}
+#vehicleGrid .vehicle p{color:#697a70!important}
+#vehicleGrid .vehicle .price,
+#vehicleGrid .vehicle .qot-price-now{color:#ad5873!important}
+#vehicleGrid .vehicle button{
+ color:#fff!important;
+ background:linear-gradient(110deg,#174f49,#287b6d)!important;
+ border:1px solid rgba(198,168,115,.35)!important;
+ box-shadow:0 8px 18px rgba(23,79,73,.15)!important;
+}
+#vehicleGrid .vehicle.selected{
+ border:1.5px solid #bd7180!important;
+ background:linear-gradient(155deg,#fff 0%,#fff9f7 62%,#f2f8f2 100%)!important;
+ box-shadow:0 14px 32px rgba(164,91,111,.13)!important;
+}
+#vehicleGrid .vehicle[data-vehicle="Tiguan"]:before{
+ background:rgba(23,79,73,.93)!important;
+ color:#fff8e9!important;
+ border:1px solid rgba(224,203,165,.6)!important;
+}
+#reservationForm:not(.qot-success){
+ border:1px solid rgba(198,168,115,.48)!important;
+ border-radius:20px!important;
+ background:linear-gradient(145deg,#fffefa 0%,#fffaf2 70%,#f4f8f1 100%)!important;
+ box-shadow:0 9px 26px rgba(29,62,53,.04);
+}
+#reservationForm:not(.qot-success) label{color:#557168!important}
+#reservationForm:not(.qot-success) input:not([type="radio"]){
+ border:1px solid #e5dfd3!important;
+ border-radius:12px!important;background:#fffefa!important;
+ color:#234a43!important;
+}
+#reservationForm:not(.qot-success) input:not([type="radio"]):focus{
+ border-color:#398578!important;
+ box-shadow:0 0 0 4px rgba(39,125,108,.09)!important;
+}
+#reservationForm:not(.qot-success) .payment-choice{
+ border:1px solid rgba(198,168,115,.42)!important;
+ border-radius:16px!important;background:rgba(255,255,255,.74)!important;
+}
+#reservationForm:not(.qot-success) .payment-choice legend{
+ color:#1c4b45!important;
+ font-family:"Playfair Display",Georgia,serif!important;
+}
+#reservationForm:not(.qot-success) .payment-option{
+ border:1px solid #e8e1d5!important;border-radius:13px!important;
+ background:#fffefa!important;
+}
+#reservationForm:not(.qot-success) .payment-option:has(input:checked){
+ border:1.5px solid #287b6d!important;
+ background:linear-gradient(130deg,#f0f7f1,#fff9f4)!important;
+ box-shadow:0 6px 17px rgba(28,105,91,.08)!important;
+}
+#reservationForm:not(.qot-success) .payment-option strong{color:#1b514a!important}
+#reservationForm:not(.qot-success) .payment-option small{color:#78847a!important}
+#reservationForm:not(.qot-success) .consent{
+ background:#f5f1e7!important;border:1px solid #e9dfcd!important;
+ color:#718078!important;
+}
+#reservationForm:not(.qot-success) #sendReservation,
+#reservationForm:not(.qot-success) #continuePayPal{
+ background:linear-gradient(105deg,#b45d78 0%,#a95873 45%,#1b6c63 100%)!important;
+ border:1px solid rgba(198,168,115,.45)!important;
+ box-shadow:0 10px 23px rgba(125,69,82,.15)!important;
+}
+.trust-row span{
+ background:rgba(255,253,248,.82)!important;
+ border:1px solid rgba(198,168,115,.32)!important;
+ color:#37675d!important;
+ box-shadow:0 4px 13px rgba(29,62,53,.035)!important;
+}
+.trust-row span:nth-child(2){color:#a85c76!important}
+.trust-row span:nth-child(3){color:#9b7745!important}
+.note{color:#718078!important}
+@media(max-width:560px){
+ header{min-height:174px!important;padding:43px 15px 23px!important}
+ .brand{font-size:43px!important}
+ .header-note{font-size:9px!important;letter-spacing:1.8px!important}
+ main{width:calc(100% - 22px)!important;margin:16px auto 38px!important}
+ .panel{border-radius:22px!important;padding:24px 16px!important}
+ h1{font-size:clamp(33px,9vw,40px)!important}
+ .intro{font-size:14px!important;line-height:1.7!important}
+ .summary{grid-template-columns:1fr!important;gap:9px!important}
+ .summary div{min-height:70px!important}
+ .progress{gap:5px!important}
+ .progress-step{font-size:9px!important}
+ .progress-step .number{width:25px!important;height:25px!important}
+ .progress-line{max-width:23px!important}
+ #vehicleGrid .vehicle{border-radius:17px!important}
+ #reservationForm:not(.qot-success){padding:23px 13px!important;border-radius:17px!important}
+ .trust-row span{font-size:12px!important;padding:9px 11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #vehicleGrid .vehicle,button,.payment-option{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <header><div class="qot-language-control"><label for="qotLanguage">LANGUAGE</label><select id="qotLanguage" aria-label="Change language"><option value="en">English</option><option value="es">Español</option></select></div><div class="brand">Qué Onda<small>TRAVEL</small></div><div class="header-note">Private transportation · Los Cabos</div></header>
