@@ -7345,5 +7345,159 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
 }
 </style>
 
+
+<style id="qot-editorial-concierge-cover">
+/* EDITORIAL CONCIERGE COVER · visual-only enhancement */
+.hero{
+  min-height:clamp(650px,76vw,790px)!important;
+  display:flex!important;
+  align-items:center!important;
+  padding:clamp(68px,8vw,112px) clamp(24px,8vw,120px)!important;
+  isolation:isolate;
+  background:
+    linear-gradient(90deg,rgba(4,31,31,.94) 0%,rgba(5,43,42,.82) 38%,rgba(5,43,42,.34) 72%,rgba(5,43,42,.12) 100%),
+    linear-gradient(0deg,rgba(3,25,27,.30),transparent 45%),
+    url("https://images.pexels.com/photos/11128188/pexels-photo-11128188.jpeg?auto=compress&cs=tinysrgb&w=2000") center 48%/cover no-repeat,
+    #0c4946!important;
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:min(44vw,590px);
+  aspect-ratio:1;
+  right:clamp(20px,7vw,110px);
+  top:50%;
+  transform:translateY(-50%);
+  border:1px solid rgba(246,222,177,.52);
+  border-radius:50%;
+  box-shadow:0 0 0 18px rgba(246,222,177,.045),0 0 0 46px rgba(246,222,177,.035),inset 0 0 80px rgba(246,222,177,.08);
+  pointer-events:none;
+}
+.hero:after{
+  content:"LOS CABOS  /  BAJA CALIFORNIA SUR";
+  position:absolute;
+  right:clamp(22px,7.5vw,118px);
+  top:50%;
+  transform:translateY(-50%) rotate(90deg) translateX(50%);
+  transform-origin:right center;
+  color:rgba(255,245,225,.88);
+  font:700 9px/1 'Avenir Next',Avenir,Arial,sans-serif;
+  letter-spacing:.34em;
+  text-shadow:0 2px 12px #001b1b;
+  pointer-events:none;
+}
+.hero-copy{
+  position:relative;
+  z-index:2;
+  width:min(660px,66%);
+  max-width:660px!important;
+  margin:0!important;
+  padding:clamp(26px,4vw,48px) 0 clamp(26px,4vw,48px) clamp(4px,2vw,26px);
+}
+.hero-copy:before{
+  content:"PRIVATE TRANSFERS  ·  CURATED LOS CABOS";
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin:0 0 22px;
+  padding:10px 15px;
+  border:1px solid rgba(241,211,157,.48);
+  border-radius:999px;
+  background:rgba(5,39,38,.42);
+  color:#f4d69b;
+  font:800 9px/1.2 'Avenir Next',Avenir,Arial,sans-serif;
+  letter-spacing:.22em;
+  backdrop-filter:blur(9px);
+}
+.hero h1{
+  max-width:650px;
+  margin:0 0 24px!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(64px,8.2vw,112px)!important;
+  font-weight:500!important;
+  line-height:.86!important;
+  letter-spacing:-.065em!important;
+  text-wrap:balance;
+  text-shadow:0 8px 35px rgba(0,0,0,.28);
+}
+.hero h1 span{
+  display:inline-block;
+  margin-top:9px;
+  color:#f1ca80!important;
+  font-style:italic;
+  font-weight:400;
+}
+.hero-copy p.hero-lead{
+  max-width:510px!important;
+  margin:0 0 12px!important;
+  color:#fffaf0!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(20px,2vw,27px)!important;
+  line-height:1.4!important;
+}
+.hero-copy>p:not(.hero-lead){
+  max-width:480px!important;
+  margin:0!important;
+  color:rgba(255,248,235,.82)!important;
+  font-size:14px!important;
+  line-height:1.8!important;
+}
+.hero-features{
+  display:flex!important;
+  flex-wrap:wrap;
+  gap:9px!important;
+  margin-top:26px!important;
+}
+.hero-features span{
+  padding:9px 13px!important;
+  border:1px solid rgba(245,225,190,.32)!important;
+  border-radius:999px!important;
+  background:rgba(5,40,39,.48)!important;
+  color:#fff4df!important;
+  font-size:10px!important;
+  font-weight:700;
+  letter-spacing:.035em;
+  backdrop-filter:blur(8px);
+}
+@media(max-width:760px){
+ .hero{
+   min-height:660px!important;
+   padding:58px 7% 56px!important;
+   background-position:58% center!important;
+ }
+ .hero:before{
+   width:78vw;
+   right:-22vw;
+   top:58%;
+   opacity:.68;
+ }
+ .hero:after{
+   right:5%;
+   top:auto;
+   bottom:22px;
+   transform:none;
+   font-size:8px;
+   letter-spacing:.23em;
+ }
+ .hero-copy{
+   width:100%;
+   max-width:100%!important;
+   padding:18px 0!important;
+ }
+ .hero-copy:before{
+   margin-bottom:19px;
+   font-size:8px;
+   letter-spacing:.14em;
+ }
+ .hero h1{font-size:clamp(58px,15vw,82px)!important}
+ .hero-copy p.hero-lead{font-size:21px!important;max-width:94%!important}
+ .hero-copy>p:not(.hero-lead){max-width:94%!important;font-size:13px!important}
+ .hero-features{gap:7px!important;margin-top:20px!important}
+ .hero-features span{font-size:9px!important;padding:8px 10px!important}
+}
+@media(prefers-reduced-motion:reduce){.hero *{transition:none!important}}
+</style>
+
 </body>
 </html>
