@@ -634,7 +634,15 @@ let selected=null;
 let usdMxnRate=17.5; // Fallback only; replaced by the live rate before refreshing displayed fares.
 function fareLabel(amount){
  const value=Number(amount);
- const mxn='const usdRatePromise=fetch('https://hubfiscal.mx/api/v1/public/fx/today').then(r=>{if(!r.ok)throw new Error('FX unavailable');return r.json();}).then(data=>{const rate=Number(data?.rate);if(Number.isFinite(rate)&&rate>1)usdMxnRate=rate-1;}).catch(()=>{});
+ const mxn='$'+value.toLocaleString('es-MX',{maximumFractionDigits:0})+' MXN';
+ const hasRate=Number.isFinite(Number(usdMxnRate))&&Number(usdMxnRate)>0;
+ const usd=hasRate?'$'+(value/Number(usdMxnRate)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' USD':null;
+ const note=getPreferredLanguage()==='en'?'Charged in MXN':'Cobro en MXN';
+ const secondaryStyle='display:block;margin-top:4px;font-size:11px;font-weight:600;line-height:1.35;color:#71817c';
+ if(getPreferredLanguage()==='en')return usd?'<span>'+usd+' (approx.)</span><span style="'+secondaryStyle+'">'+mxn+' · '+note+'</span>':mxn;
+ return usd?'<span>'+mxn+'</span><span style="'+secondaryStyle+'">Aprox. '+usd+' · '+note+'</span>':mxn;
+}
+const usdRatePromise=fetch('https://hubfiscal.mx/api/v1/public/fx/today').then(r=>{if(!r.ok)throw new Error('FX unavailable');return r.json();}).then(data=>{const rate=Number(data?.rate);if(Number.isFinite(rate)&&rate>1)usdMxnRate=rate-1;}).catch(()=>{});
 function regularFare(v){const airportBase=airportTransfer?(v.name==='Atlas'?Math.round(99*usdMxnRate):v.name==='Tiguan'?Math.round(59*usdMxnRate):airportRates[v.name]):Math.max(80,trip.km*v.rate);return Math.round(airportBase*multiplier);}
 function originalPrice(v){return v.name==='Tiguan'?regularFare(v)+500*multiplier:regularFare(v);}
 function price(v){const base=regularFare(v);return trip.trip==='Redondo'?Math.round(base*0.85):base;}
