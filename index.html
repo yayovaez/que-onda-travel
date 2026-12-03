@@ -5632,7 +5632,15 @@ window.qotCaboLocalDateTime = function (date) {
     if (button) { button.disabled = true; button.textContent = 'Calculando ruta…'; }
     mapboxRouteStatus.textContent = 'Consultando la ruta por carretera…';
     try {
-      const result = await callMapboxProxy({ action: 'directions', origin: selectedPlaces.pickup, destination: selectedPlaces.destination });
+      const isAirportPoint = point => !!point && Math.hypot(
+        (point.longitude - AIRPORT_SJD.longitude) * Math.cos(AIRPORT_SJD.latitude * Math.PI / 180),
+        point.latitude - AIRPORT_SJD.latitude
+      ) * 111 < 2.5;
+      const airportTrip = isAirportPoint(selectedPlaces.pickup) || isAirportPoint(selectedPlaces.destination);
+      const result = await callMapboxProxy({
+        action: 'directions', origin: selectedPlaces.pickup,
+        destination: selectedPlaces.destination, useTollRoad: airportTrip
+      });
       const distanceKm = Number(result.distance_km);
       if (!Number.isFinite(distanceKm) || distanceKm <= 0 || distanceKm > 2000) throw new Error('La distancia calculada está fuera del rango permitido. Revisa las ubicaciones.');
       distanceInput.value = distanceKm;
@@ -5641,7 +5649,7 @@ window.qotCaboLocalDateTime = function (date) {
       const quote = getQuote();
       const summary = quote ? ' · Tarifa estimada: $' + quote.total.toLocaleString('es-MX') + ' MXN' : '';
       const minutes = Number(result.duration_minutes) || 0;
-      mapboxRouteStatus.textContent = 'Ruta calculada: ' + distanceKm.toLocaleString('es-MX') + ' km de ida · Tiempo estimado: ' + minutes.toLocaleString('es-MX') + ' min' + summary + '. El precio final se confirma en pesos mexicanos.';
+      mapboxRouteStatus.textContent = 'Ruta calculada: ' + distanceKm.toLocaleString('es-MX') + ' km de ida · Tiempo estimado: ' + minutes.toLocaleString('es-MX') + ' min' + (airportTrip ? ' · Ruta por autopista de cuota MEX-1D (caseta)' : '') + summary + '. El precio final se confirma en pesos mexicanos.';
     } catch (error) {
       console.error('No se pudo calcular la ruta:', error);
       mapboxRouteStatus.textContent = error?.message || 'No pudimos calcular la ruta. Revisa las ubicaciones e inténtalo de nuevo.';
