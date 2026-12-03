@@ -6493,35 +6493,34 @@ window.qotCaboLocalDateTime = function (date) {
 .qot-picker-cancel{border:1px solid #d3e3db;background:#fff;color:#55736e}
 .qot-picker-confirm{border:0;background:linear-gradient(100deg,#075B63,#00A6A6);color:#fff;box-shadow:0 7px 16px rgba(7,91,99,.2)}
 .qot-time-selects{display:grid;grid-template-columns:1fr 1fr .82fr;gap:10px;margin:22px 0}
-.qot-time-unit select{padding-left:8px;padding-right:24px!important}
-@media(max-width:360px){.qot-time-selects{gap:7px}.qot-time-unit select{
-  box-sizing:border-box;
-  width:100%;height:58px;padding:0 30px 0 12px!important;
-  border:1.5px solid rgba(233,30,99,.62)!important;
-  border-radius:14px;
-  background-color:#fff!important;
-  color:#202124!important;
-  -webkit-text-fill-color:#202124!important;
-  font:800 22px 'Manrope',sans-serif;
-  text-align:center;
-  appearance:none!important;
-  -webkit-appearance:none!important;
-  color-scheme:light;
-  box-shadow:0 0 0 1px rgba(233,30,99,.08),0 0 12px rgba(233,30,99,.16)!important;
-  background-image:linear-gradient(45deg,transparent 50%,#E91E63 50%),linear-gradient(135deg,#E91E63 50%,transparent 50%)!important;
-  background-position:calc(100% - 18px) 25px,calc(100% - 12px) 25px!important;
-  background-size:6px 6px,6px 6px!important;
-  background-repeat:no-repeat!important;
+.qot-time-unit{position:relative;min-width:0}
+.qot-time-unit label{display:block;margin:0 0 7px;color:#68817a;font-size:11px;font-weight:800}
+.qot-time-choice{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;height:58px;padding:0 13px;
+  border:1px solid rgba(233,30,99,.42);border-radius:13px;
+  background:#fff;color:#202124;
+  font:700 21px 'Manrope',sans-serif;
+  box-shadow:0 0 0 1px rgba(233,30,99,.035),0 3px 10px rgba(233,30,99,.07);
+  -webkit-tap-highlight-color:transparent;
 }
-.qot-time-unit select:focus{
-  outline:none!important;
-  border-color:#E91E63!important;
-  box-shadow:0 0 0 2px rgba(233,30,99,.12),0 0 16px rgba(233,30,99,.22)!important;
+.qot-time-choice:after{content:"";width:8px;height:8px;flex:0 0 8px;border-right:2px solid #C2185B;border-bottom:2px solid #C2185B;transform:rotate(45deg) translateY(-2px)}
+.qot-time-choice[aria-expanded="true"]{border-color:#E91E63;box-shadow:0 0 0 2px rgba(233,30,99,.10),0 0 12px rgba(233,30,99,.13)}
+.qot-time-options{
+  position:absolute;left:0;right:0;top:calc(100% + 7px);z-index:5;
+  max-height:190px;overflow-y:auto;overscroll-behavior:contain;
+  padding:5px;border:1px solid #ead5df;border-radius:12px;
+  background:#fff;box-shadow:0 12px 28px rgba(33,24,30,.16);
 }
-.qot-time-unit select option{
-  background:#fff!important;
-  color:#202124!important;
+.qot-time-options[hidden]{display:none}
+.qot-time-option{
+  display:block;width:100%;min-height:38px;padding:8px 10px;
+  border:0;border-radius:8px;background:#fff;color:#202124;
+  text-align:center;font:650 15px 'Manrope',sans-serif;
 }
+.qot-time-option[aria-selected="true"]{background:#FCE8F0;color:#A80E50;font-weight:800}
+.qot-time-option:active{background:#FCE8F0}
+@media(max-width:360px){.qot-time-selects{gap:7px}.qot-time-choice{font-size:19px;padding:0 9px}}
 .qot-time-preview{margin:12px 0 0;padding:14px;border-radius:14px;background:#e8f6f1;text-align:center;color:#075B63;font-size:12px;font-weight:700}
 @media(max-width:420px){
  .qot-picker-backdrop{padding:12px;align-items:center}
@@ -6624,16 +6623,42 @@ window.qotCaboLocalDateTime = function (date) {
    function unit(label,values,selected){
     const wrap=document.createElement('div');wrap.className='qot-time-unit';
     const l=document.createElement('label');l.textContent=label;
-    const s=document.createElement('select');
-    values.forEach(value=>{const o=document.createElement('option');o.value=String(value);o.textContent=String(value).padStart(2,'0');s.append(o)});
-    s.value=String(selected);wrap.append(l,s);units.append(wrap);return s;
+    const trigger=document.createElement('button');trigger.type='button';trigger.className='qot-time-choice';
+    trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+    const value=document.createElement('span');trigger.append(value);
+    const menu=document.createElement('div');menu.className='qot-time-options';menu.hidden=true;menu.setAttribute('role','listbox');
+    let current=String(selected);
+    function drawOptions(){
+     menu.innerHTML='';
+     values.forEach(v=>{
+      const key=String(v),option=document.createElement('button');option.type='button';
+      option.className='qot-time-option';option.textContent=label==='AM / PM'?key:key.padStart(2,'0');
+      option.setAttribute('role','option');option.setAttribute('aria-selected',key===current?'true':'false');
+      option.addEventListener('click',()=>{
+       current=key;value.textContent=label==='AM / PM'?key:key.padStart(2,'0');
+       menu.hidden=true;trigger.setAttribute('aria-expanded','false');
+       drawOptions();units.dispatchEvent(new Event('qot-time-change'));
+      });
+      menu.append(option);
+     });
+    }
+    value.textContent=label==='AM / PM'?current:current.padStart(2,'0');
+    drawOptions();
+    trigger.addEventListener('click',()=>{
+     const opening=menu.hidden;
+     content.querySelectorAll('.qot-time-options').forEach(el=>el.hidden=true);
+     content.querySelectorAll('.qot-time-choice').forEach(el=>el.setAttribute('aria-expanded','false'));
+     menu.hidden=!opening;trigger.setAttribute('aria-expanded',opening?'true':'false');
+    });
+    wrap.append(l,trigger,menu);units.append(wrap);
+    return {get value(){return current}};
    }
    const hours=unit(t.hour,Array.from({length:12},(_,i)=>i+1),displayHour);
    const minutes=unit(t.minute,Array.from({length:12},(_,i)=>i*5),initialMinute-(initialMinute%5));
    const period=unit('AM / PM',['AM','PM'],initialPeriod);
    const preview=document.createElement('div');preview.className='qot-time-preview';
    function updatePreview(){preview.textContent=String(hours.value).padStart(2,'0')+':'+String(minutes.value).padStart(2,'0')+' '+period.value+' · '+t.timeHint}
-   units.addEventListener('change',updatePreview);
+   units.addEventListener('qot-time-change',updatePreview);
    content.append(units,preview);updatePreview();
    shell.confirm.addEventListener('click',()=>{
     let hour=Number(hours.value)%12;
