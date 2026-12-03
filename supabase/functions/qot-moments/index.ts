@@ -48,6 +48,21 @@ Deno.serve(async(req:Request)=>{
   if(!token) return Response.json({ok:false},{status:401});
   const {data:authorized,error:authError}=await db.rpc("qot_validate_moments_scheduler_token",{p_token:token});
   if(authError||authorized!==true) return Response.json({ok:false},{status:403});
+  const requestBody = await req.json().catch(() => ({}));
+  if (requestBody.mode === "test") {
+   const recipient = String(requestBody.to ?? "").trim().toLowerCase();
+   if (recipient !== "yairnarvaez58@gmail.com") return Response.json({ok:false,error:"Test recipient not authorized"},{status:403});
+   const sample = {customer_name:"Yair",pickup:"Los Cabos International Airport (SJD)",destination:"Cabo San Lucas",travel_date:localDate(new Date()),travel_time:"18:30",vehicle:"Private transfer"};
+   const outcomes = [];
+   for (const en of [true,false]) {
+    const [subject,message] = copyFor("airport_arrival",en,"Yair");
+    const {html,textBody} = emailMarkup(sample,en,subject,message);
+    const response = await fetch("https://api.brevo.com/v3/smtp/email",{method:"POST",headers:{"api-key":BREVO_API_KEY,"Content-Type":"application/json","accept":"application/json"},body:JSON.stringify({sender:{name:"Qué Onda Travel",email:"yairnarvaez58@gmail.com"},to:[{email:recipient}],subject:"[TEST] "+subject,htmlContent:html,textContent:textBody})});
+    const providerResponse = await response.text();
+    outcomes.push({language:en?"en":"es",status:response.status,accepted:response.ok,providerResponse:providerResponse.slice(0,300)});
+   }
+   return Response.json({ok:outcomes.every(x=>x.accepted),test:true,recipient,outcomes});
+  }
   const now=new Date(),today=localDate(now),tomorrow=localDate(new Date(Date.parse(today+"T12:00:00-07:00")+86400000));
   const {data:bookings,error}=await db.from("booking_requests").select("id,customer_name,customer_email,preferred_language,pickup,destination,travel_date,travel_time,vehicle,status").eq("status","confirmed").gte("travel_date",today).lte("travel_date",tomorrow);
   if(error) throw error;
