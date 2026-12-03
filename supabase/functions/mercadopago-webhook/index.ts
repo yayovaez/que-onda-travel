@@ -62,7 +62,8 @@ Deno.serve(async (req: Request) => {
       await sendConfirmationEmail(supabaseUrl, serviceKey, session.booking_id);
       return json({ ok: true, alreadyPaid: true });
     }
-    if (session.status !== "created" || new Date(session.expires_at).getTime() < Date.now()) return json({ ok: true, ignored: true, reason: "Checkout session is not active" });
+    // Do not reject a verified, accredited payment solely because the browser checkout session expired; webhooks can arrive after the customer returns or closes the page.
+    if (session.status !== "created") return json({ ok: true, ignored: true, reason: "Checkout session is not active" });
     if (order.external_reference !== session.id || Number(order.total_amount) !== Number(session.estimated_total_mxn) || order.currency !== "MXN") {
       return json({ error: "Order details do not match checkout session" }, 409);
     }
