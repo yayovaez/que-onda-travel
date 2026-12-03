@@ -4232,6 +4232,9 @@ function searchMapboxPlaces(input, container, kind) {
     .replace(/\b(bars|cantinas|bares)\b/g,'bar')
     .replace(/\b(playas|beaches)\b/g,'playa')
     .replace(/\b(hoteles|hotels|resorts)\b/g,'hotel')
+    .replace(/\b(casas? de renta|casas? en renta|rentas vacacionales|vacation rentals|rental homes|airbnb)\b/g,'casa vacacional')
+    .replace(/\b(departamentos|condominios|condos|apartments)\b/g,'departamento')
+    .replace(/\b(villas)\b/g,'villa')
     .replace(/\b(cafeterias|coffee shops|cafes)\b/g,'cafe')
     .replace(/\b(supermercados|supermarkets|groceries)\b/g,'supermercado')
     .replace(/\b(gasolineras|gas stations)\b/g,'gasolinera')
@@ -4244,7 +4247,7 @@ function searchMapboxPlaces(input, container, kind) {
   renderMapboxSuggestions(container, kind, localMatches);
   mapboxRouteStatus.textContent = localMatches.length
     ? 'Selecciona una ubicación de la lista o continúa escribiendo.'
-    : 'Buscando hoteles, comercios y lugares cercanos…';
+    : 'Buscando casas vacacionales, departamentos, villas y lugares cercanos…';
 
   const requestIsCurrent = () => requestId === routeSearchSequence[kind] && input.value.trim() === query;
   let regionalMatches = [];
