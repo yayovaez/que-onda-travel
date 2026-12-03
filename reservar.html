@@ -545,6 +545,224 @@ header{
 .trust-row span:nth-child(2){color:#d02d7a!important}
 .trust-row span:nth-child(3){color:#b17d39!important}
 </style>
+
+<style id="qot-baja-chic-step-polish">
+/* BAJA CHIC · VEHICLE + GUEST DETAILS — visual-only refinement */
+:root{
+ --qot-baja-ink:#173f40;
+ --qot-baja-jade:#176b62;
+ --qot-baja-sand:#d5bd91;
+ --qot-baja-rose:#c65b78;
+ --qot-baja-paper:#fffdf8;
+}
+#vehicleGrid{
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));
+ align-items:stretch;
+ gap:19px;
+}
+#vehicleGrid .vehicle{
+ min-width:0;
+ padding:13px;
+ border:1px solid rgba(190,160,108,.42);
+ border-radius:21px;
+ background:linear-gradient(155deg,#fff 0%,#fffdf8 68%,#f2f7f1 100%);
+ box-shadow:0 10px 28px rgba(24,57,52,.065);
+}
+#vehicleGrid .vehicle img,
+#vehicleGrid .vehicle .vehicle-placeholder{
+ height:clamp(158px,18vw,195px);
+ border-radius:15px;
+ background-color:#f0eee6;
+}
+#vehicleGrid .vehicle h3{
+ margin:7px 2px 0;
+ color:#173f40;
+ font:600 23px/1.18 "Playfair Display",Georgia,serif;
+ letter-spacing:-.25px;
+}
+#vehicleGrid .vehicle .rate{
+ margin:0 2px;
+ color:#78857b;
+ font-size:11px;
+ letter-spacing:.25px;
+}
+#vehicleGrid .vehicle p{
+ margin:1px 2px 3px;
+ color:#667a72;
+ font-size:12px;
+ line-height:1.65;
+}
+#vehicleGrid .vehicle .price{
+ margin:2px 2px 0;
+ color:#b64d70!important;
+ font-size:27px;
+ letter-spacing:-.8px;
+}
+#vehicleGrid .vehicle button{
+ min-height:47px;
+ border:1px solid rgba(14,92,83,.12);
+ border-radius:12px;
+ background:linear-gradient(110deg,#155d58,#21847a)!important;
+ box-shadow:0 7px 17px rgba(21,93,88,.15);
+}
+#vehicleGrid .vehicle button:hover{
+ background:linear-gradient(110deg,#104d49,#176f68)!important;
+ transform:translateY(-1px);
+}
+#vehicleGrid .vehicle.selected{
+ border:1.5px solid #b85a79!important;
+ padding:12.5px;
+ background:linear-gradient(155deg,#fff 0%,#fff9f8 58%,#f0f8f2 100%);
+ box-shadow:0 15px 34px rgba(184,90,121,.14)!important;
+}
+#vehicleGrid .vehicle.selected:after{
+ border-color:rgba(184,90,121,.16);
+}
+#vehicleGrid .vehicle[data-vehicle="Tiguan"]{
+ border:1px solid rgba(190,160,108,.75)!important;
+ background:linear-gradient(155deg,#fff 0%,#fffaf1 62%,#f1f7f1 100%);
+ box-shadow:0 11px 28px rgba(94,76,45,.08)!important;
+}
+#vehicleGrid .vehicle[data-vehicle="Tiguan"]:before{
+ content:"GUEST FAVORITE";
+ top:12px;left:12px;
+ padding:7px 11px;
+ border:1px solid rgba(255,255,255,.58);
+ border-radius:999px;
+ background:rgba(24,75,68,.9);
+ color:#fff8e9;
+ font-size:9px;
+ letter-spacing:1.15px;
+ box-shadow:0 5px 14px rgba(16,49,43,.18);
+}
+html:lang(es) #vehicleGrid .vehicle[data-vehicle="Tiguan"]:before{
+ content:"FAVORITA DE HUÉSPEDES";
+}
+#vehicleGrid .vehicle[data-vehicle="Tiguan"] img{height:clamp(158px,18vw,195px)}
+#reservationForm:not(.qot-success){
+ position:relative;
+ margin:34px 0 8px;
+ padding:29px clamp(16px,3vw,28px) 25px;
+ border:1px solid rgba(190,160,108,.48);
+ border-top:1px solid rgba(190,160,108,.48);
+ border-radius:21px;
+ background:
+  radial-gradient(ellipse at 100% 0%,rgba(23,107,98,.055),transparent 17rem),
+  linear-gradient(145deg,#fffefa 0%,#fffaf2 70%,#f5f8f1 100%);
+ box-shadow:0 10px 28px rgba(24,57,52,.045);
+}
+#reservationForm:not(.qot-success) .section-kicker{
+ margin-top:0;
+ color:#a47d43!important;
+}
+#reservationForm:not(.qot-success) h2{
+ margin:7px 0 9px;
+ color:#173f40;
+ font-size:clamp(27px,4vw,35px);
+}
+#reservationForm:not(.qot-success) .intro{
+ margin-bottom:23px;
+ color:#647a72;
+ font-size:14px;
+}
+#reservationForm:not(.qot-success) .field-grid{
+ gap:15px 16px;
+}
+#reservationForm:not(.qot-success) .field-grid>div{
+ min-width:0;
+}
+#reservationForm:not(.qot-success) label{
+ color:#4f6e65;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:.35px;
+}
+#reservationForm:not(.qot-success) input:not([type="radio"]){
+ min-height:51px;
+ padding:14px 15px;
+ border:1px solid #e4dfd3;
+ border-radius:12px;
+ background:rgba(255,255,255,.92);
+ color:#173f40;
+ box-shadow:inset 0 1px 2px rgba(38,54,43,.025);
+}
+#reservationForm:not(.qot-success) input:not([type="radio"]):focus{
+ border-color:#39877b;
+ box-shadow:0 0 0 4px rgba(31,119,108,.09);
+}
+#reservationForm:not(.qot-success) .payment-choice{
+ margin-top:22px;
+ padding:17px;
+ border:1px solid rgba(190,160,108,.38);
+ border-radius:16px;
+ background:rgba(255,255,255,.72);
+}
+#reservationForm:not(.qot-success) .payment-choice legend{
+ padding:0 8px;
+ color:#173f40;
+ font:600 18px "Playfair Display",Georgia,serif;
+}
+#reservationForm:not(.qot-success) .payment-option{
+ min-height:78px;
+ padding:14px;
+ border:1px solid #e7e2d8;
+ border-radius:13px;
+ background:#fffefa;
+ transition:border-color .2s,background .2s,box-shadow .2s;
+}
+#reservationForm:not(.qot-success) .payment-option:has(input:checked){
+ padding:13px;
+ border:1.5px solid #26796e;
+ background:linear-gradient(130deg,#f1f8f2,#fff9f4);
+ box-shadow:0 7px 18px rgba(25,102,91,.08);
+}
+#reservationForm:not(.qot-success) .payment-option strong{
+ color:#194b49;
+ font-size:13px;
+}
+#reservationForm:not(.qot-success) .payment-option small{
+ color:#75847b;
+ font-size:11px;
+ line-height:1.55;
+}
+#reservationForm:not(.qot-success) .consent{
+ border:1px solid #e9e0d0;
+ background:#f7f3e9;
+ color:#6d7c73;
+ line-height:1.65;
+}
+#reservationForm:not(.qot-success) #sendReservation,
+#reservationForm:not(.qot-success) #continuePayPal{
+ min-height:54px;
+ border-radius:13px;
+ background:linear-gradient(105deg,#b94f75 0%,#a94c70 48%,#176d68 100%)!important;
+ box-shadow:0 10px 22px rgba(125,69,82,.16)!important;
+ letter-spacing:.2px;
+}
+#reservationForm:not(.qot-success) #formStatus{
+ color:#176b62;
+}
+@media(max-width:560px){
+ #vehicleGrid{grid-template-columns:1fr;gap:13px}
+ #vehicleGrid .vehicle{padding:12px}
+ #vehicleGrid .vehicle.selected{padding:11.5px}
+ #vehicleGrid .vehicle img,
+ #vehicleGrid .vehicle .vehicle-placeholder,
+ #vehicleGrid .vehicle[data-vehicle="Tiguan"] img{height:190px}
+ #reservationForm:not(.qot-success){
+  margin-top:27px;
+  padding:24px 14px 19px;
+  border-radius:17px;
+ }
+ #reservationForm:not(.qot-success) .field-grid{grid-template-columns:1fr}
+ #reservationForm:not(.qot-success) .payment-choice{padding:14px 11px}
+ #reservationForm:not(.qot-success) .payment-option{min-height:70px}
+}
+@media(prefers-reduced-motion:reduce){
+ #vehicleGrid .vehicle,#reservationForm .payment-option{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <header><div class="qot-language-control"><label for="qotLanguage">LANGUAGE</label><select id="qotLanguage" aria-label="Change language"><option value="en">English</option><option value="es">Español</option></select></div><div class="brand">Qué Onda<small>TRAVEL</small></div><div class="header-note">Private transportation · Los Cabos</div></header>
