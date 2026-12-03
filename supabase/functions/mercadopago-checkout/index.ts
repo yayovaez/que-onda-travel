@@ -108,9 +108,12 @@ Deno.serve(async (req: Request) => {
       }).select("id").single();
       if (sessionError || !session) throw sessionError || new Error("Could not create checkout session");
 
-      const successUrl = new URL(returnUrl!.toString()); successUrl.searchParams.set("mp_return", "success"); successUrl.searchParams.set("session_id", session.id);
-      const failureUrl = new URL(returnUrl!.toString()); failureUrl.searchParams.set("mp_return", "failure"); failureUrl.searchParams.set("session_id", session.id);
-      const pendingUrl = new URL(returnUrl!.toString()); pendingUrl.searchParams.set("mp_return", "pending"); pendingUrl.searchParams.set("session_id", session.id);
+      // Use a short, clean callback URL. The original booking URL may contain
+      // long Google Maps route parameters that Mercado Pago rejects as invalid return URLs.
+      const returnBase = new URL(returnUrl!.origin + returnUrl!.pathname);
+      const successUrl = new URL(returnBase.toString()); successUrl.searchParams.set("mp_return", "success"); successUrl.searchParams.set("session_id", session.id);
+      const failureUrl = new URL(returnBase.toString()); failureUrl.searchParams.set("mp_return", "failure"); failureUrl.searchParams.set("session_id", session.id);
+      const pendingUrl = new URL(returnBase.toString()); pendingUrl.searchParams.set("mp_return", "pending"); pendingUrl.searchParams.set("session_id", session.id);
 
       const orderBody = {
         type: "online",
