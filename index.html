@@ -6495,9 +6495,24 @@ window.qotCaboLocalDateTime = function (date) {
 .qot-time-selects{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
 .qot-time-unit label{display:block;margin:0 0 7px;color:#68817a;font-size:11px;font-weight:800}
 .qot-time-unit select{
-  width:100%;height:58px;padding:0 14px;border:1px solid #cfe2d9;border-radius:14px;
-  background:#fff;color:#075B63;font:800 22px 'Manrope',sans-serif;
-  text-align:center;appearance:auto;
+  width:100%;height:58px;padding:0 14px;border:1px solid #E91E63;border-radius:14px;
+  background:#17131A!important;
+  color:#FF4F9A!important;
+  -webkit-text-fill-color:#FF4F9A!important;
+  font:800 22px 'Manrope',sans-serif;
+  text-align:center;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  color-scheme:dark;
+  box-shadow:inset 0 0 0 1px rgba(233,30,99,.16),0 5px 14px rgba(201,31,112,.12);
+  background-image:linear-gradient(45deg,transparent 50%,#FF4F9A 50%),linear-gradient(135deg,#FF4F9A 50%,transparent 50%)!important;
+  background-position:calc(100% - 18px) 25px,calc(100% - 12px) 25px!important;
+  background-size:6px 6px,6px 6px!important;
+  background-repeat:no-repeat!important;
+}
+.qot-time-unit select option{
+  background:#17131A!important;
+  color:#FF4F9A!important;
 }
 .qot-time-preview{margin:12px 0 0;padding:14px;border-radius:14px;background:#e8f6f1;text-align:center;color:#075B63;font-size:12px;font-weight:700}
 @media(max-width:420px){
