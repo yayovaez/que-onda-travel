@@ -4520,31 +4520,28 @@ function positionMapboxSuggestions(container, kind) {
 function protectSuggestionListScrolling(container) {
   if (container.dataset.qotScrollGuard === 'ready') return;
   container.dataset.qotScrollGuard = 'ready';
-  let startX = 0, startY = 0, moved = false, suppressClickUntil = 0;
-  const begin = event => {
-    const point = event.touches ? event.touches[0] : event;
-    if (!point) return;
-    startX = point.clientX;
-    startY = point.clientY;
-    moved = false;
-  };
-  const move = event => {
-    const point = event.touches ? event.touches[0] : event;
-    if (!point) return;
-    if (Math.abs(point.clientY - startY) > 9 || Math.abs(point.clientX - startX) > 12) {
-      moved = true;
-    }
+  // En móvil, un pequeño movimiento del dedo no debe cancelar el toque
+  // sobre una sugerencia. Solo bloqueamos el click si la lista realmente
+  // se desplazó durante el gesto.
+  let didScroll = false, suppressClickUntil = 0;
+  let gestureActive = false;
+  container.addEventListener('scroll', () => {
+    if (gestureActive) didScroll = true;
+  }, {passive:true});
+  const begin = () => {
+    gestureActive = true;
+    didScroll = false;
   };
   const end = () => {
-    if (moved) suppressClickUntil = Date.now() + 650;
+    gestureActive = false;
+    if (didScroll) suppressClickUntil = Date.now() + 250;
   };
   container.addEventListener('pointerdown', begin, {passive:true});
-  container.addEventListener('pointermove', move, {passive:true});
   container.addEventListener('pointerup', end, {passive:true});
   container.addEventListener('pointercancel', end, {passive:true});
   container.addEventListener('touchstart', begin, {passive:true});
-  container.addEventListener('touchmove', move, {passive:true});
   container.addEventListener('touchend', end, {passive:true});
+  container.addEventListener('touchcancel', end, {passive:true});
   container.addEventListener('click', event => {
     if (Date.now() <= suppressClickUntil) {
       event.preventDefault();
