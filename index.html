@@ -4057,6 +4057,16 @@ footer{background:#102f29!important;color:#eee5d5!important;border-top:1px solid
 #qotSearch .qot-preview-dot.pickup{background:#168b69}
 #qotSearch .qot-preview-dot.destination{background:#d94b86}
 #qotRoutePreviewMap .leaflet-control-attribution{font-size:9px;background:#fffefaDD!important;border-radius:8px 0 0 0;padding:2px 5px!important}
+#qotRoutePreviewMap .qot-preview-marker-wrap>span{position:relative;animation:qotMarkerFloat 2.8s ease-in-out infinite}
+#qotRoutePreviewMap .qot-preview-marker-wrap>span:after{content:"";position:absolute;inset:-7px;border:2px solid currentColor;border-radius:50%;opacity:0;animation:qotMarkerPulse 2.2s ease-out infinite}
+#qotRoutePreviewMap .qot-preview-marker-wrap:nth-of-type(2)>span:after{animation-delay:1.1s}
+#qotRoutePreviewMap path.qot-route-animated{stroke-dasharray:9 11;animation:qotRouteFlow 1.8s linear infinite;filter:drop-shadow(0 2px 2px rgba(10,90,75,.18))}
+#qotRoutePreviewMap.leaflet-container{animation:qotMapReveal .65s cubic-bezier(.2,.75,.25,1) both}
+@keyframes qotRouteFlow{to{stroke-dashoffset:-40}}
+@keyframes qotMarkerPulse{0%{transform:scale(.65);opacity:.55}75%,100%{transform:scale(1.55);opacity:0}}
+@keyframes qotMarkerFloat{0%,100%{filter:drop-shadow(0 3px 5px rgba(20,65,55,.18))}50%{filter:drop-shadow(0 7px 9px rgba(20,65,55,.28))}}
+@keyframes qotMapReveal{from{opacity:.55;transform:translateY(7px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#qotRoutePreviewMap .qot-preview-marker-wrap>span,#qotRoutePreviewMap .qot-preview-marker-wrap>span:after,#qotRoutePreviewMap path.qot-route-animated,#qotRoutePreviewMap.leaflet-container{animation:none!important}}
 @media(max-width:620px){#qotSearch .qot-route-preview{padding:13px;border-radius:20px}#qotSearch .qot-route-preview-head{gap:8px}#qotRoutePreviewMap{height:220px}#qotSearch .qot-route-point{padding:9px 8px}#qotSearch .qot-route-point strong{font-size:11px}}
 </style>
 </head>
@@ -6282,7 +6292,7 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    if(previewPickupMarker)points.push(previewPickupMarker.getLatLng());
    if(previewDestinationMarker)points.push(previewDestinationMarker.getLatLng());
    if(points.length===2){
-    previewRouteLine=L.polyline(points,{color:'#0b8583',weight:4,opacity:.82,dashArray:'8 9'}).addTo(previewMap);
+    previewRouteLine=L.polyline(points,{color:'#168b72',weight:5,opacity:.9,dashArray:'9 11',className:'qot-route-animated',lineCap:'round',lineJoin:'round'}).addTo(previewMap);
     previewMap.fitBounds(L.latLngBounds(points).pad(.28),{maxZoom:14,animate:true});
    }else previewMap.setView(latlng,14,{animate:true});
    setTimeout(function(){previewMap.invalidateSize();},180);
