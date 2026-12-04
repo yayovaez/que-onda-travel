@@ -4579,11 +4579,24 @@ function renderMapboxSuggestions(container, kind, features) {
       const category = feature.secondary_text ? String(feature.secondary_text).replace(/_/g,' ') : '';
       detail.textContent = [category,feature.place_name].filter(Boolean).join(' · ');
       option.append(title, detail);
-      option.addEventListener('click', () => {
-        option.disabled = true;
-        const selected = feature;
-        if (!applySelectedRoutePlace(kind, selected)) option.disabled = false;
-      });
+      let selectionHandled = false;
+      const chooseThisPlace = event => {
+        if (selectionHandled) return;
+        selectionHandled = true;
+        if (event && event.cancelable) event.preventDefault();
+        const applied = applySelectedRoutePlace(kind, feature);
+        if (!applied) {
+          selectionHandled = false;
+          option.disabled = false;
+        }
+      };
+      // En Safari/iPhone el input puede perder el foco antes de que llegue
+      // el evento click. Seleccionamos en pointerdown para que la elección
+      // ocurra antes del blur; click queda como respaldo para mouse/teclado.
+      option.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'touch' || event.pointerType === 'pen') chooseThisPlace(event);
+      }, {passive:false});
+      option.addEventListener('click', chooseThisPlace);
       list.appendChild(option);
     });
   };
