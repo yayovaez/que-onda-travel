@@ -4036,24 +4036,28 @@ footer{background:#102f29!important;color:#eee5d5!important;border-top:1px solid
 </style>
 
 <style id="qot-route-preview-map-style">
-#qotSearch .qot-route-preview{
- margin:16px 0 8px;padding:13px;border:1px solid #d8e7df;border-radius:18px;
- background:linear-gradient(145deg,#fffefa,#f1f8f4);box-shadow:0 10px 26px rgba(26,70,68,.08);
- animation:qotSoftRise .35s ease both;
-}
+#qotSearch .qot-route-preview{margin:20px 0 10px;padding:clamp(13px,3vw,20px);border:1px solid #e6d5b7;border-radius:24px;background:linear-gradient(145deg,#fffefa 0%,#f5f7ef 52%,#eef7f3 100%);box-shadow:0 14px 34px rgba(33,65,55,.10),inset 0 1px 0 #fff;overflow:hidden}
 #qotSearch .qot-route-preview[hidden]{display:none!important}
-#qotSearch .qot-route-preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
-#qotSearch .qot-route-preview-head>span:first-child{display:flex;flex-direction:column;gap:3px}
-#qotSearch .qot-route-preview-head strong{font-size:14px;color:#174f53}
-#qotSearch .qot-route-preview-head small{font-size:11px;color:#71837d}
-#qotSearch .qot-route-preview-live{padding:6px 9px;border-radius:20px;background:#e4f4eb;color:#16805f;font-size:9px;font-weight:850;letter-spacing:.8px;white-space:nowrap}
-#qotRoutePreviewMap{height:220px;width:100%;border-radius:13px;overflow:hidden;background:#e7eee9;z-index:0}
-#qotSearch .qot-route-preview-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;color:#526e69;font-size:11px;font-weight:650}
-#qotSearch .qot-preview-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-#qotSearch .qot-preview-dot.pickup{background:#15966e}
+#qotSearch .qot-route-preview-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+#qotSearch .qot-route-preview-head>span:first-child{display:flex;flex-direction:column;gap:5px;min-width:0}
+#qotSearch .qot-route-preview-head strong{font-size:clamp(15px,3.6vw,19px);font-weight:850;letter-spacing:-.3px;color:#174b43}
+#qotSearch .qot-route-preview-head small{font-size:12px;line-height:1.45;color:#718078}
+#qotSearch .qot-route-preview-live{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #d7e8d9;border-radius:30px;background:#edf7ee;color:#18765b;font-size:9px;font-weight:900;letter-spacing:.8px;white-space:nowrap}
+#qotSearch .qot-route-preview-live:before{content:"";width:6px;height:6px;border-radius:50%;background:#25a879;box-shadow:0 0 0 3px #25a87922}
+#qotSearch .qot-route-preview-points{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:8px;margin:0 0 13px}
+#qotSearch .qot-route-point{min-width:0;padding:10px 11px;border:1px solid #e4e9dd;border-radius:15px;background:#fffefa;box-shadow:0 4px 12px rgba(38,67,55,.045)}
+#qotSearch .qot-route-point small{display:block;margin-bottom:4px;color:#84918a;font-size:9px;font-weight:900;letter-spacing:1px}
+#qotSearch .qot-route-point strong{display:block;overflow:hidden;color:#214c43;font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+#qotSearch .qot-route-arrow{text-align:center;color:#c28a4a;font-size:18px}
+#qotRoutePreviewMap{height:clamp(210px,54vw,290px);width:100%;border:1px solid #dfe8dc;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#e9f2e8,#e9f3f2);z-index:0;box-shadow:inset 0 1px 4px #315d4a12}
+#qotRoutePreviewMap .leaflet-control-zoom{border:1px solid #e2e6d9!important;border-radius:12px!important;overflow:hidden;box-shadow:0 4px 14px #183b3b18!important}
+#qotRoutePreviewMap .leaflet-control-zoom a{width:32px;height:32px;line-height:32px;color:#176f5c!important;background:#fffefa!important;border-bottom:1px solid #edf0e8!important}
+#qotSearch .qot-route-preview-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:13px;color:#60766d;font-size:11px;font-weight:750}
+#qotSearch .qot-preview-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;box-shadow:0 0 0 3px #fff,0 0 0 4px #dce7dc}
+#qotSearch .qot-preview-dot.pickup{background:#168b69}
 #qotSearch .qot-preview-dot.destination{background:#d94b86}
-#qotSearch .leaflet-control-attribution{font-size:9px}
-@media(max-width:620px){#qotRoutePreviewMap{height:190px}#qotSearch .qot-route-preview{padding:10px}}
+#qotRoutePreviewMap .leaflet-control-attribution{font-size:9px;background:#fffefaDD!important;border-radius:8px 0 0 0;padding:2px 5px!important}
+@media(max-width:620px){#qotSearch .qot-route-preview{padding:13px;border-radius:20px}#qotSearch .qot-route-preview-head{gap:8px}#qotRoutePreviewMap{height:220px}#qotSearch .qot-route-point{padding:9px 8px}#qotSearch .qot-route-point strong{font-size:11px}}
 </style>
 </head>
 
@@ -6228,13 +6232,36 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     previewMapBox.id='qotRoutePreview';
     previewMapBox.className='qot-route-preview';
     previewMapBox.hidden=true;
-    previewMapBox.innerHTML='<div class="qot-route-preview-head"><span><strong>Vista previa de tu recorrido</strong><small>Confirma visualmente tus puntos de recogida y destino</small></span><span class="qot-route-preview-live">MAPA EN VIVO</span></div><div id="qotRoutePreviewMap" role="img" aria-label="Vista previa del mapa de tu recorrido"></div><div class="qot-route-preview-legend"><span><i class="qot-preview-dot pickup"></i> Recogida</span><span><i class="qot-preview-dot destination"></i> Destino</span></div>';
+    previewMapBox.innerHTML='<div class="qot-route-preview-head"><span><strong data-qot-map-title></strong><small data-qot-map-subtitle></small></span><span class="qot-route-preview-live" data-qot-map-live></span></div><div class="qot-route-preview-points"><div class="qot-route-point"><small data-qot-map-from-label></small><strong id="qotMapPickupName">—</strong></div><div class="qot-route-arrow" aria-hidden="true">→</div><div class="qot-route-point"><small data-qot-map-to-label></small><strong id="qotMapDestinationName">—</strong></div></div><div id="qotRoutePreviewMap" role="img" aria-label="Route map preview"></div><div class="qot-route-preview-legend"><span><i class="qot-preview-dot pickup"></i><span data-qot-map-pickup-legend></span></span><span><i class="qot-preview-dot destination"></i><span data-qot-map-destination-legend></span></span></div>';
     const results= document.getElementById('qotResults');
     if(results&&results.parentNode)results.parentNode.insertBefore(previewMapBox,results);
     else form.insertAdjacentElement('afterend',previewMapBox);
    }
+   const mapLang=function(){return (document.documentElement.lang||'en').toLowerCase().startsWith('es')?'es':'en';};
+   const paintMapCopy=function(){
+    if(!previewMapBox)return;
+    const en=mapLang()==='en';
+    const copy={
+     title:en?'Your route at a glance':'Tu recorrido de un vistazo',
+     subtitle:en?'A little preview before you go. Your pickup and destination, together.':'Una vista previa antes de salir. Tu recogida y destino, en un solo lugar.',
+     live:en?'LOS CABOS · LIVE MAP':'LOS CABOS · MAPA EN VIVO',
+     from:en?'PICK UP':'RECOGIDA',to:en?'DROP OFF':'DESTINO',
+     pickup:en?'Pickup':'Recogida',destination:en?'Destination':'Destino'
+    };
+    const set=(sel,val)=>{const el=previewMapBox.querySelector(sel);if(el)el.textContent=val;};
+    set('[data-qot-map-title]',copy.title);set('[data-qot-map-subtitle]',copy.subtitle);set('[data-qot-map-live]',copy.live);
+    set('[data-qot-map-from-label]',copy.from);set('[data-qot-map-to-label]',copy.to);
+    set('[data-qot-map-pickup-legend]',copy.pickup);set('[data-qot-map-destination-legend]',copy.destination);
+    const mapEl=document.getElementById('qotRoutePreviewMap');if(mapEl)mapEl.setAttribute('aria-label',en?'Map preview of your Los Cabos route':'Vista previa del mapa de tu recorrido por Los Cabos');
+   };
+   paintMapCopy();
+   const languageSelector=document.getElementById('qotLanguage');
+   if(languageSelector&&!languageSelector.dataset.qotMapLanguageBound){
+    languageSelector.dataset.qotMapLanguageBound='true';
+    languageSelector.addEventListener('change',function(){setTimeout(paintMapCopy,0);});
+   }
    previewMap=L.map('qotRoutePreviewMap',{zoomControl:true,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:true}).setView([23.02,-109.78],10);
-   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(previewMap);
+   L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(previewMap);
   }
   function updatePreviewMap(kind,item){
    if(!item||!item.coords||!window.L)return;
@@ -6242,9 +6269,12 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    if(!previewMap)return;
    previewMapBox.hidden=false;
    const latlng=[Number(item.coords[1]),Number(item.coords[0])];
+   const selectedName=String(item.name||item.detail||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+   const nameTarget=document.getElementById(kind==='pickup'?'qotMapPickupName':'qotMapDestinationName');
+   if(nameTarget)nameTarget.textContent=item.name||item.detail||'—';
    const color=kind==='pickup'?'#15966e':'#d94b86';
    const icon=L.divIcon({className:'qot-preview-marker-wrap',html:'<span style="display:grid;place-items:center;width:30px;height:30px;border:3px solid #fff;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:'+color+';box-shadow:0 3px 10px #183b3b55"><i style="font-style:normal;color:#fff;font-size:13px;transform:rotate(45deg)">'+(kind==='pickup'?'A':'B')+'</i></span>',iconSize:[30,30],iconAnchor:[15,30]});
-   const marker=L.marker(latlng,{icon}).bindPopup('<strong>'+(kind==='pickup'?'Recogida':'Destino')+'</strong><br>'+String(item.name||item.detail||'Lugar seleccionado').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}));
+   const marker=L.marker(latlng,{icon}).bindPopup('<strong>'+(kind==='pickup'?'Recogida':'Destino')+'</strong><br>'+selectedName);
    if(kind==='pickup'){if(previewPickupMarker)previewMap.removeLayer(previewPickupMarker);previewPickupMarker=marker.addTo(previewMap);}
    else{if(previewDestinationMarker)previewMap.removeLayer(previewDestinationMarker);previewDestinationMarker=marker.addTo(previewMap);}
    if(previewRouteLine){previewMap.removeLayer(previewRouteLine);previewRouteLine=null;}
