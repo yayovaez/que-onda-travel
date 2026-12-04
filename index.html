@@ -4584,15 +4584,21 @@ function renderMapboxSuggestions(container, kind, features) {
         if (selectionHandled) return;
         selectionHandled = true;
         if (event && event.cancelable) event.preventDefault();
-        const applied = applySelectedRoutePlace(kind, feature);
-        if (!applied) {
+        try {
+          const applied = applySelectedRoutePlace(kind, feature);
+          if (!applied) {
+            selectionHandled = false;
+            option.disabled = false;
+          }
+        } catch (error) {
           selectionHandled = false;
           option.disabled = false;
+          console.error('Error al seleccionar ubicación:', error);
+          mapboxRouteStatus.textContent = 'No pudimos seleccionar ese lugar. Intenta tocarlo nuevamente.';
         }
       };
-      // En Safari/iPhone el input puede perder el foco antes de que llegue
-      // el evento click. Seleccionamos en pointerdown para que la elección
-      // ocurra antes del blur; click queda como respaldo para mouse/teclado.
+      // Compatibilidad explícita con Safari/iOS (touch) y navegadores de escritorio.
+      option.addEventListener('touchstart', chooseThisPlace, {passive:false});
       option.addEventListener('pointerdown', event => {
         if (event.pointerType === 'touch' || event.pointerType === 'pen') chooseThisPlace(event);
       }, {passive:false});
@@ -4939,14 +4945,25 @@ function applySelectedRoutePlace(kind, selected) {
     return false;
   }
   const input = kind === 'pickup' ? pickupInput : destinationInput;
-  input.value = selected.text || selected.place_name;
-  selectedPlaces[kind] = { longitude, latitude, label: input.value };
-  updateMapMarker(kind, selectedPlaces[kind]);
-  if (bookingMap) bookingMap.setView([latitude, longitude], 15);
+  const chosenLabel = selected.text || selected.place_name || '';
+  if (!chosenLabel) {
+    mapboxRouteStatus.textContent = 'No pudimos identificar ese lugar. Elige otra sugerencia.';
+    return false;
+  }
+  // Confirmar primero la selección en el formulario. El mapa y la cotización
+  // son complementarios y nunca deben impedir que el destino quede elegido.
+  input.value = chosenLabel;
+  selectedPlaces[kind] = { longitude, latitude, label: chosenLabel };
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+  try { updateMapMarker(kind, selectedPlaces[kind]); }
+  catch (error) { console.warn('No se pudo actualizar el marcador:', error); }
+  try { if (bookingMap) bookingMap.setView([latitude, longitude], 15); }
+  catch (error) { console.warn('No se pudo centrar el mapa:', error); }
   clearMapboxSuggestions(kind === 'pickup' ? pickupSuggestions : destinationSuggestions);
   clearMapboxSuggestions(kind === 'pickup' ? destinationSuggestions : pickupSuggestions);
   distanceInput.value = '';
-  getQuote();
+  try { getQuote(); }
+  catch (error) { console.warn('No se pudo actualizar la cotización:', error); }
   activeRouteField = kind === 'pickup' ? 'destination' : 'pickup';
   if (selectedPlaces.pickup && selectedPlaces.destination) {
     mapboxRouteStatus.textContent = 'Ambos puntos seleccionados. Calculando tu ruta y tarifa…';
