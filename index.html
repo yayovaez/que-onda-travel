@@ -7976,5 +7976,16 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
  .qot-floating-suggestions .qot-location-option{transition:none!important}
 }
 </style>
+
+<style id="qot-baja-chic-brand-refinement">
+/* Baja Chic: remove decorative tropical emojis; retain restrained jade/champagne accents */
+#qotSearch:before,#qotSearch:after,#qotSearch .qot-search-heading:after{content:none!important;display:none!important}
+#qotSearch .qot-location-field:before{content:"⌖"!important;font-family:Georgia,serif!important;color:#0b766d!important}
+#qotSearch .qot-search-field:has(#qotDate):before{content:"▦"!important;color:#b18a4a!important}
+#qotSearch .qot-search-field:has(#qotTime):before{content:"◷"!important;color:#0b766d!important}
+#qotSearch .qot-search-field:has(#qotPassengers):before{content:"♙"!important;color:#0b766d!important}
+#qotSearch .qot-search-field:has(#qotTrip):before{content:"↔"!important;color:#b18a4a!important}
+#qotSearch .qot-search-field:nth-child(2):before{content:"⌖"!important;color:#0b766d!important}
+</style>
 </body>
 </html>
