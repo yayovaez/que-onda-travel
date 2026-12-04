@@ -6371,17 +6371,21 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     const rect=input.getBoundingClientRect();
     box.style.setProperty('position','fixed','important');
     const isMobile=window.matchMedia('(max-width: 620px)').matches;
-    const menuWidth=isMobile?Math.min(340,window.innerWidth-40):Math.min(rect.width,window.innerWidth-24);
+    const vv=window.visualViewport;
+    const viewportTop=vv?vv.offsetTop:0;
+    const viewportBottom=viewportTop+(vv?vv.height:window.innerHeight);
+    const edge=isMobile?16:12;
+    const menuWidth=isMobile?Math.min(320,window.innerWidth-32):Math.min(rect.width,window.innerWidth-24);
     const safeWidth=Math.min(menuWidth,window.innerWidth-24);
-    const menuLeft=isMobile?Math.max(12,Math.min(rect.left,window.innerWidth-safeWidth-12)):Math.max(12,Math.min(rect.left,window.innerWidth-safeWidth-12));
-    const below=Math.max(110,window.innerHeight-rect.bottom-20);
-    const above=Math.max(110,rect.top-20);
-    const openAbove=below<190&&above>below;
-    const availableSpace=Math.floor((openAbove?above:below)*0.94);
-    const menuHeight=isMobile?Math.min(270,Math.floor(window.innerHeight*0.34),availableSpace):Math.min(Math.floor(window.innerHeight*0.48),availableSpace);
+    const menuLeft=Math.max(12,Math.min(rect.left,window.innerWidth-safeWidth-12));
+    const below=Math.max(0,viewportBottom-rect.bottom-edge);
+    const above=Math.max(0,rect.top-viewportTop-edge);
+    const openBelow=below>=Math.min(150,above)||below>=above;
+    const availableSpace=Math.max(72,Math.floor((openBelow?below:above)-6));
+    const menuHeight=isMobile?Math.min(176,availableSpace):Math.min(300,availableSpace);
     box.style.setProperty('left',menuLeft+'px','important');
-    box.style.setProperty('top',openAbove?'auto':(rect.bottom+6)+'px','important');
-    box.style.setProperty('bottom',openAbove?(window.innerHeight-rect.top+6)+'px':'auto','important');
+    box.style.setProperty('top',openBelow?(rect.bottom+6)+'px':'auto','important');
+    box.style.setProperty('bottom',openBelow?'auto':(viewportBottom-rect.top+6)+'px','important');
     box.style.setProperty('right','auto','important');
     box.style.setProperty('width',menuWidth+'px','important');
     box.style.setProperty('height',isMobile?'auto':menuHeight+'px','important');
@@ -6404,6 +6408,10 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
      box.dataset.viewportPositioned='true';
      window.addEventListener('resize',placeMenu,{passive:true});
      window.addEventListener('scroll',placeMenu,true);
+     if(window.visualViewport){
+      window.visualViewport.addEventListener('resize',placeMenu,{passive:true});
+      window.visualViewport.addEventListener('scroll',placeMenu,{passive:true});
+     }
     }
    }else{
     box.style.setProperty('display','none','important');
@@ -7987,5 +7995,52 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
 #qotSearch .qot-search-field:has(#qotTrip):before{content:"↔"!important;color:#b18a4a!important}
 #qotSearch .qot-search-field:nth-child(2):before{content:"⌖"!important;color:#0b766d!important}
 </style>
+
+<style id="qot-mobile-keyboard-polish">
+@media(max-width:620px){
+ #qotSearch .qot-floating-suggestions{
+  border-radius:15px!important;
+  padding:6px!important;
+  box-shadow:0 10px 28px rgba(16,55,48,.16)!important;
+ }
+ #qotSearch .qot-floating-suggestions .qot-suggestion-heading{
+  padding:8px 10px!important;
+  font-size:9px!important;
+ }
+ #qotSearch .qot-floating-suggestions .qot-location-option{
+  min-height:44px!important;
+  padding:6px 8px!important;
+  gap:9px!important;
+ }
+ #qotSearch .qot-floating-suggestions .qot-option-icon{
+  width:30px!important;height:30px!important;flex-basis:30px!important;
+  border-radius:9px!important;font-size:14px!important;
+ }
+ #qotSearch .qot-floating-suggestions .qot-option-title{font-size:12px!important;line-height:1.25!important}
+ #qotSearch .qot-floating-suggestions .qot-option-detail{font-size:10px!important;line-height:1.25!important}
+ header{scroll-margin-top:env(safe-area-inset-top,0px)}
+ body.qot-keyboard-open>header{
+  transform:translateY(-110%)!important;
+  pointer-events:none!important;
+  transition:transform .18s ease!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){body.qot-keyboard-open>header{transition:none!important}}
+</style>
+<script id="qot-ios-keyboard-header-control">
+(function(){
+ const vv=window.visualViewport;
+ if(!vv)return;
+ let baseline=window.innerHeight;
+ function update(){
+  const keyboardOpen=(baseline-vv.height)>140;
+  document.body.classList.toggle('qot-keyboard-open',keyboardOpen);
+  if(!keyboardOpen)baseline=Math.max(baseline,window.innerHeight);
+ }
+ vv.addEventListener('resize',update,{passive:true});
+ window.addEventListener('resize',function(){baseline=Math.max(baseline,window.innerHeight);update();},{passive:true});
+ update();
+})();
+</script>
 </body>
 </html>
