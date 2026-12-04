@@ -299,6 +299,158 @@ h1 span{color:#e83e8c!important;text-shadow:0 5px 18px #e83e8c24}
  .form-wrap{border-radius:19px!important}
 }
 
+
+/* QUÉ ONDA COMMUNITY · WHITEXICAN BOUTIQUE / FIESTA MEXICANA */
+:root{
+ --qot-cream:#fffaf1;--qot-paper:#fffdf8;--qot-jade:#087d79;
+ --qot-deep:#073b35;--qot-pink:#d92c7c;--qot-gold:#d8ad6b;
+ --qot-ink:#294640;--qot-muted:#71817a;
+}
+html{background:#f7f0e5}
+body{
+ color:var(--qot-ink)!important;
+ background:
+  radial-gradient(ellipse at 8% 24%,rgba(217,44,124,.075),transparent 25%),
+  radial-gradient(ellipse at 94% 36%,rgba(8,125,121,.09),transparent 28%),
+  linear-gradient(145deg,#fffaf1 0%,#f7f0e5 52%,#edf4ed 100%)!important;
+}
+.site-header{
+ display:grid!important;grid-template-columns:1fr auto 1fr!important;
+ align-items:center!important;gap:12px!important;
+ padding:20px clamp(14px,4vw,48px)!important;
+ min-height:112px;background:#073b35!important;
+ border-bottom:2px solid var(--qot-gold)!important;
+ box-shadow:0 8px 25px rgba(7,59,53,.10)!important;
+}
+.site-header .brand{
+ grid-column:2;grid-row:1;justify-self:center;
+ color:#fffaf1!important;text-align:center;
+ font:italic 700 clamp(32px,4vw,43px)/.94 Georgia,serif!important;
+ letter-spacing:-1.4px!important;
+}
+.site-header .brand span{
+ color:#e3c27f!important;font:800 10px Arial,sans-serif!important;
+ letter-spacing:7px!important;margin-top:9px!important;
+}
+.site-header .nav-dropdown{grid-column:1;grid-row:1;justify-self:start;margin:0!important}
+.site-header .language-control{grid-column:3;grid-row:1;justify-self:end;color:#f0c8d8!important}
+.site-header .language-control select{
+ background:#fffaf1!important;color:#073b35!important;
+ border:1px solid var(--qot-gold)!important;border-radius:24px!important;
+ padding:10px 15px!important;box-shadow:0 4px 12px #0002;
+}
+.menu-dropdown summary{color:#fffaf1!important}
+.menu-icon i{background:#e3c27f!important}
+.menu-panel{background:#fffaf1!important;border:1px solid #d8bd88!important;box-shadow:0 15px 35px #173b4326!important}
+.menu-panel a{color:#174b43!important}
+.menu-panel a:hover{background:#f8e9e9!important;color:#c42d72!important}
+main{max-width:1180px!important;padding:48px 22px 82px!important}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:clamp(30px,5vw,58px) clamp(16px,4vw,42px)!important;
+ margin-bottom:38px!important;border:1px solid #e5d3b5;
+ border-radius:34px!important;
+ background:
+  radial-gradient(circle at 8% 12%,rgba(217,44,124,.12),transparent 28%),
+  radial-gradient(circle at 92% 85%,rgba(8,125,121,.13),transparent 30%),
+  linear-gradient(120deg,#fff8ef 0%,#fffdf7 48%,#f4f1e5 100%)!important;
+ box-shadow:0 15px 40px rgba(46,63,48,.07);
+}
+.hero:before{
+ content:"✿";position:absolute;z-index:-1;left:-10px;top:-25px;
+ font:130px Georgia,serif;color:rgba(217,44,124,.10);
+ transform:rotate(-18deg);pointer-events:none;
+}
+.hero:after{
+ content:"❀";position:absolute;z-index:-1;right:-8px;bottom:-43px;
+ font:150px Georgia,serif;color:rgba(8,125,121,.10);
+ transform:rotate(16deg);pointer-events:none;
+}
+.kicker{color:#c42d72!important;letter-spacing:4px!important;font-weight:800}
+h1{
+ color:#073b35!important;font:italic 700 clamp(39px,6vw,66px)/1.06 Georgia,serif!important;
+ letter-spacing:-1.5px;margin:17px 0 15px!important;
+}
+h1 span{color:#c39a4c!important;text-shadow:none!important}
+.intro{color:#58736d!important;font-size:clamp(16px,2vw,19px)!important;line-height:1.8!important}
+.feed-heading{
+ position:relative;overflow:hidden;display:flex!important;align-items:center;
+ padding:20px 24px!important;border:1px solid #d9bd8d;border-radius:20px!important;
+ background:linear-gradient(120deg,#fffaf1,#f8eee2 60%,#eef5ed)!important;
+ box-shadow:0 10px 26px rgba(7,59,53,.08)!important;
+}
+.feed-heading:after{content:"✿";position:absolute;right:18px;top:0;color:#d92c7c24;font:56px Georgia,serif}
+.feed-heading h2{color:#073b35!important;font:italic 700 clamp(24px,3vw,32px) Georgia,serif!important}
+.feed-heading p{color:#71817a!important}
+.feed{gap:23px!important}
+.post{
+ border:1px solid #dfc99f!important;border-radius:22px!important;
+ background:#fffdf8!important;box-shadow:0 12px 30px rgba(29,67,57,.09)!important;
+}
+.post:before{height:3px!important;background:linear-gradient(90deg,#d8ad6b,#f3dfbd,#d8ad6b)!important}
+.post:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(29,67,57,.13)!important}
+.post-head{padding:15px 16px!important;background:linear-gradient(100deg,#fff8f1,#f7f3e9)!important}
+.avatar{
+ background:linear-gradient(135deg,#d92c7c,#087d79)!important;
+ border:2px solid #d8ad6b!important;box-shadow:0 4px 12px #d92c7c20!important;
+}
+.post-author{color:#123f3a!important;font-size:14px!important}
+.post-location{color:#71817a!important}
+.post-media,.post-video{background:#eee8dc!important;aspect-ratio:4/3!important}
+.post-content{padding:17px!important;background:#fffdf8!important}
+.post-stars{color:#c89b43!important;text-shadow:none!important}
+.post-caption{color:#35574f!important;font-size:14px!important;line-height:1.75!important}
+.post-date{color:#9a8060!important}
+.empty-feed{
+ border:1px dashed #d8ad6b!important;border-radius:22px!important;
+ color:#58736d!important;background:linear-gradient(120deg,#fff8f1,#fffdf7 55%,#eff6ef)!important;
+}
+.form-wrap{
+ border:1px solid #d8bd88!important;border-radius:28px!important;
+ background:
+  radial-gradient(circle at 100% 0%,rgba(8,125,121,.09),transparent 32%),
+  radial-gradient(circle at 0% 100%,rgba(217,44,124,.07),transparent 30%),
+  linear-gradient(145deg,#fffdf8,#fff5e9 62%,#eff5ed)!important;
+ box-shadow:0 18px 42px rgba(23,76,61,.10)!important;
+}
+.form-wrap:before{height:3px!important;background:linear-gradient(90deg,#d8ad6b,#e8cfa0,#d8ad6b)!important}
+.form-wrap h2{color:#073b35!important;font:italic 700 32px Georgia,serif!important}
+.form-intro{color:#617772!important}
+form>label,.rating-field legend{color:#244a43!important}
+input[type=text],textarea,input[type=file]{
+ border:1px solid #d7c4a9!important;background:#fffdf8!important;color:#18332f!important;
+ border-radius:13px!important;
+}
+input[type=text]:focus,textarea:focus,input[type=file]:focus{outline:3px solid #087d7918!important;border-color:#087d79!important}
+.rating-options span{border:1px solid #d8bd88!important;background:#fffdf8!important;color:#b18437!important}
+.rating-options input:checked+span{background:linear-gradient(120deg,#d92c7c,#b92b77)!important;border-color:#d92c7c!important;color:#fff!important;box-shadow:0 5px 14px #d92c7c28!important}
+.note{color:#71817a!important}.consent{color:#526b66!important}
+.submit{
+ background:linear-gradient(105deg,#d92c7c 0%,#c52a79 54%,#087d79 100%)!important;
+ color:white!important;border:1px solid #e4d0ac!important;
+ box-shadow:0 9px 22px rgba(217,44,124,.18)!important;
+}
+#reviewStatus{color:#087d79!important}
+footer{background:#073b35!important;border-top:2px solid #d8ad6b!important;color:#e8e1d3!important}
+footer strong{color:#fffaf1!important}
+@media(max-width:620px){
+ .site-header{grid-template-columns:1fr auto 1fr!important;min-height:94px!important;padding:15px 10px!important;gap:5px!important}
+ .site-header .brand{font-size:30px!important}
+ .site-header .brand span{font-size:9px!important;letter-spacing:5px!important}
+ .site-header .nav-dropdown{justify-self:start!important}
+ .menu-dropdown summary{padding:7px 4px!important;gap:7px!important;font-size:10px!important;letter-spacing:1px!important}
+ .site-header .language-control{gap:4px!important;font-size:8px!important;letter-spacing:.5px!important}
+ .site-header .language-control select{padding:8px 9px!important;font-size:11px!important}
+ main{padding:30px 14px 58px!important}
+ .hero{padding:30px 16px 28px!important;border-radius:26px!important}
+ .feed-heading{padding:17px 16px!important;gap:6px!important}
+ .feed-heading:after{right:8px;font-size:42px}
+ .feed{max-width:460px!important;margin:auto!important}
+ .post{border-radius:19px!important}
+ .post-media,.post-video{aspect-ratio:4/3!important}
+ .form-wrap{padding:25px 17px!important;border-radius:23px!important}
+}
+@media(prefers-reduced-motion:reduce){.post{transition:none!important}.post:hover{transform:none!important}}
 </style>
 </head>
 <body>
