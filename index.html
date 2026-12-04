@@ -7439,40 +7439,40 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
   window.addEventListener('qot-language-change',updateOverlay);
   fitButton.addEventListener('click',()=>{
    if(typeof initBookingMap==='function')initBookingMap();
-   if(typeof fitMapToPoints==='function'&&window.bookingMap)fitMapToPoints();
-   if(window.bookingMap)window.bookingMap.invalidateSize();
+   if(typeof fitMapToPoints==='function'&&bookingMap)fitMapToPoints();
+   if(bookingMap)bookingMap.invalidateSize();
   });
  }
  const openMap=()=>{
   if(!details.open)details.open=true;
   if(typeof initBookingMap==='function')initBookingMap();
   window.setTimeout(()=>{
-   if(!window.bookingMap)return;
-   window.bookingMap.invalidateSize();
+   if(!bookingMap)return;
+   bookingMap.invalidateSize();
    if(typeof fitMapToPoints==='function')fitMapToPoints();
   },180);
  };
  details.addEventListener('toggle',()=>{
   if(!details.open)return;
   if(typeof initBookingMap==='function')initBookingMap();
-  window.setTimeout(()=>{if(window.bookingMap)window.bookingMap.invalidateSize()},160);
+  window.setTimeout(()=>{if(bookingMap)bookingMap.invalidateSize()},160);
  });
  if(typeof window.applySelectedRoutePlace==='function'){
   const originalApply=window.applySelectedRoutePlace;
   window.applySelectedRoutePlace=function(kind,place){
    const result=originalApply.apply(this,arguments);
-   if(result&&window.selectedPlaces&&window.selectedPlaces.pickup&&window.selectedPlaces.destination)openMap();
+   if(result&&selectedPlaces&&selectedPlaces.pickup&&selectedPlaces.destination)openMap();
    return result;
   };
  }
  const swap=document.getElementById('swapRouteLocations');
  if(swap)swap.addEventListener('click',()=>window.setTimeout(()=>{
-  if(window.selectedPlaces&&window.selectedPlaces.pickup&&window.selectedPlaces.destination)openMap();
+  if(selectedPlaces&&selectedPlaces.pickup&&selectedPlaces.destination)openMap();
  },60));
  const mapButtons=document.querySelectorAll('[data-map-zone]');
  mapButtons.forEach(button=>button.addEventListener('click',()=>{
   if(!details.open)details.open=true;
-  window.setTimeout(()=>{if(window.bookingMap)window.bookingMap.invalidateSize()},160);
+  window.setTimeout(()=>{if(bookingMap)bookingMap.invalidateSize()},160);
  }));
  window.addEventListener('qot-language-change',()=>{
   if(summary&&summary.firstChild)summary.firstChild.textContent=words().summary+' ';
