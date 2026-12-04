@@ -6277,13 +6277,12 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
      input.setAttribute('aria-expanded','false');
      if(status)status.textContent=kind==='pickup'?'Punto de recogida listo. Ahora elige tu destino.':'Destino seleccionado. Tu recorrido está listo para consultar disponibilidad.';
     }
-    // Capturar el toque antes del blur del input en Safari iOS.
-    // pointerdown funciona con dedo, lápiz y mouse; click queda como respaldo.
-    button.addEventListener('pointerdown',function(e){
-     if(e.cancelable)e.preventDefault();
-     choose(e);
-    },{passive:false});
-    button.addEventListener('click',choose);
+    // iOS Safari: evitar que el blur cierre la lista antes de seleccionar.
+    let selectionDone=false;
+    function selectOnce(e){if(selectionDone)return;selectionDone=true;choose(e);}
+    button.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;if(e.cancelable)e.preventDefault();selectOnce(e);},{passive:false});
+    button.addEventListener('touchstart',function(e){if(e.cancelable)e.preventDefault();selectOnce(e);},{passive:false});
+    button.addEventListener('click',selectOnce);
     box.appendChild(button);
    });
    if(loading){
@@ -6388,7 +6387,7 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
      if(!box.contains(document.activeElement)){
       box.style.display='none';box.classList.remove('is-loading');input.setAttribute('aria-expanded','false');
      }
-    },280);
+    },750);
    });
   }
   attach(pickup,pickupBox,'pickup');
