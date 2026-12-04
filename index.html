@@ -7791,5 +7791,94 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
 })();
 </script>
 
+
+<style id="qot-mobile-autocomplete-layout-fix">
+/* Menús de ubicaciones: legibles, con un solo panel activo en móvil */
+.qot-floating-suggestions{
+ box-sizing:border-box!important;
+ width:min(420px,calc(100vw - 32px))!important;
+ max-width:calc(100vw - 32px)!important;
+}
+.qot-floating-suggestions .qot-location-option{
+ display:grid!important;
+ grid-template-columns:40px minmax(0,1fr)!important;
+ align-items:center!important;
+ gap:12px!important;
+ width:100%!important;
+ min-width:0!important;
+}
+.qot-floating-suggestions .qot-option-copy{
+ display:flex!important;
+ flex-direction:column!important;
+ width:100%!important;
+ min-width:0!important;
+ flex:1 1 auto!important;
+}
+.qot-floating-suggestions .qot-option-title,
+.qot-floating-suggestions .qot-option-detail{
+ width:100%!important;
+ min-width:0!important;
+ word-break:normal!important;
+ overflow-wrap:break-word!important;
+ hyphens:auto!important;
+}
+.qot-floating-suggestions .qot-option-title{
+ font-size:14px!important;
+ line-height:1.35!important;
+}
+.qot-floating-suggestions .qot-option-detail{
+ font-size:11px!important;
+ line-height:1.4!important;
+}
+@media(max-width:620px){
+ .qot-floating-suggestions{
+  width:calc(100vw - 32px)!important;
+  max-width:calc(100vw - 32px)!important;
+  border-radius:18px!important;
+ }
+ .qot-floating-suggestions .qot-location-option{
+  grid-template-columns:42px minmax(0,1fr)!important;
+  gap:12px!important;
+  min-height:68px!important;
+  padding:12px!important;
+ }
+ .qot-floating-suggestions .qot-option-icon{
+  width:42px!important;height:42px!important;flex-basis:42px!important;
+ }
+ .qot-floating-suggestions .qot-option-title{font-size:14px!important}
+}
+</style>
+<script id="qot-single-active-location-menu">
+(function(){
+ const pickup=document.getElementById('qotPickup');
+ const destination=document.getElementById('qotDestination');
+ const pickupBox=document.getElementById('qotPickupOptions');
+ const destinationBox=document.getElementById('qotDestinationOptions');
+ if(!pickup||!destination||!pickupBox||!destinationBox)return;
+ function closeBox(box){
+  box.replaceChildren();
+  box.style.setProperty('display','none','important');
+  box.classList.remove('is-loading');
+ }
+ document.addEventListener('focusin',function(event){
+  const target=event.target;
+  if(target===pickup){
+   closeBox(destinationBox);
+  }else if(target===destination){
+   closeBox(pickupBox);
+  }else if(!pickupBox.contains(target)&&!destinationBox.contains(target)){
+   closeBox(pickupBox);
+   closeBox(destinationBox);
+  }
+ },true);
+ document.addEventListener('pointerdown',function(event){
+  const target=event.target;
+  if(target!==pickup&&target!==destination&&!pickupBox.contains(target)&&!destinationBox.contains(target)){
+   closeBox(pickupBox);
+   closeBox(destinationBox);
+  }
+ },true);
+})();
+</script>
 </body>
 </html>
