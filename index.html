@@ -6277,9 +6277,12 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
   }
   function updatePreviewMap(kind,item){
    if(!item||!item.coords||!window.L)return;
+   // Mostrar el contenedor ANTES de crear Leaflet: inicializar el mapa
+   // dentro de un elemento hidden produce mosaicos en blanco en Safari/iOS.
+   if(previewMapBox)previewMapBox.hidden=false;
    ensurePreviewMap();
    if(!previewMap)return;
-   previewMapBox.hidden=false;
+   if(previewMapBox)previewMapBox.hidden=false;
    const latlng=[Number(item.coords[1]),Number(item.coords[0])];
    const selectedName=String(item.name||item.detail||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
    const nameTarget=document.getElementById(kind==='pickup'?'qotMapPickupName':'qotMapDestinationName');
@@ -6297,7 +6300,8 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     previewRouteLine=L.polyline(points,{color:'#168b72',weight:5,opacity:.9,dashArray:'9 11',className:'qot-route-animated',lineCap:'round',lineJoin:'round'}).addTo(previewMap);
     previewMap.fitBounds(L.latLngBounds(points).pad(.28),{maxZoom:14,animate:true});
    }else previewMap.setView(latlng,14,{animate:true});
-   setTimeout(function(){previewMap.invalidateSize();},180);
+   requestAnimationFrame(function(){previewMap.invalidateSize({pan:false});});
+   setTimeout(function(){if(previewMap){previewMap.invalidateSize({pan:false});previewMap.fitBounds(points.length===2?L.latLngBounds(points).pad(.28):L.latLngBounds([latlng]).pad(.35),{maxZoom:points.length===2?14:14,animate:false});}},350);
   }
   function categoryFor(item){
    const value=normalize((item.name||'')+' '+(item.detail||''));
