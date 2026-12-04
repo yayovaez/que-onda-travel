@@ -3992,6 +3992,48 @@ footer{background:#102f29!important;color:#eee5d5!important;border-top:1px solid
 }
 </style>
 
+
+<style id="qot-google-maps-autocomplete">
+#qotSearch .qot-suggestions{
+ display:none;position:absolute;z-index:10050;left:0;right:0;top:calc(100% + 8px);
+ max-height:min(52vh,420px);overflow-y:auto;overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;background:#fff;border:1px solid #dbe5e1!important;
+ border-radius:18px!important;box-shadow:0 18px 42px rgba(19,55,57,.20)!important;
+ padding:7px!important;text-align:left;
+}
+#qotSearch .qot-suggestion-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:10px 12px 9px;color:#657b78;font-size:10px;font-weight:850;letter-spacing:1px;
+ border-bottom:1px solid #edf1ee;margin-bottom:4px;
+}
+#qotSearch .qot-suggestion-heading small{font-size:11px;font-weight:650;letter-spacing:0;color:#879692}
+#qotSearch .qot-location-option{
+ display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;
+ min-height:66px!important;padding:10px 12px!important;margin:0!important;
+ border:0!important;border-radius:12px!important;background:#fff!important;
+ color:#164b50!important;text-align:left!important;touch-action:manipulation;
+ -webkit-tap-highlight-color:rgba(0,145,135,.12);cursor:pointer;
+}
+#qotSearch .qot-location-option+ .qot-location-option{border-top:1px solid #f0f3f0!important}
+#qotSearch .qot-option-icon{
+ display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:13px;
+ background:#eaf5ef;color:#087f83;font-size:20px;font-weight:700;
+}
+#qotSearch .qot-option-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+#qotSearch .qot-option-title{font-size:14px!important;line-height:1.3;font-weight:800;color:#164b50}
+#qotSearch .qot-option-detail{font-size:11px!important;line-height:1.35;color:#788985;white-space:normal}
+#qotSearch .qot-location-option:hover,#qotSearch .qot-location-option:focus-visible{background:#f0f8f4!important;outline:2px solid #b5d9cf;outline-offset:-2px}
+#qotSearch .qot-suggestion-loading,#qotSearch .qot-suggestion-empty{
+ display:flex;align-items:center;gap:10px;padding:14px 12px;color:#6f817d;font-size:12px;
+}
+#qotSearch .qot-loading-dots{width:15px;height:15px;border:2px solid #d9ebe4;border-top-color:#078b87;border-radius:50%;animation:qotSearchSpin .7s linear infinite}
+@keyframes qotSearchSpin{to{transform:rotate(360deg)}}
+@media(max-width:620px){
+ #qotSearch .qot-suggestions{position:fixed;left:12px;right:12px;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);width:auto;max-height:min(42vh,360px);z-index:2147483000}
+ #qotSearch .qot-location-option{min-height:62px!important}
+}
+@media(prefers-reduced-motion:reduce){#qotSearch .qot-loading-dots{animation:none}}
+</style>
 </head>
 
 <body>
@@ -6159,13 +6201,33 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    terms: (place.aliases || []).join(' ')
   }));
   const normalize=function(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();};
-  function render(box,input,kind,items){
-   box.innerHTML='';
-   if(items.length){const heading=document.createElement('div');heading.className='qot-suggestion-heading';const label=document.createElement('span');label.textContent=kind==='pickup'?'PUNTOS DE RECOGIDA':'DESTINOS DISPONIBLES';const count=document.createElement('small');count.textContent=items.length+' '+(items.length===1?'lugar':'lugares');heading.append(label,count);box.appendChild(heading);}
+  function categoryFor(item){
+   const value=normalize((item.name||'')+' '+(item.detail||''));
+   if(/aeropuerto|airport/.test(value))return {icon:'✈',label:'Aeropuerto'};
+   if(/hotel|resort|villa|airbnb|condo|departamento/.test(value))return {icon:'⌂',label:'Hotel / alojamiento'};
+   if(/playa|beach/.test(value))return {icon:'☼',label:'Playa'};
+   if(/marina|muelle|puerto/.test(value))return {icon:'⚓',label:'Marina'};
+   if(/restaurant|restaurante|taco|cantina|bar|cafe|cocina/.test(value))return {icon:'◉',label:'Restaurante / bar'};
+   if(/plaza|mall|shopping|comercial|supermercado|walmart|costco/.test(value))return {icon:'▦',label:'Compras'};
+   return {icon:'⌖',label:'Lugar'};
+  }
+  function render(box,input,kind,items,loading){
+   box.replaceChildren();
+   box.classList.toggle('is-loading',!!loading);
+   if(items.length){
+    const heading=document.createElement('div');heading.className='qot-suggestion-heading';
+    const label=document.createElement('span');label.textContent=kind==='pickup'?'PUNTOS DE RECOGIDA':'DESTINOS DISPONIBLES';
+    const count=document.createElement('small');count.textContent=items.length+(items.length===1?' lugar':' lugares');
+    heading.append(label,count);box.appendChild(heading);
+   }
    items.forEach(function(item){
     const button=document.createElement('button');button.type='button';button.className='qot-location-option';button.setAttribute('role','option');
-    const icon=document.createElement('span');icon.className='qot-option-icon';const category=normalize((item.name||'')+' '+(item.detail||''));icon.textContent=/aeropuerto|airport/.test(category)?'✈':/hotel|resort|villa|airbnb|condo|departamento/.test(category)?'⌂':/playa|beach/.test(category)?'☼':/marina|muelle/.test(category)?'⚓':'⌖';
-    const copy=document.createElement('span');copy.className='qot-option-copy';const title=document.createElement('span');title.className='qot-option-title';title.textContent=item.name||item.detail||'Lugar en Los Cabos';const detail=document.createElement('small');detail.className='qot-option-detail';detail.textContent=item.detail||'Los Cabos, Baja California Sur';copy.append(title,detail);button.append(icon,copy);
+    const category=categoryFor(item);
+    const icon=document.createElement('span');icon.className='qot-option-icon';icon.textContent=category.icon;icon.setAttribute('aria-hidden','true');
+    const copy=document.createElement('span');copy.className='qot-option-copy';
+    const title=document.createElement('span');title.className='qot-option-title';title.textContent=item.name||item.detail||'Lugar en Los Cabos';
+    const detail=document.createElement('small');detail.className='qot-option-detail';detail.textContent=item.detail||category.label+' · Los Cabos, BCS';
+    copy.append(title,detail);button.append(icon,copy);
     let optionSelected=false;
     function choose(e){
      if(optionSelected)return;
@@ -6176,43 +6238,52 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
      input.dataset.longitude=String(item.coords[0]);
      input.dataset.latitude=String(item.coords[1]);
      input.dispatchEvent(new Event('change',{bubbles:true}));
-     box.innerHTML='';
-     box.style.display='none';
+     box.replaceChildren();box.style.display='none';box.classList.remove('is-loading');
      input.setAttribute('aria-expanded','false');
      if(status)status.textContent=kind==='pickup'?'Punto de recogida listo. Ahora elige tu destino.':'Destino seleccionado. Tu recorrido está listo para consultar disponibilidad.';
     }
-    // En iOS, seleccionar en touchstart evita que blur oculte la lista antes del click.
     button.addEventListener('touchstart',choose,{passive:false});
     button.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'||e.pointerType==='pen')choose(e);},{passive:false});
     button.addEventListener('click',choose);
     box.appendChild(button);
    });
-   box.style.display=items.length?'block':'none';input.setAttribute('aria-expanded',items.length?'true':'false');
+   if(loading){
+    const hint=document.createElement('div');hint.className='qot-suggestion-loading';
+    const dots=document.createElement('span');dots.className='qot-loading-dots';dots.setAttribute('aria-hidden','true');
+    hint.append(dots,document.createTextNode('Buscando más lugares…'));box.appendChild(hint);
+   }
+   box.style.display=(items.length||loading)?'block':'none';
+   input.setAttribute('aria-expanded',(items.length||loading)?'true':'false');
   }
   function attach(input,box,kind){
    let sequence=0;
    let timer=null;
+   let activeController=null;
    function search(){
     const q=input.value.trim();
     const nq=normalize(q);
-    const local=places.filter(function(p){
-     const hay=normalize(p.name+' '+p.detail+' '+p.terms);
-     return !nq||hay.includes(nq)||nq.split(/\s+/).every(function(w){return hay.includes(w);});
-    }).map(function(p){return {name:p.name,detail:p.detail,coords:p.coords};}).slice(0,8);
-    render(box,input,kind,local);
-    if(q.length<2)return;
     const current=++sequence;
     clearTimeout(timer);
+    if(activeController){activeController.abort();activeController=null;}
+    const local=places.filter(function(p){
+     const hay=normalize(p.name+' '+p.detail+' '+p.terms);
+     return !nq||hay.includes(nq)||nq.split(/\\s+/).every(function(w){return hay.includes(w);});
+    }).map(function(p){
+     const name=normalize(p.name),detail=normalize(p.detail);
+     const score=!nq?0:name===nq?100:name.startsWith(nq)?80:detail.startsWith(nq)?65:name.includes(nq)?50:30;
+     return {name:p.name,detail:p.detail,coords:p.coords,_score:score};
+    }).sort(function(a,b){return b._score-a._score;}).slice(0,8);
+    if(q.length<2){render(box,input,kind,local,false);return;}
+    render(box,input,kind,local,true);
     timer=setTimeout(async function(){
+     const controller=new AbortController();activeController=controller;
      const seen=new Set(local.map(function(x){return normalize(x.name);}));
      let combined=local.slice();
-     let photonError=null;
-     // Photon es el primer catálogo, pero un fallo suyo no debe cancelar los demás proveedores.
      try{
-      const response=await fetch(proxy,{method:'POST',headers:{'Content-Type':'application/json','apikey':key},body:JSON.stringify({action:'photonSearch',query:q})});
+      const response=await fetch(proxy,{method:'POST',headers:{'Content-Type':'application/json','apikey':key},body:JSON.stringify({action:'photonSearch',query:q}),signal:controller.signal});
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||'Photon search failed');
-      const extra=(data.features||[]).slice(0,10).map(function(f){
+      const extra=(data.features||[]).slice(0,12).map(function(f){
        const center=f.center||(f.geometry&&f.geometry.coordinates);
        if(!center||!Number.isFinite(Number(center[0]))||!Number.isFinite(Number(center[1])))return null;
        const name=f.text||f.name||f.place_name;
@@ -6221,13 +6292,14 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
        return {name:name,detail:f.place_name||f.label||'Los Cabos, Baja California Sur',coords:[Number(center[0]),Number(center[1])]};
       }).filter(Boolean);
       combined=combined.concat(extra);
-     }catch(error){photonError=error;console.warn('[Qué Onda Travel] Photon no disponible; se intentará el catálogo alternativo:',error);}
+     }catch(error){
+      if(error.name==='AbortError')return;
+      console.warn('[Qué Onda Travel] Photon no disponible; se intentará el catálogo alternativo:',error);
+     }
      if(current!==sequence||input.value.trim()!==q)return;
-     // Intentar Mapbox/Nominatim siempre que el primer catálogo no aporte suficientes opciones,
-     // incluso si Photon falla por red, CORS o disponibilidad.
      if(combined.length<6){
       try{
-       const fallbackResponse=await fetch(proxy,{method:'POST',headers:{'Content-Type':'application/json','apikey':key},body:JSON.stringify({action:'geocode',query:q})});
+       const fallbackResponse=await fetch(proxy,{method:'POST',headers:{'Content-Type':'application/json','apikey':key},body:JSON.stringify({action:'geocode',query:q}),signal:controller.signal});
        const fallbackData=await fallbackResponse.json();
        if(!fallbackResponse.ok)throw new Error(fallbackData.error||'Geocoding search failed');
        const fallback=(fallbackData.features||[]).slice(0,10).map(function(f){
@@ -6239,28 +6311,46 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
         return {name:name,detail:f.place_name||f.label||'Los Cabos, Baja California Sur',coords:[Number(center[0]),Number(center[1])]};
        }).filter(Boolean);
        combined=combined.concat(fallback);
-      }catch(fallbackError){console.warn('[Qué Onda Travel] Catálogo alternativo no disponible:',fallbackError);}
+      }catch(error){
+       if(error.name!=='AbortError')console.warn('[Qué Onda Travel] Catálogo alternativo no disponible:',error);
+       if(error.name==='AbortError')return;
+      }
      }
      if(current!==sequence||input.value.trim()!==q)return;
-     if(combined.length)render(box,input,kind,combined.slice(0,16));
+     if(combined.length)render(box,input,kind,combined.slice(0,16),false);
      else{
-      const note=document.createElement('div');
-      note.textContent='No encontramos ese lugar. Prueba con el nombre del hotel, una dirección o una referencia cercana. También puedes marcar el punto en el mapa.';
-      note.style.padding='12px';
-      note.style.color='#174b50';
-      box.replaceChildren(note);
-      box.style.display='block';
-      if(photonError)console.warn('[Qué Onda Travel] No hubo resultados en los catálogos disponibles.');
+      box.replaceChildren();
+      const note=document.createElement('div');note.className='qot-suggestion-empty';
+      note.textContent='No encontramos ese lugar. Prueba con el nombre del hotel, una dirección o una referencia cercana.';
+      box.appendChild(note);box.style.display='block';input.setAttribute('aria-expanded','true');
      }
-    },350);
+     if(activeController===controller)activeController=null;
+    },260);
    }
    input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-expanded','false');
-   // focus e input bastan; no repetir la búsqueda en click (Safari dispara ambos).
    input.addEventListener('focus',search);
-   input.addEventListener('keydown',function(e){const options=Array.from(box.querySelectorAll('button.qot-location-option'));if(e.key==='ArrowDown'&&options.length){e.preventDefault();options[0].focus();}else if(e.key==='Escape'){box.style.display='none';input.setAttribute('aria-expanded','false');}});
-   box.addEventListener('keydown',function(e){const options=Array.from(box.querySelectorAll('button.qot-location-option'));const active=options.indexOf(document.activeElement);if(e.key==='ArrowDown'&&options.length){e.preventDefault();options[(active+1)%options.length].focus();}else if(e.key==='ArrowUp'&&options.length){e.preventDefault();if(active<=0)input.focus();else options[active-1].focus();}else if(e.key==='Escape'){e.preventDefault();box.style.display='none';input.setAttribute('aria-expanded','false');input.focus();}});
-   input.addEventListener('input',function(){delete input.dataset.locationName;delete input.dataset.longitude;delete input.dataset.latitude;search();});
-   input.addEventListener('blur',function(){setTimeout(function(){if(!box.contains(document.activeElement)){box.style.display='none';input.setAttribute('aria-expanded','false');}},220);});
+   input.addEventListener('keydown',function(e){
+    const options=Array.from(box.querySelectorAll('button.qot-location-option'));
+    if(e.key==='ArrowDown'&&options.length){e.preventDefault();options[0].focus();}
+    else if(e.key==='Escape'){box.style.display='none';input.setAttribute('aria-expanded','false');}
+   });
+   box.addEventListener('keydown',function(e){
+    const options=Array.from(box.querySelectorAll('button.qot-location-option'));
+    const active=options.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'&&options.length){e.preventDefault();options[(active+1)%options.length].focus();}
+    else if(e.key==='ArrowUp'&&options.length){e.preventDefault();if(active<=0)input.focus();else options[active-1].focus();}
+    else if(e.key==='Escape'){e.preventDefault();box.style.display='none';input.setAttribute('aria-expanded','false');input.focus();}
+   });
+   input.addEventListener('input',function(){
+    delete input.dataset.locationName;delete input.dataset.longitude;delete input.dataset.latitude;search();
+   });
+   input.addEventListener('blur',function(){
+    setTimeout(function(){
+     if(!box.contains(document.activeElement)){
+      box.style.display='none';box.classList.remove('is-loading');input.setAttribute('aria-expanded','false');
+     }
+    },280);
+   });
   }
   attach(pickup,pickupBox,'pickup');
   attach(destination,destinationBox,'destination');
