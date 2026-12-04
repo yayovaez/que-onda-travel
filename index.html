@@ -4488,12 +4488,17 @@ function positionMapboxSuggestions(container, kind) {
   const place = () => {
     if (!input.isConnected || container.hidden) return;
     const rect = input.getBoundingClientRect();
+    const visualViewport = window.visualViewport;
+    // En iPhone, visualViewport refleja el área que queda visible al abrir el teclado.
+    const viewportTop = visualViewport ? visualViewport.offsetTop : 0;
+    const viewportHeight = visualViewport ? visualViewport.height :
+      (document.documentElement.clientHeight || window.innerHeight);
+    const viewportBottom = viewportTop + viewportHeight;
     const gap = 7, edge = 12;
-    const viewportHeight = document.documentElement.clientHeight || window.innerHeight;
-    const below = Math.max(0, viewportHeight - rect.bottom - edge);
-    const above = Math.max(0, rect.top - edge);
-    const openBelow = below >= 190 || below >= above;
-    const available = Math.max(130, (openBelow ? below : above) - gap);
+    const below = Math.max(0, viewportBottom - rect.bottom - edge);
+    const above = Math.max(0, rect.top - viewportTop - edge);
+    const openBelow = below >= 190 || (below >= above && below >= 130);
+    const available = Math.max(110, (openBelow ? below : above) - gap);
     const maxHeight = Math.min(420, available);
     const width = Math.min(rect.width, window.innerWidth - edge * 2);
     const left = Math.max(edge, Math.min(rect.left, window.innerWidth - width - edge));
@@ -4503,7 +4508,7 @@ function positionMapboxSuggestions(container, kind) {
       width: width + 'px',
       right: 'auto',
       top: openBelow ? (rect.bottom + gap) + 'px' : 'auto',
-      bottom: openBelow ? 'auto' : (viewportHeight - rect.top + gap) + 'px',
+      bottom: openBelow ? 'auto' : (viewportBottom - rect.top + gap) + 'px',
       maxHeight: maxHeight + 'px',
       zIndex: '2147483000'
     });
@@ -4511,11 +4516,19 @@ function positionMapboxSuggestions(container, kind) {
   if (container._qotReposition) {
     window.removeEventListener('scroll', container._qotReposition, true);
     window.removeEventListener('resize', container._qotReposition);
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener('resize', container._qotReposition);
+      window.visualViewport.removeEventListener('scroll', container._qotReposition);
+    }
   }
   container._qotReposition = place;
   place();
   window.addEventListener('scroll', place, { capture: true, passive: true });
   window.addEventListener('resize', place, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', place, { passive: true });
+    window.visualViewport.addEventListener('scroll', place, { passive: true });
+  }
 }
 function protectSuggestionListScrolling(container) {
   if (container.dataset.qotScrollGuard === 'ready') return;
