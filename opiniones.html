@@ -356,15 +356,11 @@ main{max-width:1180px!important;padding:48px 22px 82px!important}
   linear-gradient(120deg,#fff8ef 0%,#fffdf7 48%,#f4f1e5 100%)!important;
  box-shadow:0 15px 40px rgba(46,63,48,.07);
 }
-.hero:before{
- content:"✿";position:absolute;z-index:-1;left:-10px;top:-25px;
- font:130px Georgia,serif;color:rgba(217,44,124,.10);
- transform:rotate(-18deg);pointer-events:none;
-}
-.hero:after{
- content:"❀";position:absolute;z-index:-1;right:-8px;bottom:-43px;
- font:150px Georgia,serif;color:rgba(8,125,121,.10);
- transform:rotate(16deg);pointer-events:none;
+/* Decoración editorial sobria: sin flores ni ilustraciones ornamentales */
+.hero:before,.hero:after{content:none!important;display:none!important}
+.hero{
+ background:linear-gradient(125deg,#fffdf8 0%,#fbf8f0 62%,#f2f6f0 100%)!important;
+ border-color:#e5d7bf!important;
 }
 .kicker{color:#c42d72!important;letter-spacing:4px!important;font-weight:800}
 h1{
@@ -379,7 +375,11 @@ h1 span{color:#c39a4c!important;text-shadow:none!important}
  background:linear-gradient(120deg,#fffaf1,#f8eee2 60%,#eef5ed)!important;
  box-shadow:0 10px 26px rgba(7,59,53,.08)!important;
 }
-.feed-heading:after{content:"✿";position:absolute;right:18px;top:0;color:#d92c7c24;font:56px Georgia,serif}
+.feed-heading:after{content:none!important;display:none!important}
+.feed-heading{
+ background:linear-gradient(110deg,#fffdf8 0%,#fbf8f1 72%,#f2f6f0 100%)!important;
+ border-color:#e3d4b8!important;
+}
 .feed-heading h2{color:#073b35!important;font:italic 700 clamp(24px,3vw,32px) Georgia,serif!important}
 .feed-heading p{color:#71817a!important}
 .feed{gap:23px!important}
