@@ -6295,7 +6295,7 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
      input.dataset.latitude=String(item.coords[1]);
      input.dispatchEvent(new Event('change',{bubbles:true}));
      updatePreviewMap(kind,item);
-     box.replaceChildren();box.style.display='none';box.classList.remove('is-loading');
+     box.replaceChildren();box.style.setProperty('display','none','important');box.classList.remove('is-loading');
      input.setAttribute('aria-expanded','false');
      if(status)status.textContent=kind==='pickup'?'Punto de recogida listo. Ahora elige tu destino.':'Destino seleccionado. Tu recorrido está listo para consultar disponibilidad.';
     }
@@ -6420,7 +6420,7 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
       box.replaceChildren();
       const note=document.createElement('div');note.className='qot-suggestion-empty';
       note.textContent='No encontramos ese lugar. Prueba con el nombre del hotel, una dirección o una referencia cercana.';
-      box.appendChild(note);box.style.display='block';input.setAttribute('aria-expanded','true');
+      box.appendChild(note);box.style.setProperty('display','block','important');input.setAttribute('aria-expanded','true');
      }
      if(activeController===controller)activeController=null;
     },260);
@@ -6432,21 +6432,21 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     if(!input.value.trim()){
      const suggestions=places.slice(0,8).map(function(p){return {name:p.name,detail:p.detail,coords:p.coords,terms:p.terms||''};});
      render(box,input,kind,suggestions,false);
-     box.style.display='block';
+     box.style.setProperty('display','block','important');
      input.setAttribute('aria-expanded','true');
     }
    });
    input.addEventListener('keydown',function(e){
     const options=Array.from(box.querySelectorAll('button.qot-location-option'));
     if(e.key==='ArrowDown'&&options.length){e.preventDefault();options[0].focus();}
-    else if(e.key==='Escape'){box.style.display='none';input.setAttribute('aria-expanded','false');}
+    else if(e.key==='Escape'){box.style.setProperty('display','none','important');input.setAttribute('aria-expanded','false');}
    });
    box.addEventListener('keydown',function(e){
     const options=Array.from(box.querySelectorAll('button.qot-location-option'));
     const active=options.indexOf(document.activeElement);
     if(e.key==='ArrowDown'&&options.length){e.preventDefault();options[(active+1)%options.length].focus();}
     else if(e.key==='ArrowUp'&&options.length){e.preventDefault();if(active<=0)input.focus();else options[active-1].focus();}
-    else if(e.key==='Escape'){e.preventDefault();box.style.display='none';input.setAttribute('aria-expanded','false');input.focus();}
+    else if(e.key==='Escape'){e.preventDefault();box.style.setProperty('display','none','important');input.setAttribute('aria-expanded','false');input.focus();}
    });
    input.addEventListener('input',function(){
     delete input.dataset.locationName;delete input.dataset.longitude;delete input.dataset.latitude;search();
@@ -6454,7 +6454,7 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    input.addEventListener('blur',function(){
     setTimeout(function(){
      if(!box.contains(document.activeElement)){
-      box.style.display='none';box.classList.remove('is-loading');input.setAttribute('aria-expanded','false');
+      box.style.setProperty('display','none','important');box.classList.remove('is-loading');input.setAttribute('aria-expanded','false');
      }
     },750);
    });
