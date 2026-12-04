@@ -6366,7 +6366,16 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     },260);
    }
    input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-expanded','false');
-   input.addEventListener('focus',search);
+   input.addEventListener('focus',function(){
+    // Mostrar inmediatamente los destinos locales al entrar al campo.
+    search();
+    if(!input.value.trim()){
+     const suggestions=places.slice(0,8).map(function(p){return {name:p.name,detail:p.detail,coords:p.coords,terms:p.terms||''};});
+     render(box,input,kind,suggestions,false);
+     box.style.display='block';
+     input.setAttribute('aria-expanded','true');
+    }
+   });
    input.addEventListener('keydown',function(e){
     const options=Array.from(box.querySelectorAll('button.qot-location-option'));
     if(e.key==='ArrowDown'&&options.length){e.preventDefault();options[0].focus();}
