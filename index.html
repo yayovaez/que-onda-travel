@@ -5986,7 +5986,10 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
   // el posicionamiento fixed en Safari móvil.
   [pickupBox,destinationBox].forEach(function(box){
    box.classList.add('qot-floating-suggestions');
-   document.body.appendChild(box);
+   document.documentElement.appendChild(box);
+   box.style.setProperty('position','fixed','important');
+   box.style.setProperty('z-index','2147483647','important');
+   box.style.setProperty('pointer-events','auto','important');
    box.style.setProperty('display','none','important');
   });
   const proxy='https://iyelnragqgriycdyqowq.supabase.co/functions/v1/mapbox-proxy';
