@@ -7334,5 +7334,152 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
 }
 </style>
 
+
+<style id="qot-live-map-enhancement">
+/* Experiencia de navegación premium para Pick Up / Drop Off */
+#reservar .booking-route-selector{position:relative}
+#reservar .booking-route-fields{gap:14px}
+#reservar .booking-route-field{position:relative;min-width:0;transition:transform .22s ease,filter .22s ease}
+#reservar .booking-route-field:focus-within{transform:translateY(-2px);filter:drop-shadow(0 8px 16px rgba(0,0,0,.10))}
+#reservar .booking-route-field input{min-height:58px;padding:16px 17px 16px 46px!important;border-radius:14px!important;font-size:15px!important;transition:border-color .2s,box-shadow .2s,background .2s}
+#reservar .booking-route-field:focus-within input{border-color:#e5007d!important;box-shadow:0 0 0 4px rgba(229,0,125,.11)!important;background:#fff!important}
+#reservar .route-pin{position:absolute;left:17px;top:50%;transform:translateY(-50%);z-index:2;width:12px;height:12px;border-radius:50%;background:#e5007d;box-shadow:0 0 0 5px rgba(229,0,125,.12)}
+#reservar .destination-route-field .route-pin{background:#078b91;box-shadow:0 0 0 5px rgba(7,139,145,.13)}
+#reservar .booking-route-swap{min-height:42px;border-radius:999px!important;padding:9px 16px!important;border:1px solid rgba(229,0,125,.35)!important;background:#fff!important;color:#b90b68!important;font-weight:800!important;transition:transform .2s,box-shadow .2s}
+#reservar .booking-route-swap:hover{transform:translateY(-2px) rotate(-2deg);box-shadow:0 8px 18px rgba(229,0,125,.12)}
+#reservar .booking-quick-pick-list{display:flex;flex-wrap:wrap;gap:9px}
+#reservar .booking-quick-pick-list button{border-radius:999px!important;padding:10px 14px!important;min-height:40px;background:#fff!important;border:1px solid #e2d3bd!important;color:#34464a!important;font-size:12px!important;font-weight:700;transition:transform .18s,border-color .18s,box-shadow .18s}
+#reservar .booking-quick-pick-list button:hover{transform:translateY(-2px);border-color:#e5007d!important;box-shadow:0 7px 16px rgba(0,0,0,.08)}
+#reservar .booking-map-details{border:1px solid rgba(201,164,91,.55)!important;border-radius:18px!important;overflow:hidden;background:rgba(255,255,255,.035)!important}
+#reservar .booking-map-details>summary{min-height:58px;padding:16px 18px!important;font-size:13px!important;letter-spacing:.2px;transition:background .2s}
+#reservar .booking-map-details[open]>summary{background:rgba(201,164,91,.10)!important}
+#reservar .booking-map-panel{padding:16px!important}
+#reservar .booking-map-heading{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+#reservar .booking-map-heading strong{font-size:17px;letter-spacing:.1px}
+#reservar .booking-map-heading small{line-height:1.5}
+#reservar .qot-map-route-preview{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:10px;margin:0 0 13px;padding:13px 15px;border:1px solid rgba(201,164,91,.35);border-radius:14px;background:rgba(255,255,255,.055)}
+#reservar .qot-map-route-preview>div{min-width:0}
+#reservar .qot-map-route-preview small{display:block;color:#c9a45b;font-size:9px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:5px}
+#reservar .qot-map-route-preview strong{display:block;color:#fff8ed;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#reservar .qot-map-route-preview .qot-route-arrow{text-align:center;color:#f05b9f;font-size:21px}
+#reservar #bookingMap{height:clamp(300px,43vw,470px)!important;min-height:300px;border:1px solid rgba(201,164,91,.65);border-radius:17px!important;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.22);isolation:isolate}
+#reservar #bookingMap .leaflet-control-zoom{border:1px solid rgba(201,164,91,.6)!important;border-radius:12px!important;overflow:hidden;box-shadow:0 5px 16px #0003!important}
+#reservar #bookingMap .leaflet-control-zoom a{background:#111b1d!important;color:#fff!important;border-color:#ffffff22!important}
+#reservar #bookingMap .leaflet-control-attribution{background:rgba(8,17,20,.72)!important;color:#eee!important}
+#reservar #bookingMap .leaflet-control-attribution a{color:#f3c97b!important}
+#reservar .qot-map-overlay{position:absolute;z-index:800;left:12px;right:12px;top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+#reservar .qot-map-overlay>*{pointer-events:auto}
+#reservar .qot-map-live-label{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:8px 12px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(10,24,27,.88);backdrop-filter:blur(10px);color:#fff;font-size:10px;font-weight:900;letter-spacing:1.2px;box-shadow:0 4px 14px #0004}
+#reservar .qot-map-live-label i{width:7px;height:7px;border-radius:50%;background:#42d69b;box-shadow:0 0 0 4px rgba(66,214,155,.16);animation:qotMapPulse 1.8s infinite}
+#reservar .qot-map-fit-button{min-height:36px;padding:8px 13px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:999px!important;background:rgba(10,24,27,.9)!important;color:#fff!important;font-size:11px!important;font-weight:800!important;box-shadow:0 4px 14px #0004!important}
+#reservar .qot-map-fit-button:hover{background:#e5007d!important;transform:translateY(-1px)}
+#reservar .route-flow{stroke-dasharray:10 13;animation:qotRouteFlow 1.25s linear infinite}
+#reservar .mapbox-route-status:not(:empty){animation:qotStatusIn .28s ease both}
+.mapbox-suggestions button{transition:background .16s ease,transform .16s ease!important}
+.mapbox-suggestions button:hover{transform:translateX(3px)}
+@keyframes qotMapPulse{50%{box-shadow:0 0 0 7px rgba(66,214,155,0)}}
+@keyframes qotRouteFlow{to{stroke-dashoffset:-46}}
+@keyframes qotStatusIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){
+ #reservar .booking-route-fields{grid-template-columns:1fr!important}
+ #reservar .booking-route-field input{min-height:56px!important;font-size:16px!important}
+ #reservar .booking-quick-pick-list{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+ #reservar .booking-quick-pick-list button{flex:0 0 auto;scroll-snap-align:start}
+ #reservar .qot-map-route-preview{gap:6px;padding:11px 10px}
+ #reservar .qot-map-route-preview strong{font-size:11px}
+ #reservar #bookingMap{height:350px!important;min-height:350px}
+ #reservar .qot-map-overlay{left:8px;right:8px;top:8px}
+ #reservar .qot-map-live-label{font-size:9px;padding:7px 9px}
+ #reservar .qot-map-fit-button{font-size:10px!important;padding:7px 10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #reservar .booking-route-field,#reservar .booking-route-swap,#reservar .booking-quick-pick-list button,
+ #reservar .qot-map-live-label i,#reservar .route-flow,#reservar .mapbox-route-status:not(:empty){animation:none!important;transition:none!important}
+}
+</style>
+<script id="qot-live-map-enhancement">
+(function(){
+ 'use strict';
+ const details=document.querySelector('.booking-map-details');
+ const mapEl=document.getElementById('bookingMap');
+ const pickup=document.getElementById('pickupLocation');
+ const destination=document.getElementById('destinationLocation');
+ if(!details||!mapEl||!pickup||!destination||details.dataset.qotEnhanced)return;
+ details.dataset.qotEnhanced='true';
+ const isEnglish=()=>{try{return localStorage.getItem('qot-language')==='en'}catch(e){return false}};
+ const words=()=>isEnglish()?{summary:'Open live map & fine-tune your route',live:'LIVE MAP · LOS CABOS',fit:'Fit route',from:'PICK UP',to:'DROP OFF',empty:'Choose a location above'}:{summary:'Abrir mapa en vivo y ajustar tu recorrido',live:'MAPA EN VIVO · LOS CABOS',fit:'Ajustar ruta',from:'RECOGIDA',to:'DESTINO',empty:'Selecciona una ubicación arriba'};
+ const summary=details.querySelector('summary');
+ const summaryTag=summary&&summary.querySelector('span');
+ const panel=details.querySelector('.booking-map-panel');
+ if(panel){
+  const preview=document.createElement('div');
+  preview.className='qot-map-route-preview';
+  preview.innerHTML='<div><small></small><strong></strong></div><span class="qot-route-arrow" aria-hidden="true">→</span><div><small></small><strong></strong></div>';
+  const mapHeading=panel.querySelector('.booking-map-heading');
+  panel.insertBefore(preview,mapHeading||panel.firstChild);
+  const bits=preview.querySelectorAll('small,strong');
+  const updatePreview=()=>{
+   const w=words();
+   bits[0].textContent=w.from;bits[1].textContent=pickup.value.trim()||w.empty;
+   bits[2].textContent=w.to;bits[3].textContent=destination.value.trim()||w.empty;
+  };
+  const updateLabels=()=>{if(summaryTag)summaryTag.textContent=isEnglish()?'LIVE ROUTE':'RUTA EN VIVO';updatePreview();};
+  updateLabels();
+  pickup.addEventListener('input',updatePreview);
+  destination.addEventListener('input',updatePreview);
+  window.addEventListener('qot-language-change',updateLabels);
+  const overlay=document.createElement('div');
+  overlay.className='qot-map-overlay';
+  overlay.innerHTML='<span class="qot-map-live-label"><i></i><span></span></span><button type="button" class="qot-map-fit-button"></button>';
+  mapEl.appendChild(overlay);
+  const liveText=overlay.querySelector('.qot-map-live-label span');
+  const fitButton=overlay.querySelector('button');
+  const updateOverlay=()=>{const w=words();liveText.textContent=w.live;fitButton.textContent=w.fit;};
+  updateOverlay();
+  window.addEventListener('qot-language-change',updateOverlay);
+  fitButton.addEventListener('click',()=>{
+   if(typeof initBookingMap==='function')initBookingMap();
+   if(typeof fitMapToPoints==='function'&&window.bookingMap)fitMapToPoints();
+   if(window.bookingMap)window.bookingMap.invalidateSize();
+  });
+ }
+ const openMap=()=>{
+  if(!details.open)details.open=true;
+  if(typeof initBookingMap==='function')initBookingMap();
+  window.setTimeout(()=>{
+   if(!window.bookingMap)return;
+   window.bookingMap.invalidateSize();
+   if(typeof fitMapToPoints==='function')fitMapToPoints();
+  },180);
+ };
+ details.addEventListener('toggle',()=>{
+  if(!details.open)return;
+  if(typeof initBookingMap==='function')initBookingMap();
+  window.setTimeout(()=>{if(window.bookingMap)window.bookingMap.invalidateSize()},160);
+ });
+ if(typeof window.applySelectedRoutePlace==='function'){
+  const originalApply=window.applySelectedRoutePlace;
+  window.applySelectedRoutePlace=function(kind,place){
+   const result=originalApply.apply(this,arguments);
+   if(result&&window.selectedPlaces&&window.selectedPlaces.pickup&&window.selectedPlaces.destination)openMap();
+   return result;
+  };
+ }
+ const swap=document.getElementById('swapRouteLocations');
+ if(swap)swap.addEventListener('click',()=>window.setTimeout(()=>{
+  if(window.selectedPlaces&&window.selectedPlaces.pickup&&window.selectedPlaces.destination)openMap();
+ },60));
+ const mapButtons=document.querySelectorAll('[data-map-zone]');
+ mapButtons.forEach(button=>button.addEventListener('click',()=>{
+  if(!details.open)details.open=true;
+  window.setTimeout(()=>{if(window.bookingMap)window.bookingMap.invalidateSize()},160);
+ }));
+ window.addEventListener('qot-language-change',()=>{
+  if(summary&&summary.firstChild)summary.firstChild.textContent=words().summary+' ';
+ });
+ if(summary&&summary.firstChild)summary.firstChild.textContent=words().summary+' ';
+})();
+</script>
+
 </body>
 </html>
