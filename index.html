@@ -6302,8 +6302,11 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     box.style.setProperty('right','auto','important');
     box.style.setProperty('bottom','auto','important');
     box.style.setProperty('width',Math.min(rect.width,window.innerWidth-16)+'px','important');
-    box.style.setProperty('max-height','min(42vh,340px)','important');
+    box.style.setProperty('height','min(260px,38vh)','important');
+    box.style.setProperty('max-height','min(260px,38vh)','important');
     box.style.setProperty('overflow-y','auto','important');
+    box.style.setProperty('overscroll-behavior','contain','important');
+    box.style.setProperty('-webkit-overflow-scrolling','touch','important');
     box.style.setProperty('z-index','2147483647','important');
     box.style.setProperty('display','block','important');
     box.style.setProperty('background','#fffefa','important');
