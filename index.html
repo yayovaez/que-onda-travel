@@ -6743,7 +6743,23 @@ window.qotCaboLocalDateTime = function (date) {
       if (!Number.isFinite(distanceKm) || distanceKm <= 0 || distanceKm > 2000) throw new Error('La distancia calculada está fuera del rango permitido. Revisa las ubicaciones.');
       distanceInput.value = distanceKm;
       window.qotLastRouteGeometry = result.geometry || null;
-      if (bookingMap && window.qotLastRouteGeometry) drawRoute(window.qotLastRouteGeometry);
+
+      // Mostrar el mapa automáticamente al terminar el cálculo.
+      // Antes quedaba dentro de un <details> cerrado y el usuario solo veía la distancia.
+      const mapDetails = document.querySelector('.booking-map-details');
+      if (mapDetails && !mapDetails.open) mapDetails.open = true;
+      initBookingMap();
+
+      // Leaflet necesita recalcular el tamaño después de abrir el panel en Safari/iOS.
+      window.setTimeout(() => {
+        if (!bookingMap) return;
+        bookingMap.invalidateSize({ pan: false });
+        if (selectedPlaces.pickup) updateMapMarker('pickup', selectedPlaces.pickup);
+        if (selectedPlaces.destination) updateMapMarker('destination', selectedPlaces.destination);
+        if (window.qotLastRouteGeometry) drawRoute(window.qotLastRouteGeometry);
+        else fitMapToPoints();
+      }, 180);
+
       const quote = getQuote();
       const summary = quote ? ' · Tarifa estimada: $' + quote.total.toLocaleString('es-MX') + ' MXN' : '';
       const minutes = Number(result.duration_minutes) || 0;
