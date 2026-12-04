@@ -4646,8 +4646,12 @@ function renderMapboxSuggestions(container, kind, features) {
           mapboxRouteStatus.textContent = 'No pudimos seleccionar ese lugar. Intenta tocarlo nuevamente.';
         }
       };
-      // Un solo evento de selección evita dobles disparos y cancelaciones
-      // de click en Safari/iOS; el botón conserva su comportamiento nativo.
+      // Seleccionar antes de que el input pierda el foco en iPhone.
+      // El click queda como respaldo para navegadores sin Pointer Events.
+      option.addEventListener('pointerdown', event => {
+        if (event.cancelable) event.preventDefault();
+        chooseThisPlace(event);
+      }, {passive:false});
       option.addEventListener('click', chooseThisPlace);
       list.appendChild(option);
     });
@@ -6273,8 +6277,12 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
      input.setAttribute('aria-expanded','false');
      if(status)status.textContent=kind==='pickup'?'Punto de recogida listo. Ahora elige tu destino.':'Destino seleccionado. Tu recorrido está listo para consultar disponibilidad.';
     }
-    // Selección mediante click nativo: Safari iOS y escritorio generan
-    // un único evento fiable para botones, sin competir touchstart/pointerdown.
+    // Capturar el toque antes del blur del input en Safari iOS.
+    // pointerdown funciona con dedo, lápiz y mouse; click queda como respaldo.
+    button.addEventListener('pointerdown',function(e){
+     if(e.cancelable)e.preventDefault();
+     choose(e);
+    },{passive:false});
     button.addEventListener('click',choose);
     box.appendChild(button);
    });
