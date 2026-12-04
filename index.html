@@ -6166,8 +6166,26 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     const button=document.createElement('button');button.type='button';button.className='qot-location-option';button.setAttribute('role','option');
     const icon=document.createElement('span');icon.className='qot-option-icon';const category=normalize((item.name||'')+' '+(item.detail||''));icon.textContent=/aeropuerto|airport/.test(category)?'✈':/hotel|resort|villa|airbnb|condo|departamento/.test(category)?'⌂':/playa|beach/.test(category)?'☼':/marina|muelle/.test(category)?'⚓':'⌖';
     const copy=document.createElement('span');copy.className='qot-option-copy';const title=document.createElement('span');title.className='qot-option-title';title.textContent=item.name||item.detail||'Lugar en Los Cabos';const detail=document.createElement('small');detail.className='qot-option-detail';detail.textContent=item.detail||'Los Cabos, Baja California Sur';copy.append(title,detail);button.append(icon,copy);
-    function choose(e){if(e){e.preventDefault();e.stopPropagation();}input.value=item.name||item.detail;input.dataset.locationName=item.name||item.detail||'';input.dataset.longitude=String(item.coords[0]);input.dataset.latitude=String(item.coords[1]);input.dispatchEvent(new Event('change',{bubbles:true}));box.innerHTML='';box.style.display='none';input.setAttribute('aria-expanded','false');if(status)status.textContent=kind==='pickup'?'Punto de recogida listo. Ahora elige tu destino.':'Destino seleccionado. Tu recorrido está listo para consultar disponibilidad.';}
-    button.addEventListener('click',choose);box.appendChild(button);
+    let optionSelected=false;
+    function choose(e){
+     if(optionSelected)return;
+     optionSelected=true;
+     if(e){if(e.cancelable)e.preventDefault();e.stopPropagation();}
+     input.value=item.name||item.detail;
+     input.dataset.locationName=item.name||item.detail||'';
+     input.dataset.longitude=String(item.coords[0]);
+     input.dataset.latitude=String(item.coords[1]);
+     input.dispatchEvent(new Event('change',{bubbles:true}));
+     box.innerHTML='';
+     box.style.display='none';
+     input.setAttribute('aria-expanded','false');
+     if(status)status.textContent=kind==='pickup'?'Punto de recogida listo. Ahora elige tu destino.':'Destino seleccionado. Tu recorrido está listo para consultar disponibilidad.';
+    }
+    // En iOS, seleccionar en touchstart evita que blur oculte la lista antes del click.
+    button.addEventListener('touchstart',choose,{passive:false});
+    button.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'||e.pointerType==='pen')choose(e);},{passive:false});
+    button.addEventListener('click',choose);
+    box.appendChild(button);
    });
    box.style.display=items.length?'block':'none';input.setAttribute('aria-expanded',items.length?'true':'false');
   }
@@ -6237,7 +6255,8 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     },350);
    }
    input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-expanded','false');
-   input.addEventListener('focus',search);input.addEventListener('click',search);
+   // focus e input bastan; no repetir la búsqueda en click (Safari dispara ambos).
+   input.addEventListener('focus',search);
    input.addEventListener('keydown',function(e){const options=Array.from(box.querySelectorAll('button.qot-location-option'));if(e.key==='ArrowDown'&&options.length){e.preventDefault();options[0].focus();}else if(e.key==='Escape'){box.style.display='none';input.setAttribute('aria-expanded','false');}});
    box.addEventListener('keydown',function(e){const options=Array.from(box.querySelectorAll('button.qot-location-option'));const active=options.indexOf(document.activeElement);if(e.key==='ArrowDown'&&options.length){e.preventDefault();options[(active+1)%options.length].focus();}else if(e.key==='ArrowUp'&&options.length){e.preventDefault();if(active<=0)input.focus();else options[active-1].focus();}else if(e.key==='Escape'){e.preventDefault();box.style.display='none';input.setAttribute('aria-expanded','false');input.focus();}});
    input.addEventListener('input',function(){delete input.dataset.locationName;delete input.dataset.longitude;delete input.dataset.latitude;search();});
