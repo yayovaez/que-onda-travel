@@ -6316,7 +6316,12 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    // Renderizar el menú como capa fija del viewport para evitar que el grid,
    // overflow o las capas de otros campos lo recorten en Safari iOS.
    const placeMenu=function(){
-    if(!visible||!box.isConnected)return;
+    // El listener de scroll puede sobrevivir al render que lo creó.
+    // Nunca volver a abrir una caja que ya fue vaciada/cerrada.
+    if(!visible||!box.isConnected||box.children.length===0){
+     box.style.setProperty('display','none','important');
+     return;
+    }
     const rect=input.getBoundingClientRect();
     box.style.setProperty('position','fixed','important');
     const menuWidth=Math.min(rect.width,window.innerWidth-24);
