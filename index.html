@@ -6371,19 +6371,20 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     const rect=input.getBoundingClientRect();
     box.style.setProperty('position','fixed','important');
     const isMobile=window.matchMedia('(max-width: 620px)').matches;
-    const menuWidth=isMobile?Math.max(280,window.innerWidth-32):Math.min(rect.width,window.innerWidth-24);
+    const menuWidth=isMobile?Math.min(340,window.innerWidth-40):Math.min(rect.width,window.innerWidth-24);
     const safeWidth=Math.min(menuWidth,window.innerWidth-24);
-    const menuLeft=isMobile?Math.round((window.innerWidth-safeWidth)/2):Math.max(12,Math.min(rect.left,window.innerWidth-safeWidth-12));
+    const menuLeft=isMobile?Math.max(12,Math.min(rect.left,window.innerWidth-safeWidth-12)):Math.max(12,Math.min(rect.left,window.innerWidth-safeWidth-12));
     const below=Math.max(110,window.innerHeight-rect.bottom-20);
     const above=Math.max(110,rect.top-20);
-    const openAbove=below<150&&above>below;
-    const menuHeight=Math.min(Math.floor(window.innerHeight*0.48),Math.floor((openAbove?above:below)*0.94));
+    const openAbove=below<190&&above>below;
+    const availableSpace=Math.floor((openAbove?above:below)*0.94);
+    const menuHeight=isMobile?Math.min(270,Math.floor(window.innerHeight*0.34),availableSpace):Math.min(Math.floor(window.innerHeight*0.48),availableSpace);
     box.style.setProperty('left',menuLeft+'px','important');
     box.style.setProperty('top',openAbove?'auto':(rect.bottom+6)+'px','important');
     box.style.setProperty('bottom',openAbove?(window.innerHeight-rect.top+6)+'px':'auto','important');
     box.style.setProperty('right','auto','important');
     box.style.setProperty('width',menuWidth+'px','important');
-    box.style.setProperty('height',menuHeight+'px','important');
+    box.style.setProperty('height',isMobile?'auto':menuHeight+'px','important');
     box.style.setProperty('max-height',menuHeight+'px','important');
     box.style.setProperty('overflow-y','scroll','important');
     box.style.setProperty('overflow-x','hidden','important');
@@ -7882,5 +7883,82 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
  },true);
 })();
 </script>
+
+<style id="qot-whitexican-compact-suggestions">
+.qot-floating-suggestions{
+ box-sizing:border-box!important;
+ padding:7px!important;
+ border:1px solid rgba(202,174,130,.48)!important;
+ border-radius:18px!important;
+ background:linear-gradient(155deg,#fffefa 0%,#f7f7ef 100%)!important;
+ box-shadow:0 14px 34px rgba(20,65,57,.17),0 3px 10px rgba(201,164,91,.09)!important;
+ transform-origin:top center;
+ animation:qotSuggestionsIn .19s cubic-bezier(.2,.75,.25,1) both;
+}
+.qot-floating-suggestions .qot-suggestion-heading{
+ position:sticky!important;top:-7px!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;padding:9px 10px!important;margin:-7px -7px 5px!important;
+ border-bottom:1px solid #e9eadf!important;border-radius:17px 17px 0 0!important;
+ background:#f1f5ed!important;color:#16745f!important;
+ font-size:9px!important;letter-spacing:1.1px!important;
+}
+.qot-floating-suggestions .qot-suggestion-heading small{
+ color:#829087!important;font-size:10px!important;font-weight:700!important;
+}
+.qot-floating-suggestions .qot-location-option{
+ display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;
+ align-items:center!important;gap:9px!important;
+ min-height:52px!important;padding:8px 9px!important;
+ border:0!important;border-bottom:1px solid #edf0e8!important;
+ border-radius:11px!important;background:transparent!important;
+ transition:background .16s ease,transform .16s ease!important;
+}
+.qot-floating-suggestions .qot-location-option:active,
+.qot-floating-suggestions .qot-location-option:focus-visible{
+ background:#edf6ef!important;outline:0!important;
+}
+.qot-floating-suggestions .qot-option-icon{
+ width:34px!important;height:34px!important;flex-basis:34px!important;
+ border:1px solid #dce9dc!important;border-radius:11px!important;
+ background:#edf5ee!important;color:#16745f!important;font-size:16px!important;
+}
+.qot-floating-suggestions .qot-option-copy{
+ display:flex!important;flex-direction:column!important;gap:2px!important;
+ min-width:0!important;width:100%!important;
+}
+.qot-floating-suggestions .qot-option-title{
+ color:#174c43!important;font-size:12px!important;font-weight:800!important;
+ line-height:1.28!important;overflow-wrap:break-word!important;word-break:normal!important;
+}
+.qot-floating-suggestions .qot-option-detail{
+ margin-top:1px!important;color:#829087!important;font-size:10px!important;
+ line-height:1.3!important;overflow-wrap:break-word!important;word-break:normal!important;
+}
+@keyframes qotSuggestionsIn{
+ from{opacity:0;transform:translateY(5px) scale(.985)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:620px){
+ .qot-floating-suggestions{
+  width:min(340px,calc(100vw - 40px))!important;
+  max-width:calc(100vw - 40px)!important;
+  max-height:34vh!important;
+  border-radius:17px!important;
+ }
+ .qot-floating-suggestions .qot-location-option{
+  grid-template-columns:34px minmax(0,1fr)!important;
+  min-height:50px!important;padding:7px 8px!important;gap:9px!important;
+ }
+ .qot-floating-suggestions .qot-option-icon{
+  width:34px!important;height:34px!important;flex-basis:34px!important;
+ }
+ .qot-floating-suggestions .qot-option-title{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .qot-floating-suggestions{animation:none!important}
+ .qot-floating-suggestions .qot-location-option{transition:none!important}
+}
+</style>
 </body>
 </html>
