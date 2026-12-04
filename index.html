@@ -4594,38 +4594,11 @@ function positionMapboxSuggestions(container, kind) {
   }
 }
 function protectSuggestionListScrolling(container) {
+  // No interceptar clicks de las sugerencias: en Safari iOS el guard anterior
+  // podía confundir el desplazamiento de la lista con un gesto de selección.
+  // El scroll permanece nativo y cada botón gestiona su propio click.
   if (container.dataset.qotScrollGuard === 'ready') return;
   container.dataset.qotScrollGuard = 'ready';
-  // En móvil, un pequeño movimiento del dedo no debe cancelar el toque
-  // sobre una sugerencia. Solo bloqueamos el click si la lista realmente
-  // se desplazó durante el gesto.
-  let didScroll = false, suppressClickUntil = 0;
-  let gestureActive = false;
-  container.addEventListener('scroll', () => {
-    if (gestureActive) didScroll = true;
-  }, {passive:true});
-  const begin = () => {
-    gestureActive = true;
-    didScroll = false;
-  };
-  const end = () => {
-    gestureActive = false;
-    if (didScroll) suppressClickUntil = Date.now() + 250;
-  };
-  container.addEventListener('pointerdown', begin, {passive:true});
-  container.addEventListener('pointerup', end, {passive:true});
-  container.addEventListener('pointercancel', end, {passive:true});
-  container.addEventListener('touchstart', begin, {passive:true});
-  container.addEventListener('touchend', end, {passive:true});
-  container.addEventListener('touchcancel', end, {passive:true});
-  container.addEventListener('click', event => {
-    if (Date.now() <= suppressClickUntil) {
-      event.preventDefault();
-      event.stopPropagation();
-      if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
-      suppressClickUntil = 0;
-    }
-  }, true);
 }
 function renderMapboxSuggestions(container, kind, features) {
   protectSuggestionListScrolling(container);
@@ -4673,11 +4646,8 @@ function renderMapboxSuggestions(container, kind, features) {
           mapboxRouteStatus.textContent = 'No pudimos seleccionar ese lugar. Intenta tocarlo nuevamente.';
         }
       };
-      // Compatibilidad explícita con Safari/iOS (touch) y navegadores de escritorio.
-      option.addEventListener('touchstart', chooseThisPlace, {passive:false});
-      option.addEventListener('pointerdown', event => {
-        if (event.pointerType === 'touch' || event.pointerType === 'pen') chooseThisPlace(event);
-      }, {passive:false});
+      // Un solo evento de selección evita dobles disparos y cancelaciones
+      // de click en Safari/iOS; el botón conserva su comportamiento nativo.
       option.addEventListener('click', chooseThisPlace);
       list.appendChild(option);
     });
@@ -6303,8 +6273,8 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
      input.setAttribute('aria-expanded','false');
      if(status)status.textContent=kind==='pickup'?'Punto de recogida listo. Ahora elige tu destino.':'Destino seleccionado. Tu recorrido está listo para consultar disponibilidad.';
     }
-    button.addEventListener('touchstart',choose,{passive:false});
-    button.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'||e.pointerType==='pen')choose(e);},{passive:false});
+    // Selección mediante click nativo: Safari iOS y escritorio generan
+    // un único evento fiable para botones, sin competir touchstart/pointerdown.
     button.addEventListener('click',choose);
     box.appendChild(button);
    });
