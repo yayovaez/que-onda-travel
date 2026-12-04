@@ -6290,8 +6290,37 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     const dots=document.createElement('span');dots.className='qot-loading-dots';dots.setAttribute('aria-hidden','true');
     hint.append(dots,document.createTextNode('Buscando más lugares…'));box.appendChild(hint);
    }
-   box.style.display=(items.length||loading)?'block':'none';
-   input.setAttribute('aria-expanded',(items.length||loading)?'true':'false');
+   const visible=!!(items.length||loading);
+   // Renderizar el menú como capa fija del viewport para evitar que el grid,
+   // overflow o las capas de otros campos lo recorten en Safari iOS.
+   const placeMenu=function(){
+    if(!visible||!box.isConnected)return;
+    const rect=input.getBoundingClientRect();
+    box.style.setProperty('position','fixed','important');
+    box.style.setProperty('left',Math.max(8,rect.left)+'px','important');
+    box.style.setProperty('top',(rect.bottom+7)+'px','important');
+    box.style.setProperty('right','auto','important');
+    box.style.setProperty('bottom','auto','important');
+    box.style.setProperty('width',Math.min(rect.width,window.innerWidth-16)+'px','important');
+    box.style.setProperty('max-height','min(42vh,340px)','important');
+    box.style.setProperty('overflow-y','auto','important');
+    box.style.setProperty('z-index','2147483647','important');
+    box.style.setProperty('display','block','important');
+    box.style.setProperty('background','#fffefa','important');
+    box.style.setProperty('visibility','visible','important');
+    box.style.setProperty('opacity','1','important');
+   };
+   if(visible){
+    placeMenu();
+    if(!box.dataset.viewportPositioned){
+     box.dataset.viewportPositioned='true';
+     window.addEventListener('resize',placeMenu,{passive:true});
+     window.addEventListener('scroll',placeMenu,true);
+    }
+   }else{
+    box.style.setProperty('display','none','important');
+   }
+   input.setAttribute('aria-expanded',visible?'true':'false');
   }
   function attach(input,box,kind){
    let sequence=0;
