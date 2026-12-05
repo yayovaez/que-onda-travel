@@ -1257,6 +1257,352 @@ form{border-top-color:#e3d8c5!important}
 @media(prefers-reduced-motion:reduce){#reservationForm:not(.qot-success) input,#reservationForm:not(.qot-success) select,#reservationForm:not(.qot-success) textarea,#reservationForm:not(.qot-success) button{transition:none!important}}
 
 </style>
+
+<style id="qot-uber-reserve-experience">
+/* QUÉ ONDA TRAVEL · UBER RESERVE INSPIRED
+   Visual-only refinement: transparent choices, clear hierarchy, responsive rhythm.
+   Booking, availability, pricing, payment and language logic remain unchanged. */
+:root{
+ --qot-ink:#173f38;--qot-jade:#176f5c;--qot-jade-2:#16836b;
+ --qot-ivory:#fffdf8;--qot-paper:#f8f5ed;--qot-champagne:#c7a36a;
+ --qot-line:#e5ddce;--qot-muted:#718078;--qot-rose:#d92c7c;
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 4% 6%,rgba(199,163,106,.12),transparent 28rem),
+  radial-gradient(ellipse at 96% 24%,rgba(22,131,107,.08),transparent 30rem),
+  linear-gradient(180deg,#f4f2e9 0%,#faf8f1 34%,#f5f1e8 100%)!important;
+ color:var(--qot-ink)!important;
+}
+header{
+ min-height:0!important;padding:22px 18px 20px!important;
+ background:linear-gradient(112deg,#123f39 0%,#176f5c 58%,#16836b 100%)!important;
+ border-bottom:2px solid var(--qot-champagne)!important;
+ box-shadow:0 8px 25px rgba(18,63,57,.12)!important;
+}
+header:before{opacity:.10!important}
+header:after{border-color:rgba(255,253,248,.22)!important;box-shadow:0 0 0 22px rgba(255,253,248,.04),0 0 0 46px rgba(255,253,248,.025)!important}
+.brand{color:#fffdf8!important;font-size:clamp(34px,6vw,46px)!important;letter-spacing:-.8px!important;text-shadow:none!important}
+.brand small{color:#e8d7b3!important;font-size:10px!important;letter-spacing:6px!important}
+.header-note{margin-top:9px!important;color:#f5ead4!important;font-size:9px!important;letter-spacing:2px!important}
+.qot-language-control select{
+ min-height:39px!important;padding:8px 13px!important;border:1px solid #d8bd88!important;
+ border-radius:999px!important;background:#fffdf8!important;color:#174b40!important;
+ font:700 12px "DM Sans",sans-serif!important;box-shadow:0 4px 13px rgba(10,40,34,.12)!important;
+}
+main{width:min(1000px,calc(100% - 32px))!important;margin:22px auto 48px!important}
+.panel{
+ padding:clamp(22px,4.2vw,48px)!important;border:1px solid rgba(199,163,106,.54)!important;
+ border-radius:28px!important;
+ background:
+  radial-gradient(ellipse at 100% 0%,rgba(22,131,107,.055),transparent 23rem),
+  linear-gradient(145deg,#fffefa 0%,#fffdf8 58%,#f2f6ef 100%)!important;
+ box-shadow:0 22px 58px rgba(30,58,46,.085),inset 0 1px 0 #fff!important;
+}
+.panel:before{top:-145px!important;right:-145px!important;width:300px!important;height:300px!important;opacity:.72!important}
+.eyebrow{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ padding:8px 13px!important;border:1px solid #e4dac6!important;border-radius:999px!important;
+ background:#f8f5ed!important;color:#987d53!important;font-size:9px!important;
+ letter-spacing:2.3px!important;font-weight:850!important;
+}
+h1{margin:14px auto 12px!important;color:var(--qot-ink)!important;font-size:clamp(36px,5.3vw,52px)!important;line-height:1.04!important;letter-spacing:-1.1px!important}
+.intro{max-width:660px!important;margin:0 auto 20px!important;color:#687970!important;font-size:15px!important;line-height:1.65!important}
+.intro strong{color:var(--qot-jade)!important}
+.progress{
+ display:flex!important;align-items:center!important;max-width:590px!important;
+ margin:24px auto 28px!important;padding:12px 16px!important;gap:10px!important;
+ border:1px solid #e8e1d4!important;border-radius:999px!important;
+ background:rgba(255,255,255,.72)!important;
+}
+.progress-step{color:#8a958d!important;font-size:10px!important;font-weight:750!important;gap:8px!important}
+.progress-step .number{
+ width:30px!important;height:30px!important;border:1px solid #e2dacb!important;
+ background:#f2f0e8!important;color:#869188!important;font-size:12px!important;font-weight:850!important;
+}
+.progress-step.active{color:var(--qot-jade)!important}
+.progress-step.active .number{
+ color:white!important;background:linear-gradient(145deg,#176f5c,#16836b)!important;
+ border-color:transparent!important;box-shadow:0 0 0 4px rgba(22,131,107,.10),0 5px 13px rgba(22,111,92,.16)!important;
+}
+.progress-line{height:2px!important;max-width:48px!important;background:linear-gradient(90deg,#c7a36a,#dbe5d8)!important}
+.section-kicker{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;
+ margin:27px 0 12px!important;color:#9b8052!important;font-size:9px!important;
+ font-weight:850!important;letter-spacing:2.4px!important;
+}
+.section-kicker:before,.section-kicker:after{width:34px!important;height:1px!important;background:#c7a36a!important}
+.section-kicker:after{background:#16836b!important}
+.summary{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;margin:17px 0 28px!important;
+}
+.summary div{
+ min-width:0!important;min-height:76px!important;padding:14px 16px!important;
+ border:1px solid #e7e0d4!important;border-left:2px solid #d8cebb!important;
+ border-radius:15px!important;background:#fffefa!important;
+ box-shadow:0 5px 16px rgba(31,62,53,.035)!important;
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+.summary div:first-child{border-left:3px solid #176f5c!important}
+.summary div:nth-child(2){border-left:3px solid #c7a36a!important}
+.summary div:nth-child(3){border-left:3px solid #16836b!important}
+.summary div:nth-child(4){border-left:3px solid #92b9a5!important}
+.summary div:nth-child(5){border-left:3px solid #58a9aa!important}
+.summary div:nth-child(6){border-left:3px solid #d9a1b3!important}
+.summary span{color:#8a958d!important;font-size:9px!important;font-weight:850!important;letter-spacing:1.45px!important}
+.summary strong{display:block!important;color:#29483e!important;font-size:13px!important;font-weight:750!important;line-height:1.45!important;overflow-wrap:anywhere!important}
+#routeDistance{color:var(--qot-jade)!important}
+h2{margin:7px 0 17px!important;color:var(--qot-ink)!important;font-size:clamp(27px,4vw,36px)!important;line-height:1.12!important;letter-spacing:-.5px!important}
+#vehicleGrid{
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;
+ align-items:stretch!important;gap:16px!important;margin:19px 0 28px!important;
+}
+#vehicleGrid .vehicle{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;min-width:0!important;
+ display:flex!important;flex-direction:column!important;gap:10px!important;
+ padding:13px!important;border:1px solid #e5ddcf!important;border-radius:20px!important;
+ background:linear-gradient(155deg,#fffefa 0%,#fff 70%,#f3f7f1 100%)!important;
+ box-shadow:0 8px 24px rgba(30,58,46,.06)!important;
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease!important;
+}
+#vehicleGrid .vehicle:after{
+ content:""!important;position:absolute!important;z-index:-1!important;right:-44px!important;bottom:-66px!important;
+ width:150px!important;height:150px!important;border:1px solid rgba(22,131,107,.08)!important;
+ border-radius:50%!important;pointer-events:none!important;
+}
+#vehicleGrid .vehicle img,#vehicleGrid .vehicle .vehicle-placeholder{
+ display:block!important;width:100%!important;height:clamp(165px,19vw,205px)!important;
+ object-fit:cover!important;border-radius:15px!important;background:#eceee6!important;
+ box-shadow:0 5px 15px rgba(31,62,53,.07)!important;
+}
+#vehicleGrid .vehicle h3{
+ margin:5px 2px 0!important;color:var(--qot-ink)!important;
+ font:600 23px/1.16 "Playfair Display",Georgia,serif!important;letter-spacing:-.35px!important;
+}
+#vehicleGrid .vehicle .rate{margin:0 2px!important;color:#7d887f!important;font-size:11px!important;font-weight:650!important;letter-spacing:.1px!important}
+#vehicleGrid .vehicle .price,#vehicleGrid .vehicle .qot-price-now{
+ display:block!important;margin:4px 2px 0!important;color:#176f5c!important;
+ font:800 clamp(27px,3vw,32px)/1.1 "DM Sans",sans-serif!important;letter-spacing:-1px!important;
+}
+#vehicleGrid .vehicle .qot-price-before{font-size:12px!important;color:#9a9f96!important}
+#vehicleGrid .vehicle .qot-price-discount{
+ display:inline-flex!important;align-items:center!important;width:fit-content!important;
+ margin:7px 2px 0!important;padding:6px 10px!important;border-radius:999px!important;
+ background:#edf5ed!important;color:#176f5c!important;font-size:10px!important;font-weight:850!important;
+}
+#vehicleGrid .vehicle p{margin:0 2px 3px!important;color:#738178!important;font-size:11px!important;line-height:1.55!important;min-height:0!important}
+#vehicleGrid .vehicle button{
+ width:100%!important;min-height:52px!important;margin-top:auto!important;
+ border:1px solid rgba(199,163,106,.32)!important;border-radius:999px!important;
+ background:linear-gradient(105deg,#176f5c,#16836b)!important;color:#fffdf8!important;
+ box-shadow:0 8px 20px rgba(22,111,92,.17)!important;
+ font-size:13px!important;font-weight:850!important;letter-spacing:.25px!important;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+#vehicleGrid .vehicle button:hover{transform:translateY(-2px)!important;filter:brightness(1.04)!important;box-shadow:0 12px 24px rgba(22,111,92,.22)!important}
+#vehicleGrid .vehicle button:active{transform:scale(.985)!important}
+#vehicleGrid .vehicle[data-vehicle="Tiguan"]:before{
+ top:12px!important;left:12px!important;padding:7px 11px!important;
+ border:1px solid rgba(255,255,255,.72)!important;border-radius:999px!important;
+ background:rgba(18,63,57,.91)!important;color:#fffdf8!important;
+ font-size:9px!important;letter-spacing:1.05px!important;box-shadow:0 5px 14px rgba(0,0,0,.13)!important;
+}
+#vehicleGrid .vehicle[data-vehicle="Tiguan"] img{height:clamp(165px,19vw,205px)!important}
+#vehicleGrid .vehicle[data-vehicle="Tiguan"] .price,
+#vehicleGrid .vehicle[data-vehicle="Tiguan"] .qot-price-now{color:#176f5c!important}
+#vehicleGrid .vehicle.selected{
+ padding:12px!important;border:2px solid #16836b!important;
+ background:linear-gradient(145deg,#fffefa 0%,#f7fbf5 65%,#eaf5ed 100%)!important;
+ box-shadow:0 14px 34px rgba(22,131,107,.15),0 0 0 4px rgba(22,131,107,.07)!important;
+ transform:translateY(-3px)!important;
+ animation:qotVehicleSelect .42s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#vehicleGrid .vehicle.selected:after{
+ content:"✓"!important;z-index:3!important;top:13px!important;right:13px!important;left:auto!important;bottom:auto!important;
+ display:grid!important;place-items:center!important;width:31px!important;height:31px!important;
+ border:1px solid rgba(255,255,255,.8)!important;border-radius:50%!important;
+ background:#176f5c!important;color:#fff!important;font:800 16px/1 "DM Sans",sans-serif!important;
+ box-shadow:0 5px 14px rgba(12,55,45,.22)!important;
+}
+#vehicleGrid .vehicle.selected button{
+ background:linear-gradient(105deg,#123f39,#176f5c)!important;
+ box-shadow:0 9px 20px rgba(18,63,57,.20)!important;
+}
+@keyframes qotVehicleSelect{0%{transform:translateY(0) scale(.99)}65%{transform:translateY(-4px) scale(1.008)}100%{transform:translateY(-3px) scale(1)}}
+.qot-no-availability{
+ padding:21px!important;border:1px solid #e3d8c5!important;border-left:3px solid #c7a36a!important;
+ border-radius:18px!important;background:linear-gradient(140deg,#fffefa,#f2f6ef)!important;
+ box-shadow:0 8px 22px rgba(30,58,46,.05)!important;
+}
+.qot-no-availability strong{color:#173f38!important;font:600 21px "Playfair Display",Georgia,serif!important}
+.qot-no-availability p{color:#718078!important;font-size:12px!important;line-height:1.65!important}
+#reservationForm:not(.qot-success){
+ position:relative!important;margin:27px 0 7px!important;
+ padding:clamp(21px,3.5vw,34px)!important;
+ border:1px solid #e3d8c5!important;border-radius:23px!important;border-top:1px solid #e3d8c5!important;
+ background:linear-gradient(145deg,#fffefa 0%,#fffdf8 67%,#f1f6ef 100%)!important;
+ box-shadow:0 14px 36px rgba(30,58,46,.055)!important;scroll-margin-top:16px!important;
+}
+#reservationForm:not(.qot-success) .section-kicker{margin:0 0 10px!important}
+#reservationForm:not(.qot-success) h2{margin:0 0 9px!important;font-size:clamp(29px,4.5vw,39px)!important}
+#reservationForm:not(.qot-success) .intro{margin:0 auto 22px!important;font-size:14px!important;line-height:1.6!important}
+#reservationForm:not(.qot-success) .field-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px!important;margin-top:18px!important}
+#reservationForm:not(.qot-success) .field-grid>div{min-width:0!important}
+#reservationForm:not(.qot-success) label{display:block!important;margin:0 0 7px!important;color:#536d61!important;font-size:11px!important;font-weight:800!important;letter-spacing:.35px!important}
+#reservationForm:not(.qot-success) input:not([type="radio"]),
+#reservationForm:not(.qot-success) select,
+#reservationForm:not(.qot-success) textarea{
+ width:100%!important;min-height:52px!important;padding:13px 15px!important;
+ border:1px solid #ded8ca!important;border-radius:13px!important;
+ background:#fffefa!important;color:#21483d!important;
+ font:500 15px "DM Sans",sans-serif!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important;
+ transition:border-color .2s,box-shadow .2s,background .2s!important;
+}
+#reservationForm:not(.qot-success) input:not([type="radio"]):focus,
+#reservationForm:not(.qot-success) select:focus,
+#reservationForm:not(.qot-success) textarea:focus{
+ outline:0!important;border-color:#16836b!important;background:#fff!important;
+ box-shadow:0 0 0 4px rgba(22,131,107,.10)!important;
+}
+#reservationForm:not(.qot-success) input[type="radio"]{width:18px!important;height:18px!important;min-height:18px!important;padding:0!important;accent-color:#176f5c!important;flex:0 0 18px!important}
+.airport-terminal-fields{gap:12px!important;margin:0 0 17px!important}
+.airport-terminal-field{
+ padding:16px!important;border:1px solid #d8e3d8!important;border-radius:17px!important;
+ background:linear-gradient(145deg,#f2f7f0,#fffefa)!important;
+}
+.airport-terminal-field label{color:#176f5c!important}
+.airport-terminal-field select{min-height:50px!important}
+.airport-terminal-help{color:#718078!important;font-size:11px!important}
+#reservationForm:not(.qot-success) .payment-choice{
+ margin:23px 0 9px!important;padding:16px!important;
+ border:1px solid #e4ddce!important;border-radius:19px!important;
+ background:#fffefa!important;box-shadow:0 7px 20px rgba(30,58,46,.035)!important;
+}
+#reservationForm:not(.qot-success) .payment-choice legend{
+ padding:0 8px!important;color:#173f38!important;
+ font:600 20px "Playfair Display",Georgia,serif!important;
+}
+#reservationForm:not(.qot-success) .payment-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+#reservationForm:not(.qot-success) .payment-option{
+ position:relative!important;display:flex!important;align-items:flex-start!important;gap:10px!important;
+ min-width:0!important;min-height:102px!important;padding:15px!important;
+ border:1px solid #e5ded2!important;border-radius:16px!important;background:#fffefa!important;
+ box-shadow:0 4px 13px rgba(30,58,46,.025)!important;
+ transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease!important;
+}
+#reservationForm:not(.qot-success) .payment-option:hover{transform:translateY(-2px)!important;border-color:#c9d9cc!important;box-shadow:0 9px 20px rgba(30,58,46,.06)!important}
+#reservationForm:not(.qot-success) .payment-option:has(input:checked){
+ padding:14px!important;border:1.5px solid #16836b!important;
+ background:linear-gradient(145deg,#eef7f0,#fffefa)!important;
+ box-shadow:0 9px 20px rgba(22,131,107,.095)!important;
+}
+#reservationForm:not(.qot-success) .payment-option:has(input:checked):after{
+ content:"✓"!important;position:absolute!important;top:10px!important;right:11px!important;
+ display:grid!important;place-items:center!important;width:20px!important;height:20px!important;
+ border-radius:50%!important;background:#176f5c!important;color:white!important;font-size:12px!important;font-weight:900!important;
+}
+#reservationForm:not(.qot-success) .payment-option strong{display:block!important;padding-right:17px!important;color:#21483d!important;font-size:13px!important;font-weight:850!important;line-height:1.35!important}
+#reservationForm:not(.qot-success) .payment-option small{display:block!important;margin-top:5px!important;color:#7a867e!important;font-size:11px!important;line-height:1.45!important}
+#reservationForm:not(.qot-success) .payment-help{margin:12px 2px 0!important;color:#7a867e!important;font-size:11px!important;line-height:1.5!important}
+#reservationForm:not(.qot-success) .consent{
+ margin:15px 0 17px!important;padding:13px 15px!important;
+ border:1px solid #e7dfd0!important;border-left:3px solid #c7a36a!important;border-radius:14px!important;
+ background:#f8f5ed!important;color:#6e7b72!important;font-size:12px!important;line-height:1.6!important;
+}
+#reservationForm:not(.qot-success) #sendReservation,
+#reservationForm:not(.qot-success) #continueMercadoPago{
+ width:100%!important;min-height:58px!important;margin-top:5px!important;padding:15px 20px!important;
+ border:1px solid rgba(199,163,106,.46)!important;border-radius:999px!important;
+ background:linear-gradient(105deg,#176f5c 0%,#16836b 58%,#23977a 100%)!important;
+ color:#fffdf8!important;font-size:15px!important;font-weight:850!important;letter-spacing:.15px!important;
+ box-shadow:0 12px 25px rgba(22,111,92,.20)!important;
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important;
+}
+#reservationForm:not(.qot-success) #sendReservation:hover,
+#reservationForm:not(.qot-success) #continueMercadoPago:hover{
+ transform:translateY(-2px)!important;filter:brightness(1.04)!important;
+ box-shadow:0 16px 30px rgba(22,111,92,.25)!important;
+}
+#reservationForm:not(.qot-success) button:disabled{opacity:.58!important;transform:none!important;box-shadow:none!important}
+#formStatus{min-height:22px!important;color:#176f5c!important;font-size:12px!important;font-weight:700!important}
+.trust-row{
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ flex-wrap:wrap!important;gap:9px!important;margin:22px auto 0!important;
+}
+.trust-row span{
+ display:inline-flex!important;align-items:center!important;gap:7px!important;
+ padding:9px 12px!important;border:1px solid #e5ddcf!important;border-radius:999px!important;
+ background:rgba(255,255,255,.68)!important;color:#557066!important;
+ box-shadow:none!important;font-size:11px!important;font-weight:750!important;
+}
+.trust-row b{display:none!important}
+.trust-row span:before{content:"✓"!important;display:grid!important;place-items:center!important;width:17px!important;height:17px!important;flex:0 0 17px!important;border-radius:50%!important;background:#e7f2e9!important;color:#176f5c!important;font-size:10px!important;font-weight:900!important}
+.trust-row span:nth-child(2),.trust-row span:nth-child(3){color:#557066!important}
+.note{margin-top:17px!important;color:#7a867e!important;font-size:11px!important;font-weight:650!important;letter-spacing:.3px!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(22,131,107,.24)!important;outline-offset:3px!important}
+@media(max-width:620px){
+ header{min-height:0!important;padding:40px 14px 19px!important}
+ .brand{font-size:40px!important}
+ .header-note{font-size:8px!important;letter-spacing:1.5px!important}
+ .qot-language-control{top:8px!important;right:10px!important}
+ main{width:calc(100% - 20px)!important;margin:13px auto 28px!important}
+ .panel{padding:22px 15px 20px!important;border-radius:22px!important}
+ .eyebrow{font-size:8px!important;letter-spacing:1.8px!important;padding:7px 11px!important}
+ h1{font-size:clamp(32px,8.7vw,39px)!important;line-height:1.05!important;margin:13px auto 10px!important}
+ .intro{font-size:13px!important;line-height:1.58!important;margin-bottom:17px!important}
+ .progress{margin:18px auto 23px!important;padding:9px 8px!important;gap:5px!important}
+ .progress-step{gap:5px!important;font-size:9px!important}
+ .progress-step .number{width:25px!important;height:25px!important;font-size:10px!important}
+ .progress-line{max-width:22px!important}
+ .section-kicker{margin:20px 0 10px!important;font-size:8px!important;letter-spacing:2px!important}
+ .section-kicker:before,.section-kicker:after{width:24px!important}
+ .summary{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:14px 0 23px!important}
+ .summary div{grid-column:auto!important;min-height:70px!important;padding:11px 10px!important;border-radius:12px!important}
+ .summary div:first-child,.summary div:nth-child(2){grid-column:1/-1!important}
+ .summary span{font-size:8px!important;letter-spacing:1.1px!important;margin-bottom:5px!important}
+ .summary strong{font-size:12px!important;line-height:1.4!important}
+ h2{font-size:27px!important;margin:6px 0 14px!important}
+ #vehicleGrid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin:15px 0 23px!important}
+ #vehicleGrid .vehicle{padding:11px!important;border-radius:17px!important;gap:8px!important}
+ #vehicleGrid .vehicle img,#vehicleGrid .vehicle .vehicle-placeholder,#vehicleGrid .vehicle[data-vehicle="Tiguan"] img{height:178px!important;border-radius:13px!important}
+ #vehicleGrid .vehicle h3{font-size:22px!important;margin-top:4px!important}
+ #vehicleGrid .vehicle .price,#vehicleGrid .vehicle .qot-price-now{font-size:27px!important}
+ #vehicleGrid .vehicle p{font-size:10px!important}
+ #vehicleGrid .vehicle button{min-height:49px!important;font-size:12px!important}
+ #reservationForm:not(.qot-success){margin-top:18px!important;padding:20px 12px 17px!important;border-radius:18px!important}
+ #reservationForm:not(.qot-success) h2{font-size:30px!important}
+ #reservationForm:not(.qot-success) .intro{font-size:13px!important;margin-bottom:17px!important}
+ #reservationForm:not(.qot-success) .field-grid{grid-template-columns:1fr!important;gap:12px!important;margin-top:14px!important}
+ #reservationForm:not(.qot-success) input:not([type="radio"]),#reservationForm:not(.qot-success) select{min-height:49px!important;font-size:14px!important}
+ #reservationForm:not(.qot-success) .payment-choice{margin-top:18px!important;padding:13px 10px!important}
+ #reservationForm:not(.qot-success) .payment-choice legend{font-size:18px!important}
+ #reservationForm:not(.qot-success) .payment-options{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #reservationForm:not(.qot-success) .payment-option{min-height:112px!important;padding:11px 9px!important;gap:7px!important;border-radius:13px!important}
+ #reservationForm:not(.qot-success) .payment-option:has(input:checked){padding:10px 8px!important}
+ #reservationForm:not(.qot-success) .payment-option strong{font-size:11px!important;line-height:1.3!important}
+ #reservationForm:not(.qot-success) .payment-option small{font-size:10px!important;line-height:1.35!important}
+ #reservationForm:not(.qot-success) .payment-help{font-size:10px!important}
+ #reservationForm:not(.qot-success) .consent{font-size:11px!important;line-height:1.5!important;padding:11px 12px!important}
+ #reservationForm:not(.qot-success) #sendReservation,#reservationForm:not(.qot-success) #continueMercadoPago{min-height:54px!important;font-size:13px!important}
+ .trust-row{gap:7px!important;margin-top:18px!important}
+ .trust-row span{padding:8px 10px!important;font-size:10px!important}
+ .note{font-size:10px!important}
+}
+@media(max-width:370px){
+ .progress{gap:3px!important;padding:8px 5px!important}
+ .progress-step{font-size:8px!important}
+ .progress-line{max-width:15px!important}
+ #reservationForm:not(.qot-success) .payment-options{grid-template-columns:1fr!important}
+ #reservationForm:not(.qot-success) .payment-option{min-height:74px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #vehicleGrid .vehicle,#vehicleGrid .vehicle button,#reservationForm .payment-option,#reservationForm button{transition:none!important;animation:none!important}
+}
+</style>
+
 </head>
 <body>
 <header><div class="qot-language-control"><label for="qotLanguage">LANGUAGE</label><select id="qotLanguage" aria-label="Change language"><option value="en">English</option><option value="es">Español</option></select></div><div class="brand">Qué Onda<small>TRAVEL</small></div><div class="header-note">Private transportation · Los Cabos</div></header>
