@@ -6368,7 +6368,7 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    if(previewRouteLine){previewMap.removeLayer(previewRouteLine);previewRouteLine=null;}
    const a=previewPickupMarker.getLatLng(),b=previewDestinationMarker.getLatLng();
    const url='https://router.project-osrm.org/route/v1/driving/'+
-    encodeURIComponent(a.lng+','+a.lat+';'+b.lng+','+b.lat)+
+    a.lng+','+a.lat+';'+b.lng+','+b.lat+
     '?overview=full&geometries=geojson&steps=false';
    try{
     const response=await fetch(url,{headers:{'Accept':'application/json'}});
@@ -6378,6 +6378,7 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     const route=data&&data.code==='Ok'&&data.routes&&data.routes[0]&&data.routes[0].geometry;
     if(!route||!Array.isArray(route.coordinates)||route.coordinates.length<2)throw new Error('No road route found');
     const roadPoints=route.coordinates.map(function(pair){return [Number(pair[1]),Number(pair[0])];});
+    if(previewMapBox){const live=previewMapBox.querySelector('[data-qot-map-live]');if(live)live.textContent=mapLang()==='en'?'LOS CABOS · LIVE MAP':'LOS CABOS · MAPA EN VIVO';}
     // Trazo doble para que la ruta sea legible sobre cualquier tipo de mapa.
     const casing=L.polyline(roadPoints,{color:'#fffefa',weight:9,opacity:.94,lineCap:'round',lineJoin:'round'}).addTo(previewMap);
     const road=L.polyline(roadPoints,{color:'#168b72',weight:5,opacity:.98,lineCap:'round',lineJoin:'round',className:'qot-route-animated'}).addTo(previewMap);
