@@ -472,9 +472,9 @@ footer strong{color:#fffaf1!important}
 </header>
 <main>
   <section class="hero">
-    <div class="kicker" data-i18n="kicker">REAL TRAVELLERS · REAL EXPERIENCES</div>
-    <h1 data-i18n="headline">The <span>Qué Onda</span> Community</h1>
-    <p class="intro" data-i18n="intro">Moments, recommendations and memories shared by travellers who have discovered Los Cabos with us. Your experience can be here too!</p>
+    <div class="kicker" data-i18n="kicker">REAL TRIPS · REAL PEOPLE · LOS CABOS</div>
+    <h1 data-i18n="headline">Good times. <span>Qué Onda</span> memories.</h1>
+    <p class="intro" data-i18n="intro">The rides, the hidden gems, the unforgettable moments. See Los Cabos through the stories of travellers who came along with us.</p>
   </section>
   <div class="feed-heading">
     <h2 data-i18n="feedTitle">Community experiences</h2>
@@ -525,7 +525,7 @@ footer strong{color:#fffaf1!important}
   const translations = {
     en: {
       MENU:"MENU",Home:"Home",Experiences:"Experiences","Book now":"Book now",Reviews:"Reviews",Contact:"Contact",
-      kicker:"REAL TRAVELLERS · REAL EXPERIENCES",headline:"The <span>Qué Onda</span> Community",intro:"Moments, recommendations and memories shared by travellers who have discovered Los Cabos with us. Your experience can be here too!",
+      kicker:"REAL TRIPS · REAL PEOPLE · LOS CABOS",headline:"Good times. <span>Qué Onda</span> memories.",intro:"The rides, the hidden gems, the unforgettable moments. See Los Cabos through the stories of travellers who came along with us.",
       feedTitle:"Community experiences",feedSubtitle:"A social-style feed · Photos, videos and recommendations",emptyFeed:"There are no approved posts yet.<br>Be one of the first to share your experience!",
       shareTitle:"Share your moment",formIntro:"Upload a photo or video from your trip, rate our service and tell the community about your experience.",
       yourName:"Your name",rating:"Your rating",tellUs:"Tell us about your experience",mediaLabel:"Photo or video (optional)",
@@ -539,7 +539,7 @@ footer strong{color:#fffaf1!important}
     },
     es: {
       MENU:"MENÚ",Home:"Inicio",Experiences:"Experiencias","Book now":"Reservar",Reviews:"Opiniones",Contact:"Contacto",
-      kicker:"VIAJEROS REALES · EXPERIENCIAS REALES",headline:"La comunidad <span>Qué Onda</span>",intro:"Momentos, recomendaciones y recuerdos compartidos por quienes ya descubrieron Los Cabos con nosotros. ¡Tu experiencia también puede estar aquí!",
+      kicker:"VIAJES REALES · PERSONAS REALES · LOS CABOS",headline:"Buenos momentos. <span>Recuerdos Qué Onda.</span>",intro:"Los trayectos, los rincones favoritos y esos momentos que se quedan contigo. Descubre Los Cabos a través de las historias de quienes viajaron con nosotros.",
       feedTitle:"Experiencias de nuestra comunidad",feedSubtitle:"Un vistazo al estilo de un feed social · Fotos, videos y recomendaciones",emptyFeed:"Todavía no hay publicaciones aprobadas.<br>¡Sé de los primeros en compartir tu experiencia!",
       shareTitle:"Comparte tu momento",formIntro:"Sube una foto o video de tu viaje, califica nuestro servicio y cuéntale a la comunidad cómo fue tu experiencia.",
       yourName:"Tu nombre",rating:"Tu calificación",tellUs:"Cuéntanos tu experiencia",mediaLabel:"Foto o video (opcional)",
@@ -940,6 +940,56 @@ footer strong{color:#fffdf8!important}
 @media(prefers-reduced-motion:reduce){
  .post,.post-media,.post-video{transition:none!important}
  .post:hover,.post:hover .post-media,.post:hover .post-video{transform:none!important}
+}
+</style>
+
+
+<style id="qot-community-hero-vibrant">
+/* Hero refinement: bolder tropical contrast, still boutique and editorial */
+.hero{
+ background:
+  radial-gradient(ellipse at 88% 8%,rgba(22,134,109,.12),transparent 33%),
+  radial-gradient(ellipse at 8% 92%,rgba(217,44,124,.10),transparent 35%),
+  linear-gradient(135deg,#fffdf8 0%,#fff8ed 54%,#eff6ef 100%)!important;
+ border:1px solid #d9c39e!important;
+ box-shadow:0 20px 48px rgba(23,63,55,.09),inset 0 1px 0 #fff!important;
+}
+.hero .kicker{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:10px!important;padding:10px 16px!important;margin-bottom:14px!important;
+ border:1px solid rgba(217,44,124,.24)!important;border-radius:999px!important;
+ background:linear-gradient(100deg,#fff0f5,#fff8e9)!important;
+ color:#bd286e!important;font-size:clamp(10px,1.1vw,12px)!important;
+ font-weight:900!important;letter-spacing:2.5px!important;
+ box-shadow:0 6px 18px rgba(189,40,110,.08)!important;
+}
+.hero .kicker:before,.hero .kicker:after{
+ content:""!important;display:block!important;width:7px!important;height:7px!important;
+ border-radius:50%!important;background:#16866d!important;
+ box-shadow:0 0 0 4px rgba(22,134,109,.10)!important;
+}
+.hero h1{
+ max-width:900px!important;margin:14px auto 19px!important;
+ color:#103f36!important;
+ font:italic 700 clamp(42px,6.4vw,72px)/1.02 Georgia,"Times New Roman",serif!important;
+ letter-spacing:-2px!important;text-wrap:balance!important;
+}
+.hero h1 span{
+ display:inline-block!important;color:#c78f36!important;
+ text-shadow:0 3px 0 rgba(199,143,54,.08)!important;
+}
+.hero .intro{
+ max-width:730px!important;margin:0 auto!important;
+ color:#405e55!important;
+ font-size:clamp(17px,2vw,21px)!important;
+ font-weight:500!important;line-height:1.65!important;
+ text-wrap:balance!important;
+}
+@media(max-width:620px){
+ .hero .kicker{font-size:9px!important;letter-spacing:1.45px!important;padding:9px 11px!important;gap:7px!important}
+ .hero h1{font-size:clamp(38px,9.5vw,49px)!important;letter-spacing:-1.1px!important;line-height:1.06!important;margin:13px auto 16px!important}
+ .hero h1 span{display:inline!important}
+ .hero .intro{font-size:16px!important;line-height:1.62!important}
 }
 </style>
 
