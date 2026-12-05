@@ -7830,7 +7830,7 @@ window.qotCaboLocalDateTime = function (date) {
    const refresh=()=>{
     let display=placeholder;
     if(input.value){
-     if(kind==='date') display=new Date(input.value+'T12:00:00').toLocaleDateString(lang(),{day:'numeric',month:'short',year:'numeric'});
+     if(kind==='date') display=new Date(input.value+'T12:00:00').toLocaleDateString(lang(),{day:'numeric',month:'short',year:'numeric'}).replace(/,/g,'');
      else{
       const parts=input.value.split(':');
       let hour=Number(parts[0]||0),minute=parts[1]||'00';
@@ -9368,6 +9368,62 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
     padding:0 10px!important;gap:7px!important;
   }
   #qotSearch .qot-picker-trigger span{font-size:13px!important}
+}
+</style>
+
+
+<style id="qot-date-time-selector-clean-field">
+/* Solo los controles interiores: se conserva intacta la caja exterior. */
+#qotSearch .qot-picker-trigger,
+#qotSearch .qot-search-grid .qot-picker-trigger{
+  box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;min-width:0!important;height:48px!important;
+  min-height:48px!important;max-height:48px!important;
+  padding:0 13px!important;margin:0!important;
+  border:1px solid #d9e2d9!important;border-radius:11px!important;
+  background:#f5f7f1!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important;
+  color:#24483e!important;text-align:left!important;
+  font-family:'Manrope','Avenir Next',sans-serif!important;
+  font-size:13px!important;font-weight:700!important;
+  line-height:1.2!important;letter-spacing:0!important;
+  white-space:nowrap!important;overflow:hidden!important;
+  -webkit-appearance:none!important;appearance:none!important;
+}
+#qotSearch .qot-picker-trigger span{
+  display:block!important;flex:1 1 auto!important;
+  width:auto!important;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;
+  color:#24483e!important;font-size:13px!important;font-weight:750!important;
+  line-height:1.2!important;letter-spacing:0!important;
+  white-space:nowrap!important;overflow:visible!important;
+  text-overflow:clip!important;overflow-wrap:normal!important;
+}
+#qotSearch .qot-picker-trigger:after{
+  flex:0 0 7px!important;width:7px!important;height:7px!important;
+  margin:0 2px 3px 9px!important;
+  border-right:2px solid #176f5b!important;
+  border-bottom:2px solid #176f5b!important;
+  border-radius:0!important;background:none!important;box-shadow:none!important;
+  transform:rotate(45deg)!important;
+}
+#qotSearch .qot-picker-trigger:hover{
+  border-color:#c6ad7c!important;background:#fffefa!important;
+  box-shadow:0 3px 10px rgba(37,54,45,.05)!important;
+}
+#qotSearch .qot-picker-trigger:focus-visible{
+  outline:2px solid rgba(23,111,91,.16)!important;
+  outline-offset:2px!important;border-color:#176f5b!important;
+}
+#qotSearch .qot-picker-trigger:active{transform:scale(.995)!important}
+@media(max-width:620px){
+  #qotSearch .qot-picker-trigger,
+  #qotSearch .qot-search-grid .qot-picker-trigger{
+    height:45px!important;min-height:45px!important;max-height:45px!important;
+    padding:0 10px!important;border-radius:10px!important;
+  }
+  #qotSearch .qot-picker-trigger span{font-size:12.5px!important}
 }
 </style>
 
