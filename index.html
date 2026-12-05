@@ -4214,6 +4214,140 @@ footer{background:#102f29!important;color:#eee5d5!important;border-top:1px solid
 }
 </style>
 
+
+<style id="qot-unified-premium-controls">
+/* Unified boutique control language — ivory, jade, champagne, restrained rose */
+:root{
+ --qot-ivory:#fffefa;--qot-cream:#f7f3e9;--qot-jade:#176f5b;
+ --qot-jade-2:#16866d;--qot-jade-pale:#eaf3ed;--qot-champagne:#c8aa72;
+ --qot-ink:#25483f;--qot-muted:#77847b;--qot-border:#e5ddcf;
+ --qot-rose:#cf6b91;
+}
+#qotSearch,#qotSearch *{box-sizing:border-box}
+#qotSearch button,#qotSearch input,#qotSearch select,
+#reservar button,#reservar input,#reservar select,#reservar textarea{
+ font-family:'Manrope','Avenir Next',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
+}
+#qotSearch button:not(.qot-location-option),
+#reservar button,
+.qot-roundtrip-promo a,.qot-roundtrip-promo button,
+#qotResults button{
+ border-radius:999px!important;
+ font-weight:800!important;
+ transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease!important;
+}
+#qotSearch button:focus-visible,#reservar button:focus-visible,
+#qotSearch input:focus-visible,#qotSearch select:focus-visible,
+#reservar input:focus-visible,#reservar select:focus-visible,#reservar textarea:focus-visible{
+ outline:3px solid rgba(22,134,109,.18)!important;outline-offset:2px!important;
+}
+#qotSearch .qot-search-grid>.qot-search-field input[type="date"],
+#qotSearch .qot-search-grid>.qot-search-field input[type="time"]{
+ color-scheme:light!important;accent-color:var(--qot-jade)!important;
+ -webkit-appearance:none!important;appearance:none!important;
+ min-height:38px!important;height:38px!important;max-height:38px!important;
+ padding:5px 28px 5px 0!important;
+ border:0!important;border-radius:0!important;background-color:transparent!important;
+ color:var(--qot-ink)!important;font-size:14px!important;font-weight:750!important;
+ line-height:1.35!important;box-shadow:none!important;
+}
+#qotSearch input[type="date"]::-webkit-calendar-picker-indicator,
+#qotSearch input[type="time"]::-webkit-calendar-picker-indicator{
+ display:block!important;opacity:.78!important;cursor:pointer!important;
+ width:19px!important;height:19px!important;margin:0 0 0 5px!important;
+ filter:sepia(.22) saturate(.75) hue-rotate(95deg)!important;
+}
+#qotSearch input[type="date"]::-webkit-datetime-edit,
+#qotSearch input[type="time"]::-webkit-datetime-edit{
+ color:var(--qot-ink)!important;font-weight:750!important;padding:0!important;
+}
+#qotSearch input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+#qotSearch input[type="time"]::-webkit-datetime-edit-fields-wrapper{padding:0!important}
+#qotSearch select,#reservar select{
+ color-scheme:light!important;accent-color:var(--qot-jade)!important;
+ -webkit-appearance:none!important;appearance:none!important;
+ border:1px solid var(--qot-border)!important;border-radius:12px!important;
+ background-color:#fffefa!important;color:var(--qot-ink)!important;
+}
+#qotSearch .qot-search-grid>.qot-search-field select{
+ padding-right:27px!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23176f5b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat!important;background-position:right 2px center!important;background-size:15px!important;
+}
+#qotSearch .qot-search-button,
+#qotSearch .qot-search-button:hover,
+#qotSearch .qot-search-button:active{
+ border:1px solid #0e725e!important;
+ background:linear-gradient(110deg,#176f5b 0%,#16866d 58%,#207d69 100%)!important;
+ color:#fff!important;box-shadow:0 9px 22px rgba(16,111,89,.17)!important;
+}
+#qotSearch .qot-search-button:hover{filter:brightness(1.045)!important;transform:translateY(-1px)!important}
+#qotSearch .qot-search-button:active{transform:scale(.99)!important}
+#qotSearch .qot-search-button:disabled{background:#a9c2b6!important;border-color:#a9c2b6!important;box-shadow:none!important}
+#qotSearch .qot-suggestions,
+#qotSearch .qot-floating-suggestions{
+ border:1px solid #dce5d9!important;border-radius:17px!important;
+ background:#fffefa!important;box-shadow:0 16px 34px rgba(35,62,51,.13)!important;
+}
+#qotSearch .qot-suggestions button,
+#qotSearch .qot-floating-suggestions button{
+ border-radius:11px!important;color:var(--qot-ink)!important;
+}
+#qotSearch .qot-suggestions button:hover,
+#qotSearch .qot-floating-suggestions button:hover{background:#edf5ef!important}
+#qotSearch .qot-vehicle-card button,
+#qotSearch .qot-vehicle-card .vehicle-select,
+#qotResults button{
+ background:linear-gradient(110deg,#176f5b,#16866d)!important;
+ color:#fff!important;border:1px solid #0e725e!important;
+ box-shadow:0 7px 17px rgba(16,111,89,.15)!important;
+}
+#qotSearch .qot-vehicle-card button:hover,
+#qotResults button:hover{filter:brightness(1.05)!important;transform:translateY(-1px)!important}
+.qot-roundtrip-promo{
+ border:1px solid #e6d8c1!important;border-radius:22px!important;
+ background:linear-gradient(115deg,#fbf5ef 0%,#f4f0e5 55%,#edf5ef 100%)!important;
+ box-shadow:0 10px 26px rgba(37,54,45,.06)!important;
+}
+.qot-roundtrip-promo .qot-promo-discount{color:#c65c88!important;text-shadow:none!important}
+.qot-roundtrip-promo .qot-promo-copy strong{color:#25483f!important}
+.qot-roundtrip-promo .qot-promo-copy span{color:#718078!important}
+.qot-roundtrip-promo .qot-promo-tag{
+ border:1px solid #176f5b!important;background:#176f5b!important;color:#fff!important;
+ box-shadow:0 5px 12px rgba(16,111,89,.12)!important;
+}
+#reservar .field input,#reservar .field select,#reservar .field textarea{
+ border:1px solid #e3ddcf!important;border-radius:13px!important;
+ background:#fffefa!important;color:#25483f!important;
+ box-shadow:0 2px 8px rgba(37,54,45,.025)!important;
+}
+#reservar .field input:focus,#reservar .field select:focus,#reservar .field textarea:focus{
+ border-color:#8db8a5!important;box-shadow:0 0 0 3px rgba(22,134,109,.09)!important;
+}
+#reservar .field input[type="date"],#reservar .field input[type="time"]{
+ color-scheme:light!important;accent-color:#176f5b!important;
+}
+#reservar .field input[type="date"]::-webkit-calendar-picker-indicator,
+#reservar .field input[type="time"]::-webkit-calendar-picker-indicator{
+ opacity:.8!important;filter:sepia(.22) saturate(.75) hue-rotate(95deg)!important;
+}
+#reservar button[type="submit"],#reservar .submit-button,
+#reservar .payment-button{
+ border-radius:999px!important;background:linear-gradient(110deg,#176f5b,#16866d)!important;
+ color:#fff!important;border:1px solid #0e725e!important;
+ box-shadow:0 8px 18px rgba(16,111,89,.15)!important;
+}
+@media(max-width:620px){
+ #qotSearch .qot-search-grid>.qot-search-field input[type="date"],
+ #qotSearch .qot-search-grid>.qot-search-field input[type="time"]{font-size:13px!important;padding-right:21px!important}
+ #qotSearch input[type="date"]::-webkit-calendar-picker-indicator,
+ #qotSearch input[type="time"]::-webkit-calendar-picker-indicator{width:17px!important;height:17px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #qotSearch button,#reservar button,.qot-roundtrip-promo{transition:none!important;animation:none!important}
+}
+</style>
+
 </head>
 
 <body>
