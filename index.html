@@ -6685,7 +6685,7 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     const roadPoints=route.coordinates.map(function(pair){return [Number(pair[1]),Number(pair[0])];});
     if(previewMapBox){
      const live=previewMapBox.querySelector('[data-qot-map-live]');
-     if(live)live.textContent=mapLang()==='en'?'LOS CABOS · '+routeLabel:'LOS CABOS · '+(isAirport?'VÍA DE CUOTA':'TRANS PENINSULAR');
+     if(live)live.textContent=mapLang()==='en'?'LOS CABOS · '+(isAirport?'TOLL ROAD':'TRANS PENINSULAR'):'LOS CABOS · '+(isAirport?'VÍA DE CUOTA':'TRANS PENINSULAR');
     }
     // Línea de base y trazo jade animado, siguiendo la geometría de las calles.
     const casing=L.polyline(roadPoints,{color:'#fffefa',weight:10,opacity:.96,lineCap:'round',lineJoin:'round'}).addTo(previewMap);
