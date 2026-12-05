@@ -54,7 +54,20 @@ hr{border:0;border-top:1px solid var(--line)}
 a{color:var(--teal)}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){header{align-items:flex-start}.brand{font-size:21px}main{padding:0 13px;margin:20px auto}.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:14px}.stat strong{font-size:24px}.details{grid-template-columns:1fr}.card{padding:16px;border-radius:17px}.booking{padding:14px}.toolbar input,.toolbar select{max-width:none;width:100%}.toolbar{align-items:stretch}.toolbar button{flex:1}}
-</style></head>
+</style><style id="qot-unified-theme">
+
+/* Unified admin controls */
+body{background:radial-gradient(ellipse at 12% 0%,#fffefa 0,#f7f6f1 48%,#eff3ed 100%)!important}
+header{background:linear-gradient(112deg,#123f39,#176f5c 65%,#16836b)!important;border-bottom:2px solid #c7a36a!important}
+input,select{min-height:48px!important;border:1px solid #ded8ca!important;border-radius:13px!important;background:#fffdf8!important;color:#21483d!important;transition:border-color .2s,box-shadow .2s!important}
+input:focus,select:focus{outline:0!important;border-color:#16836b!important;box-shadow:0 0 0 4px rgba(22,131,107,.10)!important}
+button{border-radius:999px!important;background:linear-gradient(105deg,#176f5c,#16836b)!important;box-shadow:0 7px 17px rgba(22,111,92,.15)!important;transition:transform .2s,box-shadow .2s!important}
+button:hover{transform:translateY(-1px)!important;box-shadow:0 10px 21px rgba(22,111,92,.20)!important}
+button.secondary{background:#fffdf8!important;color:#176f5c!important;border:1px solid #cbded8!important;box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){input,select,button{transition:none!important}}
+
+</style>
+</head>
 <body>
 <header><div><div class="brand">QUÉ ONDA <span>TRAVEL</span></div><div class="sub">Panel de administración</div></div><button id="logout" class="secondary hidden">Cerrar sesión</button></header>
 <main>

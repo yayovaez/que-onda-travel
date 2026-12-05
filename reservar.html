@@ -1203,6 +1203,60 @@ form{border-top-color:#e3d8c5!important}
 }
 </style>
 
+<style id="qot-unified-theme">
+
+/* QOT unified form controls — preserve the existing booking flow and success screen */
+#reservationForm:not(.qot-success) input,
+#reservationForm:not(.qot-success) select,
+#reservationForm:not(.qot-success) textarea{
+ width:100%!important;min-height:52px!important;padding:14px 15px!important;
+ border:1px solid #ded8ca!important;border-radius:14px!important;
+ background:#fffdf8!important;color:#21483d!important;
+ font:500 15px Arial,sans-serif!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important;
+ transition:border-color .2s,box-shadow .2s,background .2s!important;
+}
+#reservationForm:not(.qot-success) textarea{min-height:104px!important;resize:vertical!important}
+#reservationForm:not(.qot-success) input::placeholder,
+#reservationForm:not(.qot-success) textarea::placeholder{color:#a3aaa3!important;opacity:1!important}
+#reservationForm:not(.qot-success) input:focus,
+#reservationForm:not(.qot-success) select:focus,
+#reservationForm:not(.qot-success) textarea:focus{
+ outline:0!important;border-color:#16836b!important;background:#fff!important;
+ box-shadow:0 0 0 4px rgba(22,131,107,.10)!important;
+}
+#reservationForm:not(.qot-success) input:disabled,
+#reservationForm:not(.qot-success) select:disabled,
+#reservationForm:not(.qot-success) textarea:disabled{background:#f3f1eb!important;color:#98a29a!important;cursor:not-allowed!important}
+#reservationForm:not(.qot-success) input[type=checkbox],
+#reservationForm:not(.qot-success) input[type=radio],
+#reservationForm:not(.qot-success) .payment-option input{
+ width:18px!important;min-height:18px!important;height:18px!important;padding:0!important;
+ border-radius:5px!important;accent-color:#16836b!important;box-shadow:none!important;
+}
+#reservationForm:not(.qot-success) label{color:#526f65!important;font-weight:750!important}
+#reservationForm:not(.qot-success) .field-grid{gap:16px!important}
+#reservationForm:not(.qot-success) .payment-choice{border-radius:18px!important;box-shadow:0 8px 22px rgba(23,63,55,.035)!important}
+#reservationForm:not(.qot-success) .payment-option{border-radius:15px!important;transition:border-color .2s,background .2s,box-shadow .2s!important}
+#reservationForm:not(.qot-success) .payment-option:hover{border-color:#b7d4c2!important;background:#fbfdf9!important}
+#reservationForm:not(.qot-success) .payment-option:has(input:checked){border:1px solid #16836b!important;background:linear-gradient(135deg,#f0f7f1,#fffdf8)!important}
+#reservationForm:not(.qot-success) #sendReservation,
+#reservationForm:not(.qot-success) #continueMercadoPago,
+#reservationForm:not(.qot-success) .submit{
+ min-height:56px!important;border-radius:999px!important;
+ background:linear-gradient(105deg,#176f5c,#16836b 58%,#23977a)!important;
+ border:1px solid #b7d4c2!important;color:#fffdf8!important;
+ box-shadow:0 11px 25px rgba(22,111,92,.18)!important;
+ transition:transform .2s,box-shadow .2s,filter .2s!important;
+}
+#reservationForm:not(.qot-success) #sendReservation:hover,
+#reservationForm:not(.qot-success) #continueMercadoPago:hover,
+#reservationForm:not(.qot-success) .submit:hover{transform:translateY(-2px)!important;filter:brightness(1.03)!important;box-shadow:0 15px 30px rgba(22,111,92,.23)!important}
+#reservationForm:not(.qot-success) button:disabled{opacity:.55!important;transform:none!important;box-shadow:none!important}
+@media(max-width:560px){#reservationForm:not(.qot-success) input,#reservationForm:not(.qot-success) select,#reservationForm:not(.qot-success) textarea{min-height:50px!important;border-radius:13px!important}}
+@media(prefers-reduced-motion:reduce){#reservationForm:not(.qot-success) input,#reservationForm:not(.qot-success) select,#reservationForm:not(.qot-success) textarea,#reservationForm:not(.qot-success) button{transition:none!important}}
+
+</style>
 </head>
 <body>
 <header><div class="qot-language-control"><label for="qotLanguage">LANGUAGE</label><select id="qotLanguage" aria-label="Change language"><option value="en">English</option><option value="es">Español</option></select></div><div class="brand">Qué Onda<small>TRAVEL</small></div><div class="header-note">Private transportation · Los Cabos</div></header>
