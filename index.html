@@ -9652,6 +9652,65 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
 }
 </style>
 
+
+<style id="qot-homepage-hero-mobile-contrast">
+/* HOME ONLY · restore contrast lost between the light hero panel and white typography */
+#inicio.hero{
+  width:min(calc(100% - 32px),1080px)!important;
+  min-height:620px!important;
+  margin:26px auto 18px!important;
+  padding:clamp(38px,6vw,72px)!important;
+  display:flex!important;
+  align-items:center!important;
+  border:1px solid rgba(215,190,145,.62)!important;
+  border-radius:28px!important;
+  overflow:hidden!important;
+  background:
+    linear-gradient(100deg,rgba(5,39,37,.94) 0%,rgba(7,55,53,.84) 55%,rgba(7,48,47,.52) 100%),
+    url("https://images.pexels.com/photos/11128188/pexels-photo-11128188.jpeg?auto=compress&cs=tinysrgb&w=1600") center 48%/cover no-repeat!important;
+  color:#fffaf0!important;
+  box-shadow:0 18px 42px rgba(19,45,38,.13)!important;
+}
+#inicio.hero:before{background:none!important;opacity:0!important}
+#inicio.hero .hero-copy{
+  width:100%!important;max-width:720px!important;margin:0!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#fffaf0!important;
+}
+#inicio.hero .hero-copy h1{
+  color:#fffaf0!important;text-shadow:0 4px 22px rgba(0,0,0,.28)!important;
+}
+#inicio.hero .hero-copy h1 span{color:#e7c98f!important}
+#inicio.hero .hero-copy .hero-lead{
+  color:#fffaf0!important;font-weight:750!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.28)!important;
+}
+#inicio.hero .hero-copy>p:not(.hero-lead){
+  color:#f5f0e6!important;text-shadow:0 2px 10px rgba(0,0,0,.3)!important;
+}
+#inicio.hero .hero-features span{
+  color:#174f43!important;background:#fffefa!important;
+  border:1px solid rgba(231,201,143,.82)!important;
+  text-shadow:none!important;box-shadow:0 6px 17px rgba(0,20,18,.18)!important;
+}
+header .brand-logo{color:#fffaf0!important;text-shadow:0 2px 12px rgba(0,0,0,.22)!important}
+header .brand-logo span{color:#e7c98f!important}
+@media(max-width:760px){
+  #inicio.hero{
+    width:calc(100% - 30px)!important;min-height:0!important;
+    margin:20px auto 18px!important;padding:42px 24px 34px!important;
+    border-radius:24px!important;background-position:center!important;
+  }
+  #inicio.hero .hero-copy{max-width:100%!important}
+  #inicio.hero .hero-copy h1{font-size:clamp(48px,13vw,68px)!important;line-height:.98!important}
+  #inicio.hero .hero-copy .hero-lead{font-size:clamp(18px,4.8vw,22px)!important;line-height:1.45!important}
+  #inicio.hero .hero-copy>p:not(.hero-lead){font-size:15px!important;line-height:1.65!important}
+  #inicio.hero .hero-features{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+  #inicio.hero .hero-features span{width:100%!important;text-align:center!important;padding:12px 14px!important;font-size:12px!important}
+}
+</style>
+
 </body>
 </html>
 
