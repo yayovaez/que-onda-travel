@@ -9693,3 +9693,31 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
   }
 }
 </style>
+
+
+<style id="qot-date-time-text-overflow-fix">
+/* Fix: keep full trigger width so date/time labels never collapse */
+#qotSearch .qot-search-grid>.qot-date-field .qot-picker-trigger,
+#qotSearch .qot-search-grid>.qot-time-field .qot-picker-trigger{
+  flex:0 1 auto!important;
+  width:100%!important;
+  max-width:340px!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#qotSearch .qot-search-grid>.qot-date-field .qot-picker-trigger span,
+#qotSearch .qot-search-grid>.qot-time-field .qot-picker-trigger span{
+  flex:1 1 0!important;
+  min-width:0!important;
+  max-width:none!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  white-space:nowrap!important;
+}
+@media(max-width:620px){
+  #qotSearch .qot-search-grid>.qot-date-field .qot-picker-trigger,
+  #qotSearch .qot-search-grid>.qot-time-field .qot-picker-trigger{
+    max-width:none!important;
+  }
+}
+</style>
