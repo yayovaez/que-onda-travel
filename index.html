@@ -9196,5 +9196,65 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
 }
 </style>
 
+
+<style id="qot-experiences-text-layout-fix">
+/* EXPERIENCIAS · corregir recorte del título y descripción sobre las fotografías */
+.experiences .experience{
+  position:relative!important;display:block!important;
+  height:340px!important;min-height:340px!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+}
+.experiences .experience .experience-photo{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  min-height:0!important;box-sizing:border-box!important;
+  overflow:hidden!important;background-size:cover!important;
+  background-position:center center!important;
+}
+.experiences .experience-photo:after{
+  content:""!important;position:absolute!important;inset:35% 0 0!important;
+  z-index:1!important;pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(8,32,29,0) 0%,rgba(8,32,29,.24) 38%,rgba(8,32,29,.91) 100%)!important;
+}
+.experiences .experience-photo>div{
+  position:absolute!important;z-index:2!important;
+  left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:flex-end!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+  box-sizing:border-box!important;padding:24px 23px 25px!important;
+  gap:7px!important;overflow:visible!important;background:transparent!important;
+}
+.experiences .experience-photo h3{
+  display:block!important;position:relative!important;
+  width:100%!important;max-width:100%!important;height:auto!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  color:#fffefa!important;font:700 clamp(22px,2.5vw,29px)/1.15 Georgia,serif!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+  text-shadow:0 2px 9px rgba(0,0,0,.4)!important;
+}
+.experiences .experience-photo p{
+  display:block!important;width:100%!important;max-width:520px!important;
+  height:auto!important;margin:0!important;padding:0!important;
+  color:#fffefa!important;font-size:13px!important;line-height:1.5!important;
+  white-space:normal!important;overflow:visible!important;
+  text-shadow:0 1px 6px rgba(0,0,0,.4)!important;
+}
+.experiences .experience-photo .photo-credit{
+  display:block!important;margin:2px 0 0!important;
+  color:#f0dfc1!important;font-size:10px!important;line-height:1.4!important;
+}
+@media(max-width:700px){
+  .experiences .experience{height:285px!important;min-height:285px!important}
+  .experiences .experience-photo>div{padding:20px 18px 21px!important;gap:6px!important}
+  .experiences .experience-photo h3{font-size:24px!important;line-height:1.16!important}
+  .experiences .experience-photo p{font-size:12px!important;line-height:1.45!important}
+}
+@media(max-width:380px){
+  .experiences .experience{height:270px!important;min-height:270px!important}
+  .experiences .experience-photo>div{padding:17px 15px 18px!important}
+}
+</style>
+
 </body>
 </html>
