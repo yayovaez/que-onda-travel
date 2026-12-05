@@ -68,5 +68,4 @@ const selector=document.getElementById('language');
 function setLanguage(lang){document.documentElement.lang=lang;document.querySelectorAll('[data-es][data-en]').forEach(el=>el.textContent=el.dataset[lang]);document.title=lang==='en'?'Qué Onda Picks | Qué Onda Travel':'La selección Qué Onda | Qué Onda Travel';try{localStorage.setItem('qot-language',lang)}catch(e){}}
 let lang='es';try{lang=localStorage.getItem('qot-language')||'es'}catch(e){}if(!['es','en'].includes(lang))lang='es';selector.value=lang;setLanguage(lang);selector.addEventListener('change',()=>setLanguage(selector.value));
 </script>
-
 </body></html>
