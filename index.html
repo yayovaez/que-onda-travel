@@ -10236,3 +10236,62 @@ body .services .service:hover{transform:translateY(-3px)!important;box-shadow:0 
 @media(prefers-reduced-motion:reduce){body .services .service{transition:none!important}}
 </style>
 
+
+
+<style id="qot-services-larger-icons">
+/* Service cards: larger, clearer icons with a refined glass medallion */
+body .services .service{
+  gap:15px!important;
+}
+body .services .service .service-icon{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 68px!important;
+  width:68px!important;
+  height:68px!important;
+  margin:0 0 2px!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  border-radius:20px!important;
+  background:rgba(250,248,239,.91)!important;
+  color:#176b55!important;
+  box-shadow:0 8px 22px rgba(10,35,28,.18)!important;
+  backdrop-filter:blur(8px)!important;
+  position:relative!important;
+  z-index:1!important;
+}
+body .services .service .service-icon svg{
+  display:block!important;
+  width:42px!important;
+  height:42px!important;
+  max-width:none!important;
+  max-height:none!important;
+  stroke:#176b55!important;
+  stroke-width:2.4!important;
+  fill:none!important;
+}
+@media(max-width:760px){
+  body .services .service{gap:12px!important}
+  body .services .service .service-icon{
+    flex-basis:58px!important;
+    width:58px!important;
+    height:58px!important;
+    border-radius:17px!important;
+  }
+  body .services .service .service-icon svg{
+    width:36px!important;
+    height:36px!important;
+  }
+}
+@media(max-width:390px){
+  body .services .service .service-icon{
+    flex-basis:52px!important;
+    width:52px!important;
+    height:52px!important;
+    border-radius:15px!important;
+  }
+  body .services .service .service-icon svg{
+    width:32px!important;
+    height:32px!important;
+  }
+}
+</style>
