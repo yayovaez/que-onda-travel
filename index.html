@@ -9427,5 +9427,161 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
 }
 </style>
 
+
+<style id="qot-luxury-time-modal">
+/* PICKUP TIME MODAL · boutique luxury / marfil, jade y champagne */
+.qot-picker-backdrop{
+  padding:clamp(14px,4vw,24px)!important;
+  background:rgba(11,35,32,.56)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(.82)!important;
+  backdrop-filter:blur(12px) saturate(.82)!important;
+}
+.qot-picker-panel{
+  position:relative!important;
+  isolation:isolate!important;
+  width:min(100%,520px)!important;
+  max-width:520px!important;
+  max-height:min(88dvh,720px)!important;
+  overflow:auto!important;
+  padding:clamp(22px,5vw,34px)!important;
+  border:1px solid rgba(198,170,114,.58)!important;
+  border-radius:28px!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(198,170,114,.13),transparent 33%),
+    linear-gradient(145deg,#fffefa 0%,#faf8f1 58%,#f0f5ef 100%)!important;
+  box-shadow:0 30px 90px rgba(7,35,31,.30),inset 0 1px 0 #fff!important;
+  color:#21483e!important;
+  font-family:'Manrope','Avenir Next',Avenir,sans-serif!important;
+}
+.qot-picker-panel:before{
+  content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:3px;
+  border-radius:28px 28px 0 0;
+  background:linear-gradient(90deg,#b9985d,#e5d3a8 48%,#b9985d);
+}
+.qot-picker-topline{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:14px!important;margin:0 0 27px!important;
+}
+.qot-picker-eyebrow{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  color:#a18450!important;font-size:10px!important;font-weight:900!important;
+  letter-spacing:.19em!important;text-transform:uppercase!important;
+}
+.qot-picker-eyebrow:before{
+  content:"✳";display:inline-grid;place-items:center;width:25px;height:25px;
+  border:1px solid #dfcfad;border-radius:50%;color:#a18450;font-size:13px;
+}
+.qot-picker-close{
+  display:grid!important;place-items:center!important;flex:0 0 40px!important;
+  width:40px!important;height:40px!important;padding:0!important;
+  border:1px solid #e6dece!important;border-radius:50%!important;
+  background:rgba(255,255,255,.8)!important;color:#47665b!important;
+  font:400 22px/1 Arial,sans-serif!important;
+  transition:background .2s,border-color .2s,transform .2s!important;
+}
+.qot-picker-close:hover{background:#f2f5ef!important;border-color:#c7b487!important;transform:rotate(90deg)}
+.qot-picker-title{
+  margin:0 0 7px!important;color:#173f36!important;
+  font:italic 700 clamp(30px,7vw,42px)/1.04 Georgia,'Times New Roman',serif!important;
+  letter-spacing:-.045em!important;
+}
+.qot-picker-subtitle{
+  margin:0 0 25px!important;color:#7a8980!important;
+  font-size:14px!important;font-weight:500!important;line-height:1.55!important;
+}
+.qot-time-selects{
+  display:grid!important;grid-template-columns:1fr 1fr .88fr!important;
+  gap:12px!important;margin:25px 0 20px!important;
+}
+.qot-time-unit{min-width:0!important}
+.qot-time-unit label{
+  display:block!important;margin:0 0 9px!important;
+  color:#7b887e!important;font-size:10px!important;font-weight:900!important;
+  letter-spacing:.14em!important;text-transform:uppercase!important;
+}
+.qot-time-choice{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:8px!important;width:100%!important;height:66px!important;
+  padding:0 15px!important;border:1px solid #e0e5dc!important;
+  border-radius:15px!important;background:#fffefa!important;
+  color:#23483e!important;font:750 clamp(19px,4.5vw,24px)/1 'Manrope','Avenir Next',sans-serif!important;
+  box-shadow:0 4px 13px rgba(34,64,51,.045),inset 0 1px 0 #fff!important;
+  transition:border-color .2s,box-shadow .2s,background .2s!important;
+}
+.qot-time-choice:after{
+  content:""!important;width:8px!important;height:8px!important;flex:0 0 8px!important;
+  border-right:2px solid #19745e!important;border-bottom:2px solid #19745e!important;
+  transform:rotate(45deg) translateY(-2px)!important;
+}
+.qot-time-choice:hover,.qot-time-choice[aria-expanded="true"]{
+  border-color:#c6ad79!important;background:#fff!important;
+  box-shadow:0 0 0 3px rgba(198,170,114,.13),0 7px 17px rgba(34,64,51,.07)!important;
+}
+.qot-time-options{
+  border:1px solid #e5ddce!important;border-radius:14px!important;
+  background:#fffefa!important;box-shadow:0 18px 38px rgba(24,49,40,.17)!important;
+  padding:6px!important;
+}
+.qot-time-option{
+  min-height:42px!important;border-radius:9px!important;
+  background:transparent!important;color:#35584c!important;
+  font:650 14px 'Manrope','Avenir Next',sans-serif!important;
+}
+.qot-time-option:hover,.qot-time-option[aria-selected="true"]{
+  background:#edf4ed!important;color:#176f59!important;font-weight:850!important;
+}
+.qot-time-preview{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-height:62px!important;margin:17px 0 0!important;padding:14px 16px!important;
+  border:1px solid #dce8dc!important;border-radius:16px!important;
+  background:linear-gradient(110deg,#f0f5ed,#eaf3ed)!important;
+  color:#176f59!important;font-size:14px!important;font-weight:800!important;
+  letter-spacing:-.01em!important;text-align:center!important;
+}
+.qot-picker-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin-top:24px!important}
+.qot-picker-actions button{
+  min-height:56px!important;border-radius:999px!important;
+  font:800 14px 'Manrope','Avenir Next',sans-serif!important;
+  transition:transform .2s,box-shadow .2s,background .2s!important;
+}
+.qot-picker-cancel{
+  border:1px solid #e4dccb!important;background:#fffefa!important;color:#5d7468!important;
+}
+.qot-picker-cancel:hover{background:#f6f5ef!important;border-color:#c9b98f!important;transform:translateY(-1px)}
+.qot-picker-confirm{
+  border:1px solid #176d59!important;
+  background:linear-gradient(115deg,#176f5b,#0d5c4b)!important;
+  color:#fffefa!important;box-shadow:0 9px 20px rgba(17,104,82,.19)!important;
+}
+.qot-picker-confirm:hover{background:linear-gradient(115deg,#1b8068,#0d654f)!important;box-shadow:0 12px 25px rgba(17,104,82,.25)!important;transform:translateY(-2px)}
+.qot-picker-close:focus-visible,.qot-time-choice:focus-visible,.qot-picker-actions button:focus-visible{
+  outline:3px solid rgba(23,111,91,.18)!important;outline-offset:3px!important;
+}
+@media(max-width:520px){
+  .qot-picker-backdrop{padding:12px!important}
+  .qot-picker-panel{
+    width:100%!important;max-height:min(86dvh,680px)!important;
+    padding:22px 18px!important;border-radius:25px!important;
+  }
+  .qot-picker-topline{margin-bottom:23px!important}
+  .qot-picker-title{font-size:clamp(29px,8vw,36px)!important}
+  .qot-picker-subtitle{font-size:13px!important;margin-bottom:21px!important}
+  .qot-time-selects{gap:8px!important;margin:21px 0 17px!important}
+  .qot-time-choice{height:58px!important;padding:0 10px!important;border-radius:13px!important}
+  .qot-time-unit label{font-size:9px!important;letter-spacing:.09em!important}
+  .qot-time-preview{min-height:56px!important;font-size:12px!important;padding:12px 9px!important}
+  .qot-picker-actions{gap:9px!important;margin-top:20px!important}
+  .qot-picker-actions button{min-height:52px!important;font-size:13px!important}
+}
+@media(max-width:360px){
+  .qot-picker-panel{padding:19px 14px!important}
+  .qot-time-selects{gap:6px!important}
+  .qot-time-choice{padding:0 8px!important;font-size:18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .qot-picker-panel,.qot-picker-close,.qot-time-choice,.qot-picker-actions button{animation:none!important;transition:none!important}
+}
+</style>
+
 </body>
 </html>
