@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b7774">
+<meta name="description" content="La selección Qué Onda: restaurantes, hoteles, actividades y lugares especiales en Los Cabos y Baja California Sur.">
+<title>La selección Qué Onda | Qué Onda Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--jade:#176f5c;--deep:#123f39;--teal:#0b7774;--pink:#d92c7c;--gold:#c7a36a;--ivory:#fffaf1;--ink:#233f38;--muted:#718078}
+*{box-sizing:border-box}body{margin:0;background:#fbf4e8;color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px clamp(18px,5vw,64px);background:linear-gradient(110deg,#075e61,#138d8c);border-bottom:3px solid var(--gold);box-shadow:0 7px 22px #163d3518}
+.brand{color:#fff;text-decoration:none;font-family:'Playfair Display',serif;font-size:25px;font-weight:700;line-height:.9}.brand span{display:block;margin-top:7px;font:italic 10px 'DM Sans';letter-spacing:5px}
+.header-actions{display:flex;align-items:center;gap:10px}.header-actions a,.header-actions select{border:1px solid #e4c98e;border-radius:30px;padding:11px 15px;background:#fffaf0;color:var(--deep);font-weight:800;text-decoration:none;font-size:12px}
+main{max-width:1180px;margin:auto;padding:34px 22px 70px}
+.hero{position:relative;overflow:hidden;padding:clamp(30px,6vw,70px);border:1px solid #d9c9a9;border-radius:28px;background:radial-gradient(circle at 90% 10%,#d9eee4 0,transparent 32%),linear-gradient(135deg,#fffefa,#f0f4e9);box-shadow:0 18px 44px #244b3c12}
+.kicker{color:#9b8050;font-size:10px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif}h1{max-width:760px;margin:13px 0;color:var(--deep);font-size:clamp(42px,7vw,76px);line-height:.99;letter-spacing:-1.7px}
+.hero p{max-width:650px;color:#65766d;font-size:clamp(15px,2vw,18px);line-height:1.7;margin:16px 0 0}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}.pills a{padding:10px 14px;border:1px solid #d8d6c6;border-radius:30px;background:#fffefa;color:var(--deep);font-size:12px;font-weight:800;text-decoration:none}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:48px 0 18px}.section-head h2{font-size:clamp(28px,4vw,40px);color:var(--deep);margin:7px 0 0}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.category{min-height:185px;position:relative;overflow:hidden;display:flex;align-items:end;padding:20px;border:1px solid #d8c49b;border-radius:20px;color:white;text-decoration:none;background:#173e37;box-shadow:0 9px 22px #173e3714;isolation:isolate}
+.category:before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transition:transform .4s}
+.category:after{content:"";position:absolute;inset:25% 0 0;z-index:-1;background:linear-gradient(transparent,#082c28e8)}
+.category:hover:before{transform:scale(1.05)}.category strong{font:600 23px/1.1 'Playfair Display',serif}.category small{display:block;margin-top:6px;font-size:11px;opacity:.9}
+.restaurants:before{background-image:url('https://cdn.pixabay.com/photo/2019/07/21/01/36/tacos-al-pastor-4351813_1280.jpg')}
+.hotels:before{background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Hotel_California_%2850924772402%29.jpg?width=1400')}
+.activities:before{background-image:url('https://www.artcabo.com/uploads/2/3/6/6/23668009/00376_orig.jpg')}
+.places:before{background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Playa_Balandra_in_La_Paz,_Mexico.jpg?width=1280')}
+.benefits{margin-top:46px;padding:clamp(24px,4vw,40px);border-radius:25px;background:linear-gradient(130deg,#123f39,#176f5c);color:#fffefa;box-shadow:0 16px 38px #173e3720}
+.benefits h2{font-size:clamp(29px,4vw,42px);margin:9px 0}.benefits p{max-width:700px;color:#e4eee7;line-height:1.65;font-size:14px}
+.coupon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.coupon{padding:18px;border:1px dashed #d8c08c;border-radius:16px;background:#fffaf0;color:var(--deep)}
+.coupon b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase}.coupon span{display:block;margin-top:7px;color:#718078;font-size:12px;line-height:1.5}
+.partner{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:24px;padding:25px 27px;border:1px solid #dfd4c1;border-radius:22px;background:#fffefa}
+.partner h2{margin:0 0 7px;color:var(--deep);font-size:27px}.partner p{margin:0;color:var(--muted);font-size:13px;line-height:1.6;max-width:650px}
+.partner a{flex:0 0 auto;padding:13px 18px;border-radius:30px;background:var(--jade);color:white;text-decoration:none;font-size:12px;font-weight:800}
+footer{text-align:center;padding:24px;color:#7c887f;font-size:11px}
+@media(max-width:760px){main{padding:20px 14px 50px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.category{min-height:165px;padding:15px}.category strong{font-size:21px}.section-head{display:block;margin-top:35px}.section-head p{margin-top:8px}.coupon-grid{grid-template-columns:1fr}.partner{align-items:flex-start;flex-direction:column}.partner a{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){.category:before{transition:none}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Qué Onda<span>TRAVEL</span></a><div class="header-actions"><a href="index.html" data-es="Volver al inicio" data-en="Back home">Volver al inicio</a><select id="language" aria-label="Language"><option value="es">Español</option><option value="en">English</option></select></div></header>
+<main>
+<section class="hero"><div class="kicker" data-es="Una selección de Qué Onda Travel" data-en="A Qué Onda Travel selection">Una selección de Qué Onda Travel</div><h1 data-es="Los lugares que hacen especial el viaje." data-en="The places that make the journey special.">Los lugares que hacen especial el viaje.</h1><p data-es="Restaurantes, hoteles, actividades y rincones que vale la pena descubrir. Recomendaciones seleccionadas para disfrutar Los Cabos y Baja California Sur con un toque local." data-en="Restaurants, hotels, activities and hidden gems worth discovering. Handpicked recommendations to enjoy Los Cabos and Baja California Sur with a local touch.">Restaurantes, hoteles, actividades y rincones que vale la pena descubrir. Recomendaciones seleccionadas para disfrutar Los Cabos y Baja California Sur con un toque local.</p><nav class="pills"><a href="#restaurantes" data-es="Restaurantes" data-en="Restaurants">Restaurantes</a><a href="#hoteles" data-es="Hoteles" data-en="Hotels">Hoteles</a><a href="#actividades" data-es="Actividades" data-en="Activities">Actividades</a><a href="#lugares" data-es="Lugares" data-en="Places">Lugares</a><a href="#beneficios" data-es="Cupones y beneficios" data-en="Coupons & perks">Cupones y beneficios</a></nav></section>
+<section><div class="section-head"><div><div class="kicker" data-es="Descubre algo especial" data-en="Find something special">Descubre algo especial</div><h2 data-es="La selección Qué Onda" data-en="The Qué Onda edit">La selección Qué Onda</h2></div><p data-es="Recomendaciones locales, elegidas con intención." data-en="Local recommendations, thoughtfully selected.">Recomendaciones locales, elegidas con intención.</p></div>
+<div class="category-grid">
+<a class="category restaurants" id="restaurantes" href="#beneficios"><span><strong data-es="Restaurantes" data-en="Restaurants">Restaurantes</strong><small data-es="Sabores que merecen la visita" data-en="Flavours worth the visit">Sabores que merecen la visita</small></span></a>
+<a class="category hotels" id="hoteles" href="#beneficios"><span><strong data-es="Hoteles" data-en="Hotels">Hoteles</strong><small data-es="Estancias para recordar" data-en="Stays to remember">Estancias para recordar</small></span></a>
+<a class="category activities" id="actividades" href="#beneficios"><span><strong data-es="Actividades" data-en="Activities">Actividades</strong><small data-es="Planes para vivir Los Cabos" data-en="Ways to experience Los Cabos">Planes para vivir Los Cabos</small></span></a>
+<a class="category places" id="lugares" href="#beneficios"><span><strong data-es="Lugares" data-en="Places">Lugares</strong><small data-es="Rincones que no te puedes perder" data-en="Places you shouldn't miss">Rincones que no te puedes perder</small></span></a>
+</div></section>
+<section class="benefits" id="beneficios"><div class="kicker" style="color:#e4c88e" data-es="Beneficios para nuestra comunidad viajera" data-en="Perks for our traveller community">Beneficios para nuestra comunidad viajera</div><h2 data-es="Cupones y experiencias exclusivas" data-en="Exclusive coupons & experiences">Cupones y experiencias exclusivas</h2><p data-es="Estamos creando alianzas con restaurantes, hoteles y experiencias locales para ofrecerte beneficios especiales. Aquí aparecerán los cupones disponibles, sus condiciones y cómo canjearlos. Queremos recomendarte lugares que conocemos y acuerdos que realmente aporten valor a tu viaje." data-en="We're building partnerships with local restaurants, hotels and experiences to bring you special perks. Available coupons, terms and redemption instructions will appear here. Our goal is to recommend places worth knowing and offers that add real value to your trip.">Estamos creando alianzas con restaurantes, hoteles y experiencias locales para ofrecerte beneficios especiales. Aquí aparecerán los cupones disponibles, sus condiciones y cómo canjearlos. Queremos recomendarte lugares que conocemos y acuerdos que realmente aporten valor a tu viaje.</p><div class="coupon-grid"><div class="coupon"><b data-es="Restaurantes" data-en="Restaurants">Restaurantes</b><span data-es="Próximamente: beneficios en establecimientos participantes." data-en="Coming soon: perks at participating venues.">Próximamente: beneficios en establecimientos participantes.</span></div><div class="coupon"><b data-es="Hoteles" data-en="Hotels">Hoteles</b><span data-es="Próximamente: ventajas especiales para nuestros viajeros." data-en="Coming soon: special advantages for our travellers.">Próximamente: ventajas especiales para nuestros viajeros.</span></div><div class="coupon"><b data-es="Actividades" data-en="Activities">Actividades</b><span data-es="Próximamente: experiencias y promociones seleccionadas." data-en="Coming soon: handpicked experiences and offers.">Próximamente: experiencias y promociones seleccionadas.</span></div></div></section>
+<section class="partner"><div><h2 data-es="¿Tienes un negocio en Los Cabos?" data-en="Do you run a business in Los Cabos?">¿Tienes un negocio en Los Cabos?</h2><p data-es="Nos encantará conocer tu propuesta y explorar una colaboración para recomendar tu negocio a nuestra comunidad viajera." data-en="We'd love to hear about your business and explore a partnership to introduce it to our traveller community.">Nos encantará conocer tu propuesta y explorar una colaboración para recomendar tu negocio a nuestra comunidad viajera.</p></div><a href="https://wa.me/16395255179?text=Hola%2C%20me%20interesa%20una%20alianza%20con%20Qu%C3%A9%20Onda%20Travel" target="_blank" rel="noopener" data-es="Proponer una alianza" data-en="Propose a partnership">Proponer una alianza</a></section>
+</main><footer>Qué Onda Travel · Los Cabos, Baja California Sur, México</footer>
+<script>
+const selector=document.getElementById('language');
+function setLanguage(lang){document.documentElement.lang=lang;document.querySelectorAll('[data-es][data-en]').forEach(el=>el.textContent=el.dataset[lang]);document.title=lang==='en'?'Qué Onda Picks | Qué Onda Travel':'La selección Qué Onda | Qué Onda Travel';try{localStorage.setItem('qot-language',lang)}catch(e){}}
+let lang='es';try{lang=localStorage.getItem('qot-language')||'es'}catch(e){}if(!['es','en'].includes(lang))lang='es';selector.value=lang;setLanguage(lang);selector.addEventListener('change',()=>setLanguage(selector.value));
+</script>
+</body></html>
