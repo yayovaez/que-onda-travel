@@ -8917,5 +8917,126 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
 }
 </style>
 
+
+<style id="qot-experiences-services-layout-refinement">
+/* Servicios: tarjetas ligeras y ordenadas, sin un bloque turquesa pesado. */
+.services{
+ width:min(100% - 32px,1080px)!important;margin:26px auto 58px!important;
+ padding:22px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:12px!important;border:1px solid #e7ddcb!important;border-radius:24px!important;
+ background:linear-gradient(135deg,#f7f3e9 0%,#eff5ef 100%)!important;
+ box-shadow:0 12px 30px rgba(37,54,45,.055)!important;
+}
+.service{
+ min-width:0!important;min-height:128px!important;padding:20px 17px!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+ gap:13px!important;border:1px solid #e7e1d5!important;border-radius:17px!important;
+ background:#fffefa!important;color:#25483f!important;
+ font-size:13px!important;font-weight:800!important;line-height:1.35!important;
+ box-shadow:0 4px 13px rgba(37,54,45,.045)!important;
+}
+.service-icon{
+ flex:0 0 43px!important;width:43px!important;height:43px!important;
+ display:grid!important;place-items:center!important;border-radius:14px!important;
+ background:#eaf3ed!important;color:#176f5b!important;
+}
+.service-icon svg{width:25px!important;height:25px!important;stroke:#176f5b!important;fill:none!important}
+.service:hover{border-color:#cbb58d!important;transform:translateY(-2px)!important;box-shadow:0 9px 20px rgba(37,54,45,.075)!important}
+
+/* Experiencias: una galería editorial, con imágenes amplias y texto legible. */
+.experiences{
+ width:min(100% - 32px,1080px)!important;margin:0 auto 58px!important;
+ padding:clamp(24px,4vw,42px)!important;border:1px solid #e2d5bd!important;
+ border-radius:26px!important;background:#fffefa!important;
+ box-shadow:0 12px 32px rgba(37,54,45,.065)!important;
+}
+.experiences .section-kicker{display:block!important;margin-bottom:9px!important;color:#a1814d!important}
+.experiences .section-title{max-width:720px!important;margin:0 0 10px!important;color:#25483f!important;font-size:clamp(30px,4vw,43px)!important;line-height:1.08!important}
+.experiences .experience-intro{max-width:680px!important;margin:0!important;color:#77847b!important;font-size:14px!important;line-height:1.65!important}
+.experience-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:18px!important;margin-top:26px!important;
+}
+.experience{
+ min-width:0!important;min-height:300px!important;position:relative!important;overflow:hidden!important;
+ border:1px solid #d6bd89!important;border-radius:19px!important;background:#e8e5da!important;
+ box-shadow:0 7px 18px rgba(37,54,45,.075)!important;
+}
+.experience-photo{
+ width:100%!important;height:100%!important;min-height:300px!important;
+ position:relative!important;overflow:hidden!important;border-radius:0!important;
+ background-size:cover!important;background-position:center!important;
+ transition:transform .35s ease!important;
+}
+.experience:hover .experience-photo{transform:scale(1.025)!important}
+.experience-photo:after{
+ content:""!important;position:absolute!important;inset:28% 0 0!important;z-index:0!important;
+ background:linear-gradient(180deg,rgba(8,32,29,0) 0%,rgba(8,32,29,.28) 35%,rgba(8,32,29,.88) 100%)!important;
+ pointer-events:none!important;
+}
+.experience-photo>div{
+ position:absolute!important;z-index:1!important;left:0!important;right:0!important;bottom:0!important;
+ min-height:0!important;padding:23px 22px 20px!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;
+ gap:6px!important;background:transparent!important;
+}
+.experience-photo h3{
+ max-width:100%!important;margin:0!important;color:#fffefa!important;
+ font:700 clamp(21px,2.5vw,29px)/1.08 Georgia,serif!important;
+ letter-spacing:-.35px!important;text-shadow:0 2px 9px rgba(0,0,0,.32)!important;
+ overflow-wrap:normal!important;word-break:normal!important;
+}
+.experience-photo p{
+ max-width:440px!important;margin:0!important;color:#fffefa!important;
+ font-size:13px!important;font-weight:550!important;line-height:1.45!important;
+ text-shadow:0 1px 6px rgba(0,0,0,.3)!important;
+}
+.experience-photo .photo-credit{
+ margin-top:2px!important;color:#ead9b5!important;font-size:10px!important;
+ line-height:1.35!important;text-shadow:0 1px 5px rgba(0,0,0,.35)!important;
+}
+@media(max-width:760px){
+ .services{
+  width:calc(100% - 24px)!important;margin:17px auto 34px!important;padding:13px!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;
+  border-radius:20px!important;
+ }
+ .service{
+  min-height:94px!important;padding:13px 11px!important;gap:10px!important;
+  border-radius:14px!important;font-size:11px!important;line-height:1.3!important;
+ }
+ .service-icon{flex-basis:36px!important;width:36px!important;height:36px!important;border-radius:11px!important}
+ .service-icon svg{width:21px!important;height:21px!important}
+ .experiences{
+  width:calc(100% - 24px)!important;margin:0 auto 34px!important;padding:22px 15px!important;
+  border-radius:21px!important;
+ }
+ .experiences .section-title{font-size:31px!important;line-height:1.08!important}
+ .experiences .experience-intro{font-size:13px!important;line-height:1.55!important}
+ .experience-grid{
+  grid-template-columns:minmax(0,1fr)!important;gap:13px!important;margin-top:19px!important;
+ }
+ .experience{min-height:0!important;height:238px!important;border-radius:17px!important}
+ .experience-photo{height:238px!important;min-height:238px!important}
+ .experience-photo>div{padding:18px 17px 16px!important;gap:5px!important}
+ .experience-photo h3{font-size:25px!important;line-height:1.08!important;max-width:95%!important}
+ .experience-photo p{font-size:12px!important;line-height:1.4!important;max-width:95%!important}
+ .experience-photo .photo-credit{font-size:9px!important}
+}
+@media(max-width:370px){
+ .services{padding:10px!important;gap:7px!important}
+ .service{padding:11px 9px!important;font-size:10px!important;gap:8px!important}
+ .service-icon{flex-basis:32px!important;width:32px!important;height:32px!important}
+ .experience{height:220px!important}
+ .experience-photo{height:220px!important;min-height:220px!important}
+ .experience-photo>div{padding:15px!important}
+ .experience-photo h3{font-size:22px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .experience-photo{transition:none!important}
+ .experience:hover .experience-photo{transform:none!important}
+}
+</style>
+
 </body>
 </html>
