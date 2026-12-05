@@ -634,7 +634,13 @@ footer strong{color:#fffaf1!important}
             media.addEventListener("error", () => media.classList.add("video-preview-error"), { once: true });
           }
           else { media.alt = t("photoAlt") + " " + review.customer_name; media.loading = "lazy"; }
-          card.append(media);
+          const mediaFrame = document.createElement("div");
+          mediaFrame.className = "post-media-frame";
+          const mediaTag = document.createElement("span");
+          mediaTag.className = "post-media-tag";
+          mediaTag.textContent = review.media_type === "video" ? "TRAVEL VIDEO" : "TRAVEL MOMENT";
+          mediaFrame.append(media, mediaTag);
+          card.append(mediaFrame);
         }
         const content = document.createElement("div");
         content.className = "post-content";
@@ -717,5 +723,225 @@ footer strong{color:#fffaf1!important}
 .feed-heading{box-shadow:0 8px 22px rgba(24,57,49,.045)!important}
 .kicker{letter-spacing:3.5px!important}
 </style>
+
+<style id="qot-community-uber-editorial">
+/* Community feed · same homepage palette, elevated social experience */
+:root{
+ --community-ink:#173f37;
+ --community-green:#102d35;
+ --community-jade:#16866d;
+ --community-gold:#c7a36a;
+ --community-cream:#f3eee5;
+ --community-paper:#fffdf8;
+ --community-pink:#a65e61;
+ --community-muted:#718078;
+}
+body{
+ font-family:"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif!important;
+ background:
+  radial-gradient(ellipse at 4% 18%,rgba(166,94,97,.075),transparent 26%),
+  radial-gradient(ellipse at 96% 48%,rgba(22,134,109,.075),transparent 28%),
+  linear-gradient(145deg,#fbf8f1 0%,#f3eee5 58%,#edf2eb 100%)!important;
+ color:var(--community-ink)!important;
+}
+.site-header{
+ background:#102d35!important;
+ border-bottom:2px solid var(--community-gold)!important;
+ box-shadow:0 8px 24px rgba(16,45,53,.12)!important;
+}
+.site-header .brand{color:#fffdf8!important}
+.site-header .brand span{color:#c7a36a!important}
+.language-control{color:#e3d2b3!important}
+.language-control select{
+ background:#fffdf8!important;color:#173f37!important;
+ border:1px solid #c7a36a!important;border-radius:999px!important;
+ padding:10px 15px!important;
+}
+.menu-icon i{background:#c7a36a!important}
+.menu-dropdown summary{color:#fffdf8!important}
+.menu-panel{background:#102d35!important;border:1px solid #c7a36a!important}
+.menu-panel a{color:#fffdf8!important}
+.menu-panel a:hover{background:#1c4946!important;color:#e5c58e!important}
+main{max-width:1160px!important;padding:clamp(34px,5vw,62px) 22px 84px!important}
+.hero{
+ position:relative!important;
+ padding:clamp(30px,5vw,58px) clamp(18px,4vw,48px)!important;
+ margin-bottom:30px!important;
+ border:1px solid #e0d2b9!important;
+ border-radius:30px!important;
+ background:linear-gradient(135deg,#fffdf8 0%,#fbf8f1 64%,#eff4ed 100%)!important;
+ box-shadow:0 18px 46px rgba(23,63,55,.075)!important;
+}
+.kicker{
+ color:#a65e61!important;font-size:11px!important;
+ font-weight:850!important;letter-spacing:3px!important;
+}
+.hero h1{
+ color:#173f37!important;
+ font:italic 700 clamp(39px,6.2vw,68px)/1.04 Georgia,"Times New Roman",serif!important;
+ letter-spacing:-1.8px!important;
+}
+.hero h1 span{color:#c7a36a!important;text-shadow:none!important}
+.intro{
+ max-width:720px!important;color:#64756e!important;
+ font-size:clamp(16px,1.8vw,20px)!important;line-height:1.7!important;
+}
+.feed-heading{
+ display:flex!important;align-items:flex-end!important;
+ padding:20px 24px!important;margin:34px 0 20px!important;
+ border:1px solid #e2d7c4!important;border-radius:22px!important;
+ background:linear-gradient(110deg,#102d35 0%,#173f37 62%,#1c6555 100%)!important;
+ box-shadow:0 12px 28px rgba(16,45,53,.12)!important;
+}
+.feed-heading h2{
+ color:#fffdf8!important;font:700 clamp(23px,3vw,31px)/1.15 Georgia,serif!important;
+ letter-spacing:-.4px!important;
+}
+.feed-heading p{color:#e4d8c4!important;font-size:13px!important;line-height:1.5!important}
+.feed{gap:25px!important;align-items:start!important}
+.post{
+ position:relative!important;isolation:isolate!important;
+ overflow:hidden!important;border:1px solid #dfcfb0!important;
+ border-radius:24px!important;
+ background:#fffdf8!important;
+ box-shadow:0 14px 36px rgba(23,63,55,.10)!important;
+ transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease!important;
+}
+.post:before{
+ content:""!important;display:block!important;height:4px!important;
+ background:linear-gradient(90deg,#a65e61 0%,#c7a36a 48%,#16866d 100%)!important;
+}
+.post:hover{
+ transform:translateY(-5px)!important;
+ border-color:#c7a36a!important;
+ box-shadow:0 22px 48px rgba(23,63,55,.16)!important;
+}
+.post-head{
+ min-height:78px!important;padding:15px 17px!important;
+ gap:13px!important;
+ background:linear-gradient(110deg,#fffdf8,#f7f3e9 72%,#edf3ec)!important;
+}
+.avatar{
+ flex:0 0 48px!important;width:48px!important;height:48px!important;
+ border:2px solid #c7a36a!important;
+ background:linear-gradient(145deg,#173f37,#16866d)!important;
+ color:#fffdf8!important;font-size:17px!important;
+ box-shadow:0 4px 12px rgba(23,63,55,.16)!important;
+}
+.post-author{color:#173f37!important;font-size:15px!important;font-weight:800!important;letter-spacing:-.2px!important}
+.post-location{color:#718078!important;font-size:12px!important;margin-top:5px!important}
+.post-media-frame{
+ position:relative!important;overflow:hidden!important;
+ background:#e8e5dc!important;isolation:isolate!important;
+}
+.post-media,.post-video{
+ display:block!important;width:100%!important;
+ aspect-ratio:4/3!important;object-fit:cover!important;
+ background:#e8e5dc!important;
+ transition:transform .5s cubic-bezier(.2,.7,.2,1)!important;
+}
+.post:hover .post-media,.post:hover .post-video{transform:scale(1.025)!important}
+.post-media-tag{
+ position:absolute!important;left:14px!important;bottom:14px!important;z-index:2!important;
+ display:inline-flex!important;align-items:center!important;gap:7px!important;
+ padding:8px 11px!important;border:1px solid rgba(255,255,255,.55)!important;
+ border-radius:999px!important;background:rgba(16,45,53,.82)!important;
+ color:#fffdf8!important;font-size:9px!important;font-weight:850!important;
+ letter-spacing:1.35px!important;backdrop-filter:blur(9px)!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.15)!important;
+}
+.post-media-tag:before{
+ content:""!important;width:6px!important;height:6px!important;flex:0 0 6px!important;
+ border-radius:50%!important;background:#d8b879!important;
+}
+.post-content{
+ padding:19px 19px 20px!important;
+ background:linear-gradient(145deg,#fffdf8 0%,#fbf8f1 100%)!important;
+}
+.post-stars{
+ display:flex!important;align-items:center!important;
+ margin:0 0 13px!important;color:#bd9451!important;
+ font-size:21px!important;letter-spacing:3px!important;
+ text-shadow:none!important;
+}
+.post-caption{
+ margin:0 0 16px!important;color:#28473f!important;
+ font-size:clamp(15px,1.3vw,17px)!important;
+ font-weight:550!important;line-height:1.75!important;
+ overflow-wrap:anywhere!important;
+}
+.post-date{
+ display:inline-flex!important;align-items:center!important;gap:7px!important;
+ padding:8px 11px!important;margin-top:2px!important;
+ border:1px solid #d9e5d9!important;border-radius:999px!important;
+ background:#f0f6ef!important;color:#36715d!important;
+ font-size:9px!important;font-weight:850!important;
+ letter-spacing:1.1px!important;
+}
+.post-date:before{
+ content:"✓"!important;display:grid!important;place-items:center!important;
+ width:16px!important;height:16px!important;border-radius:50%!important;
+ background:#16866d!important;color:white!important;font-size:10px!important;
+}
+.empty-feed{
+ border:1px dashed #c7a36a!important;border-radius:22px!important;
+ background:#fffdf8!important;color:#64756e!important;
+ box-shadow:0 12px 30px rgba(23,63,55,.06)!important;
+}
+.form-wrap{
+ border:1px solid #d8c39c!important;border-radius:26px!important;
+ background:linear-gradient(145deg,#fffdf8,#f4efe5 70%,#edf3ec)!important;
+ box-shadow:0 18px 42px rgba(23,63,55,.09)!important;
+}
+.form-wrap h2{color:#173f37!important;font:italic 700 32px Georgia,serif!important}
+.form-intro{color:#718078!important}
+.submit{
+ border-radius:999px!important;
+ background:linear-gradient(105deg,#173f37,#16866d)!important;
+ color:#fffdf8!important;border:1px solid #c7a36a!important;
+ box-shadow:0 10px 22px rgba(22,91,73,.2)!important;
+}
+.submit:hover{filter:brightness(1.08)!important;transform:translateY(-2px)!important}
+#reviewStatus{color:#16866d!important}
+footer{background:#102d35!important;border-top:2px solid #c7a36a!important;color:#e4d8c4!important}
+footer strong{color:#fffdf8!important}
+@media(min-width:900px){
+ .feed{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .post-media,.post-video{aspect-ratio:5/4!important}
+}
+@media(max-width:850px){
+ .feed{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+ .site-header{
+  display:grid!important;grid-template-columns:1fr auto 1fr!important;
+  min-height:94px!important;padding:14px 10px!important;gap:4px!important;
+ }
+ .site-header .brand{font-size:30px!important}
+ .site-header .nav-dropdown{grid-column:1!important;justify-self:start!important}
+ .site-header .language-control{grid-column:3!important;justify-self:end!important}
+ main{padding:28px 14px 58px!important}
+ .hero{padding:31px 18px 29px!important;border-radius:25px!important;margin-bottom:25px!important}
+ .hero h1{font-size:clamp(38px,10vw,49px)!important}
+ .intro{font-size:16px!important;line-height:1.62!important}
+ .feed-heading{display:block!important;padding:18px 17px!important;border-radius:19px!important;margin:26px 0 17px!important}
+ .feed-heading h2{font-size:25px!important;margin:0 0 7px!important}
+ .feed-heading p{font-size:12px!important;margin:0!important}
+ .feed{grid-template-columns:1fr!important;max-width:520px!important;margin:0 auto!important;gap:20px!important}
+ .post{border-radius:22px!important}
+ .post-head{min-height:76px!important;padding:14px 15px!important}
+ .avatar{width:46px!important;height:46px!important;flex-basis:46px!important}
+ .post-media,.post-video{aspect-ratio:4/3!important}
+ .post-content{padding:18px 17px 19px!important}
+ .post-caption{font-size:16px!important;line-height:1.7!important}
+ .post-stars{font-size:22px!important}
+ .form-wrap{margin:42px auto 0!important;padding:26px 18px!important;border-radius:23px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .post,.post-media,.post-video{transition:none!important}
+ .post:hover,.post:hover .post-media,.post:hover .post-video{transform:none!important}
+}
+</style>
+
 </body>
 </html>
