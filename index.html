@@ -4348,6 +4348,17 @@ footer{background:#102f29!important;color:#eee5d5!important;border-top:1px solid
 }
 </style>
 
+<style id="qot-animated-road-route">
+#qotRoutePreviewMap .qot-route-animated{
+ stroke-dasharray:12 10!important;
+ animation:qotRoadDash 1.15s linear infinite;
+ filter:drop-shadow(0 1px 2px rgba(22,111,91,.22));
+}
+@keyframes qotRoadDash{to{stroke-dashoffset:-44}}
+@media(prefers-reduced-motion:reduce){
+ #qotRoutePreviewMap .qot-route-animated{animation:none!important;stroke-dasharray:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -6646,8 +6657,23 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    const requestId=++previewRouteRequest;
    if(previewRouteLine){previewMap.removeLayer(previewRouteLine);previewRouteLine=null;}
    const a=previewPickupMarker.getLatLng(),b=previewDestinationMarker.getLatLng();
-   const url='https://router.project-osrm.org/route/v1/driving/'+
-    a.lng+','+a.lat+';'+b.lng+','+b.lat+
+   const destinationName=String(previewDestinationMarker.options.qotName||'');
+   const isAirport=/aeropuerto|airport/i.test(destinationName);
+   const coordinates=[[a.lng,a.lat]];
+   let routeLabel='TRANS PENINSULAR';
+   if(isAirport){
+    routeLabel='VÍA DE CUOTA';
+    // Coordenadas de referencia de las casetas oficiales MEX-001D.
+    // Desde el lado de Cabo se atraviesan ambas; desde San José se usa la caseta oriental.
+    if(a.lng < -109.84)coordinates.push([-109.917286,22.924275]);
+    coordinates.push([-109.719561,23.049911]);
+   }else if(a.lng < -109.82 && b.lng > -109.82){
+    // Para recorridos que cruzan de Cabo a San José, favorecer la carretera costera MEX-1.
+    coordinates.push([-109.7045,23.0610]);
+   }
+   coordinates.push([b.lng,b.lat]);
+   const coordinatePath=coordinates.map(function(point){return point[0]+','+point[1];}).join(';');
+   const url='https://router.project-osrm.org/route/v1/driving/'+coordinatePath+
     '?overview=full&geometries=geojson&steps=false';
    try{
     const response=await fetch(url,{headers:{'Accept':'application/json'}});
@@ -6657,15 +6683,17 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     const route=data&&data.code==='Ok'&&data.routes&&data.routes[0]&&data.routes[0].geometry;
     if(!route||!Array.isArray(route.coordinates)||route.coordinates.length<2)throw new Error('No road route found');
     const roadPoints=route.coordinates.map(function(pair){return [Number(pair[1]),Number(pair[0])];});
-    if(previewMapBox){const live=previewMapBox.querySelector('[data-qot-map-live]');if(live)live.textContent=mapLang()==='en'?'LOS CABOS · LIVE MAP':'LOS CABOS · MAPA EN VIVO';}
-    // Trazo doble para que la ruta sea legible sobre cualquier tipo de mapa.
-    const casing=L.polyline(roadPoints,{color:'#fffefa',weight:9,opacity:.94,lineCap:'round',lineJoin:'round'}).addTo(previewMap);
-    const road=L.polyline(roadPoints,{color:'#168b72',weight:5,opacity:.98,lineCap:'round',lineJoin:'round',className:'qot-route-animated'}).addTo(previewMap);
+    if(previewMapBox){
+     const live=previewMapBox.querySelector('[data-qot-map-live]');
+     if(live)live.textContent=mapLang()==='en'?'LOS CABOS · '+routeLabel:'LOS CABOS · '+(isAirport?'VÍA DE CUOTA':'TRANS PENINSULAR');
+    }
+    // Línea de base y trazo jade animado, siguiendo la geometría de las calles.
+    const casing=L.polyline(roadPoints,{color:'#fffefa',weight:10,opacity:.96,lineCap:'round',lineJoin:'round'}).addTo(previewMap);
+    const road=L.polyline(roadPoints,{color:'#168b72',weight:5.5,opacity:1,lineCap:'round',lineJoin:'round',dashArray:'12 10',className:'qot-route-animated'}).addTo(previewMap);
     previewRouteLine=L.layerGroup([casing,road]).addTo(previewMap);
     previewMap.fitBounds(road.getBounds().pad(.18),{maxZoom:14,animate:true});
    }catch(error){
     if(requestId!==previewRouteRequest)return;
-    // No dibujar una línea recta engañosa: los marcadores permanecen visibles.
     previewRouteLine=null;
     previewMap.fitBounds(L.latLngBounds([a,b]).pad(.28),{maxZoom:14,animate:true});
     if(previewMapBox){
@@ -6686,7 +6714,7 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    if(nameTarget)nameTarget.textContent=item.name||item.detail||'—';
    const color=kind==='pickup'?'#15966e':'#d94b86';
    const icon=L.divIcon({className:'qot-preview-marker-wrap',html:'<span style="display:grid;place-items:center;width:30px;height:30px;border:3px solid #fff;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:'+color+';box-shadow:0 3px 10px #183b3b55"><i style="font-style:normal;color:#fff;font-size:13px;transform:rotate(45deg)">'+(kind==='pickup'?'A':'B')+'</i></span>',iconSize:[30,30],iconAnchor:[15,30]});
-   const marker=L.marker(latlng,{icon}).bindPopup('<strong>'+(kind==='pickup'?'Recogida':'Destino')+'</strong><br>'+selectedName);
+   const marker=L.marker(latlng,{icon,qotName:String(item.name||item.detail||'')}).bindPopup('<strong>'+(kind==='pickup'?'Recogida':'Destino')+'</strong><br>'+selectedName);
    if(kind==='pickup'){if(previewPickupMarker)previewMap.removeLayer(previewPickupMarker);previewPickupMarker=marker.addTo(previewMap);}
    else{if(previewDestinationMarker)previewMap.removeLayer(previewDestinationMarker);previewDestinationMarker=marker.addTo(previewMap);}
    if(previewRouteLine){previewMap.removeLayer(previewRouteLine);previewRouteLine=null;}
