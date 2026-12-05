@@ -9037,5 +9037,164 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
 }
 </style>
 
+
+<style id="qot-fleet-whitexican-premium">
+/* FLOTILLA · mismo lenguaje visual premium de reservas: marfil, jade y champagne */
+#flota.fleet{
+  position:relative;
+  isolation:isolate;
+  width:min(100% - 32px,1320px);
+  margin:clamp(34px,5vw,68px) auto;
+  padding:clamp(28px,4.2vw,58px) clamp(18px,3.2vw,42px);
+  overflow:hidden;
+  border:1px solid #dfd2b8;
+  border-top:3px solid #c8aa72;
+  border-radius:28px;
+  background:
+    radial-gradient(ellipse at 4% 0%,rgba(200,170,114,.12),transparent 34%),
+    linear-gradient(145deg,#fffefa 0%,#f7f4eb 55%,#edf5ef 100%);
+  box-shadow:0 18px 46px rgba(31,66,54,.08),inset 0 1px 0 #fff;
+}
+#flota .section-kicker{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 9px;
+  color:#9a8052;font-size:10px;font-weight:850;
+  letter-spacing:2.1px;line-height:1.5;
+}
+#flota .section-kicker:before{
+  content:"";display:inline-block;width:7px;height:7px;flex:0 0 7px;
+  border-radius:50%;background:#21866c;
+  box-shadow:0 0 0 5px rgba(33,134,108,.10);
+}
+#flota .section-title{
+  margin:0 0 27px!important;
+  color:#174b40!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(32px,4.2vw,48px)!important;
+  font-weight:600!important;letter-spacing:-1.2px;line-height:1.08;
+}
+#flota .fleet-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;gap:18px;
+}
+#flota .vehicle{
+  display:flex;flex-direction:column;min-width:0;
+  overflow:hidden;border:1px solid #e4ddce!important;
+  border-radius:22px!important;background:#fffefa!important;
+  box-shadow:0 9px 26px rgba(33,63,52,.075)!important;
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+#flota .vehicle:hover{
+  transform:translateY(-4px);
+  border-color:#c8aa72!important;
+  box-shadow:0 17px 34px rgba(33,63,52,.12)!important;
+}
+#flota .vehicle-photo{
+  position:relative;height:clamp(175px,18vw,230px)!important;
+  overflow:hidden;background:#e9e5d9!important;
+}
+#flota .vehicle-photo:after{
+  content:"";position:absolute;inset:auto 0 0;height:34%;
+  background:linear-gradient(0deg,rgba(17,48,40,.20),transparent);
+  pointer-events:none;
+}
+#flota .vehicle-photo img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1);
+}
+#flota .vehicle:hover .vehicle-photo img{transform:scale(1.035)}
+#flota .vehicle-info{
+  display:flex;flex:1;flex-direction:column;align-items:flex-start;
+  gap:0;padding:20px!important;
+}
+#flota .vehicle-info h3{
+  margin:3px 0 8px!important;color:#174b40!important;
+  font:600 clamp(22px,2vw,27px)/1.15 Georgia,'Times New Roman',serif!important;
+  letter-spacing:-.35px;
+}
+#flota .vehicle-info>p:not(.vehicle-rate){
+  margin:0 0 9px!important;color:#718078!important;
+  font-size:13px!important;line-height:1.65!important;
+}
+#flota .vehicle-rate{
+  width:100%;margin:8px 0 15px!important;padding:11px 12px;
+  border:1px solid #e5e9df;border-radius:13px;
+  background:#f4f7f0;color:#176f5b!important;
+  font-size:13px!important;font-weight:800;line-height:1.5!important;
+}
+#flota .vehicle-featured-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  max-width:100%;margin:0 0 7px;padding:7px 10px;
+  border:1px solid #dce9dc;border-radius:30px;
+  background:#eef6ee;color:#39765d;
+  font-size:9px;font-weight:850;letter-spacing:.75px;line-height:1.35;
+}
+#flota .vehicle-limited-offer{
+  display:inline-flex;margin:0 0 4px;padding:6px 9px;
+  border-radius:30px;background:#fbf2e2;color:#997744;
+  font-size:9px;font-weight:850;letter-spacing:.9px;
+}
+#flota .vehicle-airport-special{
+  width:100%;margin:0 0 15px;padding:14px;
+  border:1px solid #e5d7b9;border-radius:16px;
+  background:linear-gradient(145deg,#fffaf0,#f8f5e9);
+}
+#flota .vehicle-special-kicker{
+  display:block;margin-bottom:8px;color:#8f7950;
+  font-size:9px;font-weight:900;letter-spacing:1px;line-height:1.45;
+}
+#flota .vehicle-special-prices{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;
+}
+#flota .vehicle-old-price{color:#9b9b8e;font-size:11px}
+#flota .vehicle-new-price{
+  color:#176f5b!important;font-size:22px;font-weight:900;letter-spacing:-.5px;
+}
+#flota .vehicle-saving{
+  display:inline-block;margin:8px 0 5px;padding:5px 8px;
+  border-radius:30px;background:#e7f2e8;color:#287354;
+  font-size:9px;font-weight:900;letter-spacing:.7px;
+}
+#flota .vehicle-airport-special small{
+  display:block;color:#718078;font-size:11px;line-height:1.5;
+}
+#flota .vehicle-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:46px;margin:auto 0 0!important;padding:12px 16px!important;
+  border:1px solid #176f5b!important;border-radius:13px!important;
+  background:#176f5b!important;color:#fffefa!important;
+  font-size:10px!important;font-weight:850!important;letter-spacing:1px;
+  text-align:center;text-decoration:none;text-transform:uppercase;
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+#flota .vehicle-link:hover{
+  background:#105743!important;color:#fff!important;
+  box-shadow:0 7px 16px rgba(23,111,91,.18);
+  transform:translateY(-1px);
+}
+@media(max-width:900px){
+  #flota .fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  #flota .vehicle-photo{height:205px!important}
+}
+@media(max-width:620px){
+  #flota.fleet{
+    width:calc(100% - 24px);margin:34px auto;padding:25px 15px 18px;
+    border-radius:23px;
+  }
+  #flota .section-kicker{font-size:9px;letter-spacing:1.55px}
+  #flota .section-title{font-size:34px!important;margin-bottom:19px!important}
+  #flota .fleet-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  #flota .vehicle{border-radius:19px!important}
+  #flota .vehicle-photo{height:215px!important}
+  #flota .vehicle-info{padding:18px!important}
+  #flota .vehicle-info h3{font-size:25px!important}
+  #flota .vehicle-rate{font-size:12px!important}
+  #flota .vehicle-new-price{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  #flota .vehicle,#flota .vehicle-photo img,#flota .vehicle-link{transition:none!important}
+}
+</style>
+
 </body>
 </html>
