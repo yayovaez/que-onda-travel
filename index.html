@@ -6317,7 +6317,7 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
   }));
   const normalize=function(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();};
   let previewMap=null,previewPickupMarker=null,previewDestinationMarker=null,previewRouteLine=null;
-  let previewMapBox=null;
+  let previewMapBox=null,previewRouteRequest=0;
   function ensurePreviewMap(){
    if(previewMap)return;
    if(!window.L)return;
@@ -6355,12 +6355,47 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     languageSelector.addEventListener('change',function(){setTimeout(paintMapCopy,0);});
    }
    previewMap=L.map('qotRoutePreviewMap',{zoomControl:true,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:true}).setView([23.02,-109.78],10);
-   L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(previewMap);
+   // OpenStreetMap estándar: no requiere API key ni muestra la marca de agua de CARTO.
+   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',
+    crossOrigin:true
+   }).addTo(previewMap);
+  }
+  async function drawPreviewRoadRoute(){
+   if(!previewMap||!previewPickupMarker||!previewDestinationMarker)return;
+   const requestId=++previewRouteRequest;
+   if(previewRouteLine){previewMap.removeLayer(previewRouteLine);previewRouteLine=null;}
+   const a=previewPickupMarker.getLatLng(),b=previewDestinationMarker.getLatLng();
+   const url='https://router.project-osrm.org/route/v1/driving/'+
+    encodeURIComponent(a.lng+','+a.lat+';'+b.lng+','+b.lat)+
+    '?overview=full&geometries=geojson&steps=false';
+   try{
+    const response=await fetch(url,{headers:{'Accept':'application/json'}});
+    if(!response.ok)throw new Error('Routing service unavailable');
+    const data=await response.json();
+    if(requestId!==previewRouteRequest)return;
+    const route=data&&data.code==='Ok'&&data.routes&&data.routes[0]&&data.routes[0].geometry;
+    if(!route||!Array.isArray(route.coordinates)||route.coordinates.length<2)throw new Error('No road route found');
+    const roadPoints=route.coordinates.map(function(pair){return [Number(pair[1]),Number(pair[0])];});
+    // Trazo doble para que la ruta sea legible sobre cualquier tipo de mapa.
+    const casing=L.polyline(roadPoints,{color:'#fffefa',weight:9,opacity:.94,lineCap:'round',lineJoin:'round'}).addTo(previewMap);
+    const road=L.polyline(roadPoints,{color:'#168b72',weight:5,opacity:.98,lineCap:'round',lineJoin:'round',className:'qot-route-animated'}).addTo(previewMap);
+    previewRouteLine=L.layerGroup([casing,road]).addTo(previewMap);
+    previewMap.fitBounds(road.getBounds().pad(.18),{maxZoom:14,animate:true});
+   }catch(error){
+    if(requestId!==previewRouteRequest)return;
+    // No dibujar una línea recta engañosa: los marcadores permanecen visibles.
+    previewRouteLine=null;
+    previewMap.fitBounds(L.latLngBounds([a,b]).pad(.28),{maxZoom:14,animate:true});
+    if(previewMapBox){
+     const live=previewMapBox.querySelector('[data-qot-map-live]');
+     if(live)live.textContent=mapLang()==='en'?'MAP PREVIEW · ROAD ROUTE UNAVAILABLE':'VISTA DEL MAPA · RUTA NO DISPONIBLE';
+    }
+   }
   }
   function updatePreviewMap(kind,item){
    if(!item||!item.coords||!window.L)return;
-   // Mostrar el contenedor ANTES de crear Leaflet: inicializar el mapa
-   // dentro de un elemento hidden produce mosaicos en blanco en Safari/iOS.
    if(previewMapBox)previewMapBox.hidden=false;
    ensurePreviewMap();
    if(!previewMap)return;
@@ -6379,11 +6414,11 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    if(previewPickupMarker)points.push(previewPickupMarker.getLatLng());
    if(previewDestinationMarker)points.push(previewDestinationMarker.getLatLng());
    if(points.length===2){
-    previewRouteLine=L.polyline(points,{color:'#168b72',weight:5,opacity:.9,dashArray:'9 11',className:'qot-route-animated',lineCap:'round',lineJoin:'round'}).addTo(previewMap);
     previewMap.fitBounds(L.latLngBounds(points).pad(.28),{maxZoom:14,animate:true});
+    drawPreviewRoadRoute();
    }else previewMap.setView(latlng,14,{animate:true});
    requestAnimationFrame(function(){previewMap.invalidateSize({pan:false});});
-   setTimeout(function(){if(previewMap){previewMap.invalidateSize({pan:false});previewMap.fitBounds(points.length===2?L.latLngBounds(points).pad(.28):L.latLngBounds([latlng]).pad(.35),{maxZoom:points.length===2?14:14,animate:false});}},350);
+   setTimeout(function(){if(previewMap){previewMap.invalidateSize({pan:false});}},350);
   }
   function categoryFor(item){
    const value=normalize((item.name||'')+' '+(item.detail||''));
