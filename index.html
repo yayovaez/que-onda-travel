@@ -7845,8 +7845,8 @@ window.qotCaboLocalDateTime = function (date) {
    b.addEventListener('click',()=>kind==='date'?openDate(input,refresh):openTime(input,refresh));
    return b;
   }
-  const dateBtn=makeTrigger(dateInput,dateField,'Select date','date');
-  const timeBtn=makeTrigger(timeInput,timeField,'Select time','time');
+  const dateBtn=makeTrigger(dateInput,dateField,lang()==='es'?'Elegir fecha':lang()==='fr'?'Choisir une date':'Choose date','date');
+  const timeBtn=makeTrigger(timeInput,timeField,lang()==='es'?'Elegir hora':lang()==='fr'?'Choisir une heure':'Choose time','time');
   function openShell(title,subtitle){
    const t=words();
    const backdrop=document.createElement('div');backdrop.className='qot-picker-backdrop';
@@ -9253,6 +9253,56 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
 @media(max-width:380px){
   .experiences .experience{height:270px!important;min-height:270px!important}
   .experiences .experience-photo>div{padding:17px 15px 18px!important}
+}
+</style>
+
+
+<style id="qot-date-time-full-labels">
+/* Selectores de fecha y hora: texto completo, legible y sin puntos suspensivos */
+#qotSearch .qot-date-field,
+#qotSearch .qot-time-field{
+  min-width:0!important;min-height:112px!important;
+  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+}
+#qotSearch .qot-date-field label,
+#qotSearch .qot-time-field label{
+  margin:0 0 12px!important;color:#8b9188!important;
+  font-size:10px!important;font-weight:800!important;
+  letter-spacing:1.35px!important;line-height:1.3!important;
+}
+#qotSearch .qot-picker-trigger{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:9px!important;width:100%!important;min-width:0!important;
+  height:auto!important;min-height:54px!important;max-height:none!important;
+  padding:10px 12px!important;border:1px solid #dfe5dc!important;
+  border-radius:13px!important;background:#f8f8f3!important;
+  color:#24483e!important;white-space:normal!important;
+  text-align:left!important;box-sizing:border-box!important;
+}
+#qotSearch .qot-picker-trigger span{
+  display:block!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  color:#24483e!important;font-size:14px!important;font-weight:750!important;
+  line-height:1.3!important;white-space:normal!important;
+  text-overflow:clip!important;overflow-wrap:anywhere!important;
+}
+#qotSearch .qot-picker-trigger:after{
+  flex:0 0 8px!important;margin-left:auto!important;
+}
+#qotSearch .qot-picker-trigger:hover{
+  border-color:#c6ad7c!important;background:#fffefa!important;
+}
+#qotSearch .qot-picker-trigger:focus-visible{
+  outline:3px solid rgba(23,111,91,.13)!important;outline-offset:2px!important;
+}
+@media(max-width:620px){
+  #qotSearch .qot-date-field,
+  #qotSearch .qot-time-field{min-height:108px!important;padding:12px 11px!important}
+  #qotSearch .qot-picker-trigger{
+    min-height:52px!important;height:auto!important;max-height:none!important;
+    padding:10px 10px!important;gap:7px!important;
+  }
+  #qotSearch .qot-picker-trigger span{font-size:13px!important;line-height:1.3!important}
 }
 </style>
 
