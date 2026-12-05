@@ -493,9 +493,19 @@ footer strong{color:#fffaf1!important}
 </header>
 <main>
   <section class="hero">
+    <div class="hero-brand" aria-label="Qué Onda Travel">
+      <span class="hero-brand-symbol">QO</span>
+      <span class="hero-brand-name">QUÉ ONDA <small>TRAVEL</small></span>
+    </div>
     <div class="kicker" data-i18n="kicker">REAL TRIPS · REAL PEOPLE · LOS CABOS</div>
     <h1 data-i18n="headline">Good times. <span>Qué Onda</span> memories.</h1>
     <p class="intro" data-i18n="intro">The rides, the hidden gems, the unforgettable moments. See Los Cabos through the stories of travellers who came along with us.</p>
+    <div class="hero-proof" aria-hidden="true">
+      <span class="hero-stars">★★★★★</span>
+      <span class="hero-proof-line"></span>
+      <span class="hero-proof-label" data-i18n="heroProof">STORIES FROM THE ROAD</span>
+      <span class="hero-proof-line"></span>
+    </div>
   </section>
   <div class="feed-heading">
     <h2 data-i18n="feedTitle">Community experiences</h2>
@@ -546,7 +556,7 @@ footer strong{color:#fffaf1!important}
   const translations = {
     en: {
       MENU:"MENU",Home:"Home",Experiences:"Experiences","Book now":"Book now",Reviews:"Reviews",Contact:"Contact",
-      kicker:"REAL TRIPS · REAL PEOPLE · LOS CABOS",headline:"Good times. <span>Qué Onda</span> memories.",intro:"The rides, the hidden gems, the unforgettable moments. See Los Cabos through the stories of travellers who came along with us.",
+      kicker:"REAL TRIPS · REAL PEOPLE · LOS CABOS",headline:"Good times. <span>Qué Onda</span> memories.",intro:"The rides, the hidden gems, the unforgettable moments. See Los Cabos through the stories of travellers who came along with us.",heroProof:"STORIES FROM THE ROAD",
       feedTitle:"Community experiences",feedSubtitle:"A social-style feed · Photos, videos and recommendations",emptyFeed:"There are no approved posts yet.<br>Be one of the first to share your experience!",
       shareTitle:"Share your moment",formIntro:"Upload a photo or video from your trip, rate our service and tell the community about your experience.",
       yourName:"Your name",rating:"Your rating",tellUs:"Tell us about your experience",mediaLabel:"Photo or video (optional)",
@@ -560,7 +570,7 @@ footer strong{color:#fffaf1!important}
     },
     es: {
       MENU:"MENÚ",Home:"Inicio",Experiences:"Experiencias","Book now":"Reservar",Reviews:"Opiniones",Contact:"Contacto",
-      kicker:"VIAJES REALES · PERSONAS REALES · LOS CABOS",headline:"Buenos momentos. <span>Recuerdos Qué Onda.</span>",intro:"Los trayectos, los rincones favoritos y esos momentos que se quedan contigo. Descubre Los Cabos a través de las historias de quienes viajaron con nosotros.",
+      kicker:"VIAJES REALES · PERSONAS REALES · LOS CABOS",headline:"Buenos momentos. <span>Recuerdos Qué Onda.</span>",intro:"Los trayectos, los rincones favoritos y esos momentos que se quedan contigo. Descubre Los Cabos a través de las historias de quienes viajaron con nosotros.",heroProof:"HISTORIAS DEL CAMINO",
       feedTitle:"Experiencias de nuestra comunidad",feedSubtitle:"Un vistazo al estilo de un feed social · Fotos, videos y recomendaciones",emptyFeed:"Todavía no hay publicaciones aprobadas.<br>¡Sé de los primeros en compartir tu experiencia!",
       shareTitle:"Comparte tu momento",formIntro:"Sube una foto o video de tu viaje, califica nuestro servicio y cuéntale a la comunidad cómo fue tu experiencia.",
       yourName:"Tu nombre",rating:"Tu calificación",tellUs:"Cuéntanos tu experiencia",mediaLabel:"Foto o video (opcional)",
@@ -1011,6 +1021,103 @@ footer strong{color:#fffdf8!important}
  .hero h1{font-size:clamp(38px,9.5vw,49px)!important;letter-spacing:-1.1px!important;line-height:1.06!important;margin:13px auto 16px!important}
  .hero h1 span{display:inline!important}
  .hero .intro{font-size:16px!important;line-height:1.62!important}
+}
+</style>
+
+
+<style id="qot-reviews-hero-2026">
+/* Qué Onda Travel · Reviews hero / boutique editorial */
+.hero{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  padding:clamp(34px,5.2vw,66px) clamp(20px,5vw,64px) clamp(30px,4vw,48px)!important;
+  margin:0 0 34px!important;border:1px solid #d9c9aa!important;
+  border-radius:34px!important;
+  background:
+    radial-gradient(ellipse at 4% 100%,rgba(190,83,112,.10),transparent 31%),
+    radial-gradient(ellipse at 96% 8%,rgba(22,134,109,.12),transparent 32%),
+    linear-gradient(128deg,#fffdf8 0%,#faf6ed 58%,#edf3eb 100%)!important;
+  box-shadow:0 22px 58px rgba(23,63,55,.09),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.hero:before{
+  content:"";position:absolute;z-index:-1;right:-75px;top:-105px;width:310px;height:310px;
+  border-radius:50%;border:1px solid rgba(199,163,106,.20);
+  box-shadow:0 0 0 22px rgba(199,163,106,.035),0 0 0 48px rgba(199,163,106,.025);
+}
+.hero:after{
+  content:"";position:absolute;z-index:-1;left:-55px;bottom:-95px;width:210px;height:210px;
+  border-radius:50%;background:radial-gradient(circle,rgba(166,94,97,.10),transparent 70%);
+}
+.hero-brand{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:12px!important;margin:0 auto 25px!important;color:#173f37!important;
+}
+.hero-brand-symbol{
+  display:grid!important;place-items:center!important;width:43px!important;height:43px!important;
+  border:1px solid #c7a36a!important;border-radius:50%!important;
+  color:#173f37!important;font:italic 700 17px Georgia,serif!important;
+  letter-spacing:-1px!important;background:#fffaf1!important;
+  box-shadow:0 4px 12px rgba(23,63,55,.07)!important;
+}
+.hero-brand-name{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  font:800 19px/1 Arial,sans-serif!important;letter-spacing:2.3px!important;
+}
+.hero-brand-name small{
+  display:block!important;margin-top:6px!important;padding:0 9px!important;
+  border-top:1px solid #c7a36a!important;color:#a88755!important;
+  font:800 8px/1.8 Arial,sans-serif!important;letter-spacing:5px!important;
+}
+.hero .kicker{
+  display:inline-flex!important;align-items:center!important;gap:11px!important;
+  padding:11px 19px!important;margin:0 auto 17px!important;
+  border:1px solid rgba(166,94,97,.23)!important;border-radius:999px!important;
+  background:rgba(255,250,241,.88)!important;color:#a65e61!important;
+  font-size:10px!important;font-weight:850!important;letter-spacing:2.25px!important;
+  box-shadow:0 5px 16px rgba(23,63,55,.045)!important;
+}
+.hero .kicker:before,.hero .kicker:after{
+  content:"";display:block;width:7px;height:7px;border-radius:50%;
+  background:#16866d;box-shadow:0 0 0 4px rgba(22,134,109,.10);
+}
+.hero h1{
+  max-width:920px!important;margin:10px auto 20px!important;
+  color:#123f37!important;
+  font:italic 700 clamp(43px,6.5vw,76px)/1.01 Georgia,"Times New Roman",serif!important;
+  letter-spacing:-2.2px!important;text-wrap:balance!important;
+}
+.hero h1 span{
+  color:#b84d76!important;text-shadow:none!important;
+}
+.hero .intro{
+  max-width:720px!important;margin:0 auto!important;color:#526b63!important;
+  font-size:clamp(16px,1.9vw,20px)!important;font-weight:450!important;
+  line-height:1.72!important;text-wrap:balance!important;
+}
+.hero-proof{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:14px!important;margin:27px auto 0!important;
+}
+.hero-stars{color:#bd9451!important;font:20px/1 Georgia,serif!important;letter-spacing:4px!important}
+.hero-proof-line{display:block!important;width:clamp(24px,6vw,70px)!important;height:1px!important;background:#c7a36a!important;opacity:.8!important}
+.hero-proof-label{color:#8b7658!important;font:800 9px/1.2 Arial,sans-serif!important;letter-spacing:2px!important}
+@media(max-width:620px){
+ .hero{padding:30px 17px 27px!important;border-radius:25px!important;margin-bottom:27px!important}
+ .hero-brand{margin-bottom:21px!important}
+ .hero-brand-symbol{width:38px!important;height:38px!important}
+ .hero-brand-name{font-size:17px!important}
+ .hero .kicker{font-size:8px!important;letter-spacing:1.35px!important;padding:9px 11px!important;gap:7px!important}
+ .hero .kicker:before,.hero .kicker:after{width:6px;height:6px}
+ .hero h1{font-size:clamp(39px,10vw,51px)!important;letter-spacing:-1.2px!important;line-height:1.05!important;margin:11px auto 15px!important}
+ .hero .intro{font-size:15px!important;line-height:1.65!important}
+ .hero-proof{gap:9px!important;margin-top:22px!important}
+ .hero-stars{font-size:17px!important;letter-spacing:2px!important}
+ .hero-proof-label{font-size:8px!important;letter-spacing:1.2px!important}
+ .hero-proof-line{width:20px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero{animation:qotHeroReveal .65s ease-out both}
+ @keyframes qotHeroReveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 }
 </style>
 
