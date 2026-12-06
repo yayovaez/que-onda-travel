@@ -10855,3 +10855,71 @@ body .services .service .service-icon svg{
   body header .qot-language{gap:7px!important}
 }
 </style>
+
+<style id="qot-mobile-brand-top-controls-bottom">
+/* Mobile header: brand first, compact controls beneath */
+@media(max-width:760px){
+  body header{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    justify-items:stretch!important;
+    align-items:center!important;
+    align-content:center!important;
+    column-gap:12px!important;
+    row-gap:12px!important;
+    min-height:0!important;
+    padding:15px 18px 14px!important;
+  }
+  body header>.brand{
+    grid-column:1/-1!important;
+    grid-row:1!important;
+    order:0!important;
+    width:100%!important;
+    display:flex!important;
+    justify-content:center!important;
+    align-items:center!important;
+    margin:0!important;
+    text-align:center!important;
+  }
+  body header .qot-brand-lockup{
+    justify-content:center!important;
+    align-items:center!important;
+    width:max-content!important;
+    max-width:100%!important;
+    margin:0 auto!important;
+    gap:10px!important;
+  }
+  body header .qot-brand-lockup img{
+    width:43px!important;height:43px!important;flex:0 0 43px!important;
+  }
+  body header .qot-brand-wordmark{
+    align-items:center!important;
+    text-align:center!important;
+    font-size:18px!important;
+    line-height:1.06!important;
+  }
+  body header .qot-brand-wordmark small{
+    text-align:center!important;
+    margin-top:4px!important;
+  }
+  body header .brand-description{display:none!important}
+  body header>nav{
+    grid-column:1!important;
+    grid-row:2!important;
+    order:1!important;
+    justify-self:start!important;
+    display:flex!important;
+    width:auto!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  body header .qot-language{
+    grid-column:2!important;
+    grid-row:2!important;
+    order:2!important;
+    justify-self:end!important;
+    width:auto!important;
+    margin:0!important;
+  }
+}
+</style>
