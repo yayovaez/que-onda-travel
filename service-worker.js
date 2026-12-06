@@ -1,4 +1,4 @@
-const CACHE_NAME = "que-onda-travel-v20";
+const CACHE_NAME = "que-onda-travel-v21";
 const APP_SHELL = ["./", "./manifest.json", "./icons/icon.svg"];
 
 self.addEventListener("install", event => {
