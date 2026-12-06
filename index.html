@@ -7537,7 +7537,7 @@ window.qotCaboLocalDateTime = function (date) {
     const roundTripDiscount = multiplier === 2 ? 0.15 : 0;
     const roundTripTotal = Math.round(subtotal * (1 - roundTripDiscount));
     const roundTripSavings = subtotal - roundTripTotal;
-    const tiguanPromoDiscount = selectedVehicle.value === 'Tiguan' ? Math.round(5 * usdMxnRate) : 0;
+    const tiguanPromoDiscount = selectedVehicle.value === 'Tiguan' && airportTransfer && multiplier === 2 ? Math.round(5 * usdMxnRate) : 0;
     const total = Math.max(0, roundTripTotal - tiguanPromoDiscount);
     const savings = subtotal - total;
     const usdTotal = usdMxnRate ? (total / usdMxnRate).toFixed(2) : null;
