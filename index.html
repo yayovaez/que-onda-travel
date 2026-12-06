@@ -5184,9 +5184,10 @@ let bookingMap, pickupMarker, destinationMarker, airportMarker, routeLine;
 function initBookingMap(){
   if(!window.L||bookingMap)return;
   bookingMap=L.map('bookingMap',{scrollWheelZoom:false}).setView([23.15,-109.75],9);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,
-    attribution:'Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors',
+    subdomains:'abc',
+    attribution:'&copy; OpenStreetMap contributors',
     crossOrigin:true,
     updateWhenIdle:true,
     keepBuffer:3
@@ -7056,9 +7057,10 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    }
    previewMap=L.map('qotRoutePreviewMap',{zoomControl:true,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:true}).setView([23.02,-109.78],10);
    // OpenStreetMap estándar: calles y etiquetas legibles en escritorio y móvil.
-   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{
+   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,
-    attribution:'Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors',
+    subdomains:'abc',
+    attribution:'&copy; OpenStreetMap contributors',
     crossOrigin:true,
     updateWhenIdle:true,
     keepBuffer:3
@@ -7074,9 +7076,9 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    const icon=L.divIcon({className:'qot-jade-car-marker',html:'<span class="qot-jade-car"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 22l3-8c.7-2 2-3 4-3h14c2 0 3.3 1 4 3l3 8 3 3v10h-4v-4H11v4H7V25l3-3z" fill="#087f68" stroke="#fff" stroke-width="2"/><path d="M15 21l2.5-7h13l2.5 7z" fill="#dff5ed"/><circle cx="14" cy="30" r="3" fill="#fff"/><circle cx="34" cy="30" r="3" fill="#fff"/></svg></span>',iconSize:[46,46],iconAnchor:[23,23]});
    const marker=L.marker(path[0],{icon,interactive:false,zIndexOffset:1200}).addTo(previewMap);window.qotPreviewCarMarker=marker;
    const lengths=[];let total=0;for(let i=0;i<path.length;i++){const d=i?previewMap.distance(path[i-1],path[i]):0;lengths.push(d);total+=d;}if(!total)return;
-   const duration=Math.max(6500,Math.min(11500,total*1.25)),began=performance.now();
-   function frame(now){if(!marker._map)return;const progress=Math.min(1,(now-began)/duration),target=total*progress;let walked=0,pos=path[path.length-1];for(let i=1;i<path.length;i++){const seg=lengths[i];if(walked+seg>=target){const t=seg?(target-walked)/seg:0;pos=[path[i-1][0]+(path[i][0]-path[i-1][0])*t,path[i-1][1]+(path[i][1]-path[i-1][1])*t];break;}walked+=seg;}marker.setLatLng(pos);if(progress<1)window.qotPreviewCarFrame=requestAnimationFrame(frame);else{marker.setLatLng(path[0]);const next=performance.now();window.qotPreviewCarFrame=requestAnimationFrame(function loop(t){const p=Math.min(1,(t-next)/duration),d=total*p;let w=0,q=path[path.length-1];for(let i=1;i<path.length;i++){const seg=lengths[i];if(w+seg>=d){const f=seg?(d-w)/seg:0;q=[path[i-1][0]+(path[i][0]-path[i-1][0])*f,path[i-1][1]+(path[i][1]-path[i-1][1])*f];break;}w+=seg;}marker.setLatLng(q);if(p<1)window.qotPreviewCarFrame=requestAnimationFrame(loop);else window.qotPreviewCarFrame=requestAnimationFrame(frame);});}}
-   window.qotPreviewCarFrame=requestAnimationFrame(frame);
+   const duration=Math.max(6500,Math.min(11500,total*1.25));
+   function frame(now,cycleStart){if(!marker._map)return;const began=cycleStart||now,progress=Math.min(1,(now-began)/duration),target=total*progress;let walked=0,pos=path[path.length-1];for(let i=1;i<path.length;i++){const seg=lengths[i];if(walked+seg>=target){const t=seg?(target-walked)/seg:0;pos=[path[i-1][0]+(path[i][0]-path[i-1][0])*t,path[i-1][1]+(path[i][1]-path[i-1][1])*t];break;}walked+=seg;}marker.setLatLng(pos);if(progress<1)window.qotPreviewCarFrame=requestAnimationFrame(t=>frame(t,began));else window.qotPreviewCarFrame=requestAnimationFrame(t=>frame(t,t));}
+   window.qotPreviewCarFrame=requestAnimationFrame(t=>frame(t,t));
   }
   async function drawPreviewRoadRoute(){
    if(!previewMap||!previewPickupMarker||!previewDestinationMarker)return;
