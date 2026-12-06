@@ -4082,6 +4082,13 @@ footer{background:#102f29!important;color:#eee5d5!important;border-top:1px solid
  width:256px!important;height:256px!important;
 }
 #qotRoutePreviewMap .leaflet-tile-container{pointer-events:none}
+/* Leaflet tiles must keep their native dimensions; global image rules can distort them on iOS. */
+#bookingMap img.leaflet-tile,#qotRoutePreviewMap img.leaflet-tile{
+ max-width:none!important;max-height:none!important;
+ width:256px!important;height:256px!important;
+}
+#bookingMap .leaflet-tile-pane,#qotRoutePreviewMap .leaflet-tile-pane{z-index:200!important}
+#bookingMap.leaflet-container,#qotRoutePreviewMap.leaflet-container{background:#eaf0ed!important}
 </style>
 
 <style id="qot-uber-inspired-boutique-booking">
@@ -5181,14 +5188,13 @@ let bookingMap, pickupMarker, destinationMarker, airportMarker, routeLine;
 function initBookingMap(){
   if(!window.L||bookingMap)return;
   bookingMap=L.map('bookingMap',{scrollWheelZoom:false}).setView([23.15,-109.75],9);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{
-    maxZoom:16,
-    attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors'
-  }).addTo(bookingMap);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{
-    maxZoom:16,
-    pane:'overlayPane',
-    attribution:''
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,
+    subdomains:'abc',
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    crossOrigin:true,
+    updateWhenIdle:true,
+    keepBuffer:3
   }).addTo(bookingMap);
   airportMarker=L.marker([AIRPORT_SJD.latitude,AIRPORT_SJD.longitude]).addTo(bookingMap).bindPopup('Aeropuerto Internacional de Los Cabos (SJD) · punto fijo de encuentro');
   airportMarker.setIcon(makeMapIcon());
@@ -7054,13 +7060,14 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     languageSelector.addEventListener('change',function(){setTimeout(paintMapCopy,0);});
    }
    previewMap=L.map('qotRoutePreviewMap',{zoomControl:true,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:true}).setView([23.02,-109.78],10);
-   // OpenStreetMap estándar: no requiere API key ni muestra la marca de agua de CARTO.
-   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{
+   // OpenStreetMap estándar: calles y etiquetas legibles en escritorio y móvil.
+   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,
-    attribution:'Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors',
+    subdomains:'abc',
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     crossOrigin:true,
     updateWhenIdle:true,
-    keepBuffer:2
+    keepBuffer:3
    }).addTo(previewMap);
   }
   async function drawPreviewRoadRoute(){
