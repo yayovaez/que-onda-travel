@@ -5179,13 +5179,12 @@ let bookingMap, pickupMarker, destinationMarker, airportMarker, routeLine;
 function initBookingMap(){
   if(!window.L||bookingMap)return;
   bookingMap=L.map('bookingMap',{scrollWheelZoom:false}).setView([23.15,-109.75],9);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
-    maxZoom:20,
-    subdomains:'abcd',
-    attribution:'&copy; OpenStreetMap contributors &copy; CARTO',
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{
+    maxZoom:19,
+    attribution:'Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors',
     crossOrigin:true,
-    updateWhenIdle:false,
-    keepBuffer:4
+    updateWhenIdle:true,
+    keepBuffer:3
    }).addTo(bookingMap);
   airportMarker=L.marker([AIRPORT_SJD.latitude,AIRPORT_SJD.longitude]).addTo(bookingMap).bindPopup('Aeropuerto Internacional de Los Cabos (SJD) · punto fijo de encuentro');
   airportMarker.setIcon(makeMapIcon());
@@ -7052,13 +7051,12 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    }
    previewMap=L.map('qotRoutePreviewMap',{zoomControl:true,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:true}).setView([23.02,-109.78],10);
    // OpenStreetMap estándar: calles y etiquetas legibles en escritorio y móvil.
-   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
-    maxZoom:20,
-    subdomains:'abcd',
-    attribution:'&copy; OpenStreetMap contributors &copy; CARTO',
+   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{
+    maxZoom:19,
+    attribution:'Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors',
     crossOrigin:true,
-    updateWhenIdle:false,
-    keepBuffer:4
+    updateWhenIdle:true,
+    keepBuffer:3
    }).addTo(previewMap);
    // Recalcular el viewport tras insertar el mapa dinámico (Safari/iOS).
    requestAnimationFrame(function(){if(previewMap)previewMap.invalidateSize({pan:false});});
