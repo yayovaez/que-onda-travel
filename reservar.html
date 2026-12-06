@@ -1606,7 +1606,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <style id="qot-tiguan-five-dollar-promotion">
 .qot-tiguan-promo{display:inline-flex!important;align-items:center!important;width:fit-content!important;margin-top:8px!important;padding:7px 10px!important;border-radius:999px!important;background:linear-gradient(100deg,#fff0f5,#fce7ef)!important;color:#b72b69!important;font-size:10px!important;font-weight:900!important;letter-spacing:.25px!important;border:1px solid rgba(183,43,105,.16)!important}
-.qot-tiguan-payment-note{margin:10px 0 0;padding:11px 13px;border:1px solid #efd2df;border-radius:13px;background:linear-gradient(100deg,#fff4f8,#fffaf5);color:#a52c66;font-size:12px;font-weight:800;line-height:1.5}
 .qot-success-promo{display:inline-flex;margin:8px 0 0;padding:8px 12px;border-radius:999px;background:#fff0f5;border:1px solid #efd2df;color:#a52c66;font-size:11px;font-weight:850}
 @media(prefers-reduced-motion:no-preference){.qot-tiguan-promo{animation:qotPromoPulse 2.8s ease-in-out infinite}@keyframes qotPromoPulse{0%,100%{box-shadow:0 0 0 rgba(183,43,105,0)}50%{box-shadow:0 4px 13px rgba(183,43,105,.12)}}}
 </style>
@@ -1658,7 +1657,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  <div><label for="customerPhone">Teléfono / WhatsApp *</label><input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" minlength="7" maxlength="30" required></div>
  
 </div>
-<fieldset class="payment-choice"><legend>¿Cómo te gustaría pagar tu traslado?</legend><div class="payment-options"><label class="payment-option"><input type="radio" name="paymentMethod" value="cash" required><span><strong>💵 Pagar al finalizar el viaje</strong><small>Realiza tu pago directamente con el conductor al concluir tu traslado.</small></span></label><label class="payment-option"><input type="radio" name="paymentMethod" value="card" required><span><strong>💳 Tarjeta</strong><small>Paga en línea de forma segura con Mercado Pago.</small></span></label></div><p class="payment-help">Elige tu forma de pago para continuar con la solicitud.</p><p id="qotTiguanPromoNote" class="qot-tiguan-payment-note" hidden></p></fieldset>
+<fieldset class="payment-choice"><legend>¿Cómo te gustaría pagar tu traslado?</legend><div class="payment-options"><label class="payment-option"><input type="radio" name="paymentMethod" value="cash" required><span><strong>💵 Pagar al finalizar el viaje</strong><small>Realiza tu pago directamente con el conductor al concluir tu traslado.</small></span></label><label class="payment-option"><input type="radio" name="paymentMethod" value="card" required><span><strong>💳 Tarjeta</strong><small>Paga en línea de forma segura con Mercado Pago.</small></span></label></div><p class="payment-help">Elige tu forma de pago para continuar con la solicitud.</p></fieldset>
  <button id="continueMercadoPago" class="submit" type="button" hidden style="background:#ffc439;color:#123047;box-shadow:none">Continuar con <strong>Mercado Pago</strong> →</button>
 <p class="consent">Si eliges efectivo, tu solicitud llegará al panel de reservas y pagarás al finalizar el viaje. Si eliges tarjeta, pagarás de forma segura en Mercado Pago. Tu reservación se registrará únicamente después de confirmar el pago. La tarifa se calculará y validará antes de cobrar.</p>
 <button id="sendReservation" class="submit" type="submit">Enviar solicitud de reservación</button>
@@ -1810,8 +1809,6 @@ async function render(){
   const button=document.createElement('button');button.type='button';button.textContent=available?(en?'Choose this vehicle':'Elegir este vehículo'):(en?'Unavailable':'No disponible');button.disabled=!available;
   button.addEventListener('click',()=>{
    selected=v;
-   const promoNote=document.getElementById('qotTiguanPromoNote');
-   if(promoNote){promoNote.hidden=v.name!=='Tiguan';promoNote.textContent=v.name==='Tiguan'?(en?'Special offer: $5 USD off the black Tiguan. The discount is already included in your total.':'Promoción especial: $5 USD de descuento en la Tiguan negra. El descuento ya está aplicado a tu total.'):'';}
    document.querySelectorAll('.vehicle').forEach(x=>x.classList.toggle('selected',x===card));
    document.querySelectorAll('.vehicle button').forEach(x=>{if(!x.disabled)x.textContent=en?'Choose this vehicle':'Elegir este vehículo';});
    button.textContent=en?'Vehicle selected':'Vehículo seleccionado';
