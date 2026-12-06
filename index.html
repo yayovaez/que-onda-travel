@@ -5,6 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Qué Onda Travel: experiencias mexicanas y transporte privado en Los Cabos.">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
 <title>Qué Onda Travel | Discover Los Cabos</title>
 
 <style>
@@ -4795,9 +4798,10 @@ footer p{font-size:11px!important;line-height:1.6!important}
 
 <header>
   <div class="brand">
-    <div>
-      <div class="brand-logo">Qué Onda<span>TRAVEL</span></div>
-    </div>
+    <a class="qot-brand-lockup" href="./" aria-label="Qué Onda Travel — inicio">
+      <img src="./icons/icon.svg" alt="" width="48" height="48">
+      <span class="qot-brand-wordmark">QUÉ ONDA<small>TRAVEL</small></span>
+    </a>
     <div class="brand-description">
       Mexican Experiences<br>
       with Private Transportation
@@ -5118,7 +5122,7 @@ function initBookingMap(){
     attribution:''
   }).addTo(bookingMap);
   airportMarker=L.marker([AIRPORT_SJD.latitude,AIRPORT_SJD.longitude]).addTo(bookingMap).bindPopup('Aeropuerto Internacional de Los Cabos (SJD) · punto fijo de encuentro');
-  airportMarker.setIcon(L.divIcon({className:'',html:'<div style="background:#c9a45b;border:2px solid white;border-radius:50%;width:18px;height:18px;box-shadow:0 1px 7px #0008"></div>',iconSize:[18,18],iconAnchor:[9,9]}));
+  airportMarker.setIcon(makeMapIcon());
   bookingMap.on('click',(event)=>{
     const kind=activeRouteField;
     const point={longitude:event.latlng.lng,latitude:event.latlng.lat,label:kind==='pickup'?'Punto de recogida seleccionado en el mapa':'Destino seleccionado en el mapa'};
@@ -5132,18 +5136,15 @@ function initBookingMap(){
   });
   setTimeout(()=>bookingMap.invalidateSize(),250);
 }
-function makeMapIcon(color){
-  return L.divIcon({
-    className:'',
-    html:'<div style="width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:'+color+';border:2px solid #f7ead2;box-shadow:0 0 0 4px rgba(201,164,91,.20),0 4px 12px #000b"></div>',
-    iconSize:[22,22],iconAnchor:[11,22]
-  });
+function makeMapIcon(){
+  const mark='<span style="display:grid;place-items:center;width:38px;height:38px;border:1px solid #e7eaf0;border-radius:13px;background:#fff;box-shadow:0 5px 15px rgba(10,31,54,.24);position:relative"><svg viewBox="0 0 100 100" width="31" height="31" aria-hidden="true"><path d="M50 10C27 10 12 27 12 50s15 40 38 40c10 0 19-3 26-9L91 96 78 76c7-7 10-16 10-26C88 27 73 10 50 10Zm0 13c16 0 25 11 25 27S66 77 50 77 25 66 25 50s9-27 25-27Z" fill="#102d49" fill-rule="evenodd"/><path d="M17 83c18-12 38-12 61-1-17 12-42 14-61 1Z" fill="#16a6ad"/></svg><i style="position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%;background:#e34d8a"></i></span>';
+  return L.divIcon({className:'qot-map-brand-marker',html:mark,iconSize:[38,38],iconAnchor:[19,19],popupAnchor:[0,-19]});
 }
 function updateMapMarker(kind,point){
   if(!bookingMap||!point)return;
   const isPickup=kind==='pickup';
   let marker=isPickup?pickupMarker:destinationMarker;
-  if(!marker)marker=L.marker([point.latitude,point.longitude],{draggable:true,icon:makeMapIcon(isPickup?'#4d9b83':'#c9a45b')}).addTo(bookingMap);
+  if(!marker)marker=L.marker([point.latitude,point.longitude],{draggable:true,icon:makeMapIcon()}).addTo(bookingMap);
   marker.setLatLng([point.latitude,point.longitude]).bindPopup(isPickup?'Punto de recogida':'Destino');
   marker.off('dragend');
   marker.on('dragend',()=>{
@@ -7051,8 +7052,7 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    const selectedName=String(item.name||item.detail||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
    const nameTarget=document.getElementById(kind==='pickup'?'qotMapPickupName':'qotMapDestinationName');
    if(nameTarget)nameTarget.textContent=item.name||item.detail||'—';
-   const color=kind==='pickup'?'#15966e':'#d94b86';
-   const icon=L.divIcon({className:'qot-preview-marker-wrap',html:'<span style="display:grid;place-items:center;width:30px;height:30px;border:3px solid #fff;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:'+color+';box-shadow:0 3px 10px #183b3b55"><i style="font-style:normal;color:#fff;font-size:13px;transform:rotate(45deg)">'+(kind==='pickup'?'A':'B')+'</i></span>',iconSize:[30,30],iconAnchor:[15,30]});
+   const icon=makeMapIcon();
    const marker=L.marker(latlng,{icon,qotName:String(item.name||item.detail||'')}).bindPopup('<strong>'+(kind==='pickup'?'Recogida':'Destino')+'</strong><br>'+selectedName);
    if(kind==='pickup'){if(previewPickupMarker)previewMap.removeLayer(previewPickupMarker);previewPickupMarker=marker.addTo(previewMap);}
    else{if(previewDestinationMarker)previewMap.removeLayer(previewDestinationMarker);previewDestinationMarker=marker.addTo(previewMap);}
@@ -9771,6 +9771,15 @@ header .brand-logo span{color:#e7c98f!important}
 </style>
 
 </body>
+
+<style id="qot-new-minimal-brand">
+.qot-brand-lockup{display:flex;align-items:center;gap:12px;text-decoration:none!important;color:#fff!important}
+.qot-brand-lockup img{display:block;width:48px;height:48px;border-radius:13px;box-shadow:0 3px 12px rgba(0,0,0,.14)}
+.qot-brand-wordmark{display:flex;flex-direction:column;font-family:Arial,sans-serif;font-size:20px;font-weight:800;letter-spacing:.08em;line-height:1.05;color:#fff}
+.qot-brand-wordmark small{margin-top:5px;font-size:10px;font-weight:700;letter-spacing:.42em;color:#31b3b6}
+.qot-map-brand-marker{background:transparent!important;border:0!important}
+@media(max-width:620px){.qot-brand-lockup img{width:42px;height:42px}.qot-brand-wordmark{font-size:17px}}
+</style>
 </html>
 
 
