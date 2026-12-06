@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#063744"/>
-<circle cx="256" cy="256" r="190" fill="#fff1df"/>
-<path d="M92 326c75-10 127-48 164-112 39 64 90 102 164 112-68 77-258 77-328 0Z" fill="#087f88"/>
-<path d="M256 115c-42 47-62 89-62 126 0 37 25 64 62 64s62-27 62-64c0-37-20-79-62-126Z" fill="#f02d91"/>
-<path d="M256 176v82" stroke="#fff1df" stroke-width="15" stroke-linecap="round"/>
-<text x="256" y="405" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-weight="bold" fill="#063744">QUÉ ONDA</text>
+<rect width="512" height="512" rx="112" fill="#ffffff"/>
+<path d="M256 66c-107 0-190 83-190 190s83 190 190 190c48 0 91-17 124-47l59 59-38-70c28-34 45-80 45-132 0-107-83-190-190-190Zm0 57c76 0 133 57 133 133s-57 133-133 133-133-57-133-133 57-133 133-133Z" fill="#102d49" fill-rule="evenodd"/>
+<path d="M99 369c76-51 159-51 255-4-72 51-177 59-255 4Z" fill="#16a6ad"/>
+<path d="M390 91l18 18" stroke="#e34d8a" stroke-width="12" stroke-linecap="round"/>
 </svg>
