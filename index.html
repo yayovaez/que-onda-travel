@@ -7387,7 +7387,11 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    }
    if(!date||!time){
     status.textContent='Selecciona la fecha y la hora de tu viaje.';
-    (!date?byId('qotDate'):byId('qotTime')).focus();return;
+    const pickerKind=!date?'date':'time';
+    const customPicker=form.querySelector('[data-qot-picker-kind="'+pickerKind+'"]');
+    if(customPicker)customPicker.click();
+    else (!date?byId('qotDate'):byId('qotTime')).focus();
+    return;
    }
    const selectedDateTime=date+'T'+time;
    const caboNow=window.qotCaboLocalDateTime?window.qotCaboLocalDateTime(new Date()):new Date().toISOString().slice(0,16);
