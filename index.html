@@ -10589,4 +10589,116 @@ body .services .service .service-icon svg{
   #qotSearch .qot-search-field,#qotSearch .qot-search-button{transition:none!important}
   #qotSearch .qot-search-heading,#qotSearch .qot-search-field{animation:none!important}
 }
+
+/* Qué Onda Travel · microinteracciones premium SOLO en mapa y buscador de destinos */
+@keyframes qotRouteSoftIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes qotRouteGlow{0%,100%{box-shadow:0 8px 24px rgba(15,76,72,.07)}50%{box-shadow:0 12px 30px rgba(15,76,72,.13)}}
+.booking-route-selector{
+  border:1px solid #e8ddd0!important;
+  border-radius:23px!important;
+  background:linear-gradient(145deg,#fffefa 0%,#f8f5ef 55%,#f2f8f5 100%)!important;
+  box-shadow:0 12px 34px rgba(48,54,47,.08)!important;
+  animation:qotRouteSoftIn .55s cubic-bezier(.2,.75,.25,1) both;
+  transition:box-shadow .28s ease,border-color .28s ease,transform .28s ease;
+}
+.booking-route-selector:hover{border-color:#d9c8b3!important;box-shadow:0 16px 38px rgba(48,54,47,.11)!important}
+.booking-route-title{color:#244e49!important}
+.booking-route-step{
+  background:linear-gradient(145deg,#fce8f0,#e8f5ef)!important;
+  color:#bd3973!important;border:1px solid rgba(189,57,115,.10);
+  box-shadow:0 4px 12px rgba(189,57,115,.08);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.booking-route-selector:hover .booking-route-step{transform:translateY(-2px) rotate(-3deg);box-shadow:0 7px 16px rgba(189,57,115,.14)}
+.booking-route-field{
+  border:1px solid #e9e2d8!important;border-radius:16px!important;
+  background:rgba(255,255,255,.88)!important;
+  box-shadow:0 3px 12px rgba(48,54,47,.025);
+  transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.booking-route-field:focus-within{
+  border-color:#d889aa!important;
+  box-shadow:0 0 0 4px rgba(211,105,151,.11),0 8px 20px rgba(48,54,47,.07)!important;
+  transform:translateY(-2px);
+}
+.booking-route-field label{color:#697a72!important}
+.booking-route-field input{color:#244e49!important}
+.booking-route-swap{
+  border-color:#ead9df!important;background:#fff8fb!important;color:#a83d70!important;
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.booking-route-swap:hover{background:#fcecf3!important;transform:translateY(-2px);box-shadow:0 5px 12px rgba(168,61,112,.10)}
+.booking-quick-picks>span{color:#a17b69!important}
+.booking-quick-pick-list button{
+  border-color:#e8ddd2!important;background:#fffefa!important;color:#49665d!important;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.booking-quick-pick-list button:hover,.booking-quick-pick-list button:focus{
+  border-color:#d58cac!important;background:#fff5f8!important;
+  transform:translateY(-2px);box-shadow:0 5px 13px rgba(189,57,115,.09);
+}
+.mapbox-suggestions{
+  border-color:#ead8df!important;border-radius:18px!important;
+  box-shadow:0 18px 42px rgba(38,57,49,.16)!important;
+}
+.mapbox-suggestions button{transition:background .18s ease,padding-left .18s ease}
+.mapbox-suggestions button:hover,.mapbox-suggestions button:focus{
+  background:#fff4f8!important;padding-left:19px;
+}
+.mapbox-suggestions button span{color:#244e49!important}
+.mapbox-suggestions small{color:#78877f!important}
+.booking-map-panel{
+  border-color:#e8ddd0!important;border-radius:20px!important;
+  background:linear-gradient(145deg,#fffefa 0%,#f7f4ed 100%)!important;
+  box-shadow:0 12px 30px rgba(48,54,47,.07);
+  animation:qotRouteSoftIn .45s ease both;
+}
+.booking-map-heading{color:#244e49!important}
+.booking-map-heading small{color:#7b8981!important}
+#bookingMap{
+  border:1px solid #e5dbce;border-radius:16px!important;
+  box-shadow:0 8px 22px rgba(39,52,45,.10);
+  transition:box-shadow .25s ease;
+}
+#bookingMap:hover{box-shadow:0 12px 28px rgba(39,52,45,.14)}
+.quick-location-tools{
+  border:1px solid #eadfd5!important;border-radius:15px!important;
+  background:#fffaf6!important;
+}
+.quick-location-label{color:#b44c7c!important}
+.quick-location-buttons button{
+  border:1px solid #e7d9ce!important;border-radius:20px!important;
+  background:#fff!important;color:#49665d!important;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.quick-location-buttons button:hover,.quick-location-buttons button:focus{
+  background:#fff3f7!important;border-color:#d58cac!important;color:#a83d70!important;
+  transform:translateY(-2px);box-shadow:0 5px 12px rgba(168,61,112,.09);
+}
+.quick-location-tools>small{color:#7d8982!important}
+.booking-map-actions button{
+  border-color:#d9c4b5!important;border-radius:22px!important;
+  background:#fff!important;color:#49665d!important;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease;
+}
+.booking-map-actions button:hover{background:#fff1f6!important;border-color:#d58cac!important;transform:translateY(-2px)}
+.booking-map-legend{color:#718078!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{
+  background:#fffefa!important;color:#244e49!important;border:1px solid #e5d8cb!important;
+  box-shadow:0 8px 22px rgba(39,52,45,.13)!important;
+}
+.leaflet-control-attribution{background:rgba(255,254,250,.88)!important;color:#78877f!important}
+.leaflet-control-attribution a{color:#a34b75!important}
+.mapbox-route-status{transition:opacity .2s ease,color .2s ease}
+@media(max-width:620px){
+  .booking-route-selector{border-radius:19px!important;padding:14px!important}
+  .booking-route-field{border-radius:14px!important}
+  #bookingMap{border-radius:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .booking-route-selector,.booking-map-panel{animation:none!important}
+  .booking-route-selector,.booking-route-step,.booking-route-field,.booking-route-swap,
+  .booking-quick-pick-list button,.mapbox-suggestions button,#bookingMap,
+  .quick-location-buttons button,.booking-map-actions button{transition:none!important}
+}
 </style>
