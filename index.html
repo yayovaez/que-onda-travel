@@ -4073,6 +4073,17 @@ footer{background:#102f29!important;color:#eee5d5!important;border-top:1px solid
 @media(max-width:620px){#qotSearch .qot-route-preview{padding:13px;border-radius:20px}#qotSearch .qot-route-preview-head{gap:8px}#qotRoutePreviewMap{height:220px}#qotSearch .qot-route-point{padding:9px 8px}#qotSearch .qot-route-point strong{font-size:11px}}
 </style>
 
+<style id="qot-leaflet-preview-render-fix">
+/* Asegura que Leaflet pueda pintar todos sus mosaicos dentro del mapa de vista previa */
+#qotRoutePreviewMap .leaflet-container{background:#eaf2ee!important}
+#qotRoutePreviewMap .leaflet-tile-pane{z-index:200!important}
+#qotRoutePreviewMap img.leaflet-tile{
+ max-width:none!important;max-height:none!important;
+ width:256px!important;height:256px!important;
+}
+#qotRoutePreviewMap .leaflet-tile-container{pointer-events:none}
+</style>
+
 <style id="qot-uber-inspired-boutique-booking">
 /* Booking search refresh: familiar, effortless flow with Qué Onda's boutique identity */
 #qotSearch{
@@ -7044,10 +7055,12 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    }
    previewMap=L.map('qotRoutePreviewMap',{zoomControl:true,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:true}).setView([23.02,-109.78],10);
    // OpenStreetMap estándar: no requiere API key ni muestra la marca de agua de CARTO.
-   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{
     maxZoom:19,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',
-    crossOrigin:true
+    attribution:'Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors',
+    crossOrigin:true,
+    updateWhenIdle:true,
+    keepBuffer:2
    }).addTo(previewMap);
   }
   async function drawPreviewRoadRoute(){
