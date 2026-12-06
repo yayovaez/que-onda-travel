@@ -4079,12 +4079,11 @@ footer{background:#102f29!important;color:#eee5d5!important;border-top:1px solid
 #bookingMap .leaflet-tile-pane,#qotRoutePreviewMap .leaflet-tile-pane{z-index:200!important}
 #bookingMap .leaflet-tile,#qotRoutePreviewMap .leaflet-tile{max-width:none!important;max-height:none!important}
 .qot-jade-car-marker{background:transparent!important;border:0!important}
-.qot-jade-car{display:grid;place-items:center;width:46px;height:46px;border:2px solid #fff;border-radius:50%;background:rgba(8,127,104,.16);box-shadow:0 5px 15px rgba(5,73,59,.28);animation:qotJadeCarPulse 1.5s ease-in-out infinite}
-.qot-jade-car svg{width:35px;height:35px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
-@keyframes qotJadeCarPulse{0%,100%{transform:scale(.94)}50%{transform:scale(1.08)}}
-.qot-route-animated{stroke-dasharray:11 9;animation:qotRouteDash 1.1s linear infinite}
-@keyframes qotRouteDash{to{stroke-dashoffset:-40}}
-@media(prefers-reduced-motion:reduce){.qot-jade-car,.qot-route-animated{animation:none!important}}
+.qot-jade-car{display:grid;place-items:center;width:38px;height:38px;border:2px solid #fff;border-radius:50%;background:#fff;box-shadow:0 3px 11px rgba(25,55,47,.24)}
+.qot-jade-car svg{width:29px;height:29px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+#qotRoutePreviewMap .qot-route-flow{stroke-dasharray:2 13;animation:qotRouteFlow 2.8s linear infinite}
+@keyframes qotRouteFlow{to{stroke-dashoffset:-30}}
+@media(prefers-reduced-motion:reduce){.qot-jade-car,#qotRoutePreviewMap .qot-route-flow{animation:none!important}}
 </style>
 
 <style id="qot-uber-inspired-boutique-booking">
@@ -7073,12 +7072,13 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    if(!previewMap||!Array.isArray(path)||path.length<2)return;
    if(window.qotPreviewCarFrame)cancelAnimationFrame(window.qotPreviewCarFrame);
    if(window.qotPreviewCarMarker){previewMap.removeLayer(window.qotPreviewCarMarker);window.qotPreviewCarMarker=null;}
-   const icon=L.divIcon({className:'qot-jade-car-marker',html:'<span class="qot-jade-car"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 22l3-8c.7-2 2-3 4-3h14c2 0 3.3 1 4 3l3 8 3 3v10h-4v-4H11v4H7V25l3-3z" fill="#087f68" stroke="#fff" stroke-width="2"/><path d="M15 21l2.5-7h13l2.5 7z" fill="#dff5ed"/><circle cx="14" cy="30" r="3" fill="#fff"/><circle cx="34" cy="30" r="3" fill="#fff"/></svg></span>',iconSize:[46,46],iconAnchor:[23,23]});
-   const marker=L.marker(path[0],{icon,interactive:false,zIndexOffset:1200}).addTo(previewMap);window.qotPreviewCarMarker=marker;
-   const lengths=[];let total=0;for(let i=0;i<path.length;i++){const d=i?previewMap.distance(path[i-1],path[i]):0;lengths.push(d);total+=d;}if(!total)return;
-   const duration=Math.max(6500,Math.min(11500,total*1.25));
-   function frame(now,cycleStart){if(!marker._map)return;const began=cycleStart||now,progress=Math.min(1,(now-began)/duration),target=total*progress;let walked=0,pos=path[path.length-1];for(let i=1;i<path.length;i++){const seg=lengths[i];if(walked+seg>=target){const t=seg?(target-walked)/seg:0;pos=[path[i-1][0]+(path[i][0]-path[i-1][0])*t,path[i-1][1]+(path[i][1]-path[i-1][1])*t];break;}walked+=seg;}marker.setLatLng(pos);if(progress<1)window.qotPreviewCarFrame=requestAnimationFrame(t=>frame(t,began));else window.qotPreviewCarFrame=requestAnimationFrame(t=>frame(t,t));}
-   window.qotPreviewCarFrame=requestAnimationFrame(t=>frame(t,t));
+   const icon=L.divIcon({className:'qot-jade-car-marker',html:'<span class="qot-jade-car"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 23l3-9c.6-1.8 2-3 4-3h12c2 0 3.4 1.2 4 3l3 9 3 3v9h-4v-4H12v4H8v-9z" fill="#087f68"/><path d="M16 21l2.2-7h11.6l2.2 7z" fill="#e9f7f2"/><path d="M13 25h22" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="30" r="2" fill="#fff"/><circle cx="33" cy="30" r="2" fill="#fff"/></svg></span>',iconSize:[38,38],iconAnchor:[19,19]});
+   const marker=L.marker(path[0],{icon,interactive:false,zIndexOffset:1000}).addTo(previewMap);window.qotPreviewCarMarker=marker;
+   const cumulative=[0];let total=0;for(let i=1;i<path.length;i++){total+=previewMap.distance(path[i-1],path[i]);cumulative.push(total);}if(total<1)return;
+   const duration=Math.max(8500,Math.min(15000,total*1.7)),pause=650,cycle=duration*2+pause*2;
+   function positionAt(distance){let lo=1,hi=cumulative.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(cumulative[mid]<distance)lo=mid+1;else hi=mid;}const i=lo,segment=cumulative[i]-cumulative[i-1],t=segment?(distance-cumulative[i-1])/segment:0;return [path[i-1][0]+(path[i][0]-path[i-1][0])*t,path[i-1][1]+(path[i][1]-path[i-1][1])*t];}
+   const started=performance.now();function tick(now){if(!marker._map)return;const elapsed=(now-started)%cycle;let distance;if(elapsed<duration)distance=total*elapsed/duration;else if(elapsed<duration+pause)distance=total;else if(elapsed<duration*2+pause)distance=total*(1-(elapsed-duration-pause)/duration);else distance=0;marker.setLatLng(positionAt(distance));window.qotPreviewCarFrame=requestAnimationFrame(tick);}
+   window.qotPreviewCarFrame=requestAnimationFrame(tick);
   }
   async function drawPreviewRoadRoute(){
    if(!previewMap||!previewPickupMarker||!previewDestinationMarker)return;
@@ -7090,9 +7090,10 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
    try{const response=await fetch(url,{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Routing unavailable');const data=await response.json();if(requestId!==previewRouteRequest)return;const coords=data?.routes?.[0]?.geometry?.coordinates;if(data?.code==='Ok'&&Array.isArray(coords)&&coords.length>1)points=coords.map(p=>[Number(p[1]),Number(p[0])]);}
    catch(error){if(requestId!==previewRouteRequest)return;console.warn('[Qué Onda Travel] Ruta de respaldo en línea directa:',error);}
    if(requestId!==previewRouteRequest)return;
-   const casing=L.polyline(points,{color:'#fffefa',weight:11,opacity:.98,lineCap:'round',lineJoin:'round'}).addTo(previewMap);
-   const road=L.polyline(points,{color:'#087f68',weight:6,opacity:1,lineCap:'round',lineJoin:'round',className:'qot-route-animated'}).addTo(previewMap);
-   previewRouteLine=L.layerGroup([casing,road]).addTo(previewMap);previewMap.fitBounds(road.getBounds().pad(.22),{maxZoom:14,animate:true});animatePreviewCar(points);
+   const casing=L.polyline(points,{color:'#fffefa',weight:9,opacity:.96,lineCap:'round',lineJoin:'round'}).addTo(previewMap);
+   const road=L.polyline(points,{color:'#087f68',weight:4.5,opacity:.96,lineCap:'round',lineJoin:'round'}).addTo(previewMap);
+   const flow=L.polyline(points,{color:'#d8f0e8',weight:2,opacity:.72,lineCap:'round',lineJoin:'round',dashArray:'2 13',className:'qot-route-flow'}).addTo(previewMap);
+   previewRouteLine=L.layerGroup([casing,road,flow]).addTo(previewMap);previewMap.fitBounds(road.getBounds().pad(.22),{maxZoom:14,animate:true});animatePreviewCar(points);
    const live=previewMapBox?.querySelector('[data-qot-map-live]');if(live)live.textContent=mapLang()==='en'?(airport?'LOS CABOS · AIRPORT ROUTE':'LOS CABOS · LIVE ROUTE'):(airport?'LOS CABOS · RUTA AL AEROPUERTO':'LOS CABOS · RUTA EN VIVO');
   }
   function updatePreviewMap(kind,item){
