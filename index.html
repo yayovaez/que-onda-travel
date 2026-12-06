@@ -4074,22 +4074,12 @@ footer{background:#102f29!important;color:#eee5d5!important;border-top:1px solid
 </style>
 
 <style id="qot-leaflet-preview-render-fix">
-/* Asegura que Leaflet pueda pintar todos sus mosaicos dentro del mapa de vista previa */
-#qotRoutePreviewMap .leaflet-container{background:#eaf2ee!important}
-#qotRoutePreviewMap .leaflet-tile-pane{z-index:200!important}
-#qotRoutePreviewMap img.leaflet-tile{
- max-width:none!important;max-height:none!important;
- width:256px!important;height:256px!important;
-}
-#qotRoutePreviewMap .leaflet-tile-container{pointer-events:none}
-/* Leaflet tiles must keep their native dimensions; global image rules can distort them on iOS. */
-#bookingMap img.leaflet-tile,#qotRoutePreviewMap img.leaflet-tile{
- max-width:none!important;max-height:none!important;
- width:256px!important;height:256px!important;
-}
-/* Keep Leaflet's native pane stacking; custom stacking can hide raster tiles on iOS. */
+/* Leaflet controls its own tile sizing and pane stacking. Do not override either on iOS. */
 #bookingMap.leaflet-container,#qotRoutePreviewMap.leaflet-container{background:#eaf0ed!important}
-#bookingMap .leaflet-tile-pane,#qotRoutePreviewMap .leaflet-tile-pane{z-index:auto!important}
+#bookingMap .leaflet-tile-pane,#qotRoutePreviewMap .leaflet-tile-pane{z-index:200!important}
+#bookingMap .leaflet-tile,#qotRoutePreviewMap .leaflet-tile{
+ max-width:none!important;max-height:none!important;
+}
 </style>
 
 <style id="qot-uber-inspired-boutique-booking">
