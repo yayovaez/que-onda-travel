@@ -7060,6 +7060,9 @@ input:focus,select:focus,textarea:focus{border-color:#0b8985!important;box-shado
     updateWhenIdle:false,
     keepBuffer:4
    }).addTo(previewMap);
+   // Recalcular el viewport tras insertar el mapa dinámico (Safari/iOS).
+   requestAnimationFrame(function(){if(previewMap)previewMap.invalidateSize({pan:false});});
+   setTimeout(function(){if(previewMap)previewMap.invalidateSize({pan:false});},320);
   }
   async function drawPreviewRoadRoute(){
    if(!previewMap||!previewPickupMarker||!previewDestinationMarker)return;
