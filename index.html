@@ -10771,3 +10771,64 @@ body .services .service .service-icon svg{
   .quick-location-buttons button,.booking-map-actions button{transition:none!important}
 }
 </style>
+
+
+<style id="qot-mobile-centered-brand">
+/* Mobile header: centered brand on its own row; controls stay balanced below */
+@media(max-width:760px){
+  body header{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    justify-items:center!important;
+    align-content:center!important;
+    row-gap:17px!important;
+    min-height:0!important;
+    padding:19px 18px 17px!important;
+  }
+  body header>.brand{
+    order:0!important;
+    display:flex!important;
+    justify-content:center!important;
+    align-items:center!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    text-align:center!important;
+  }
+  body header .qot-brand-lockup{
+    justify-content:center!important;
+    align-items:center!important;
+    width:max-content!important;
+    max-width:100%!important;
+    margin:0 auto!important;
+    gap:11px!important;
+  }
+  body header .qot-brand-lockup img{
+    width:46px!important;height:46px!important;flex:0 0 46px!important;
+  }
+  body header .qot-brand-wordmark{
+    align-items:center!important;
+    text-align:center!important;
+    font-size:19px!important;
+    line-height:1.08!important;
+    letter-spacing:.09em!important;
+  }
+  body header .qot-brand-wordmark small{
+    width:100%!important;
+    text-align:center!important;
+    letter-spacing:.46em!important;
+    margin-top:5px!important;
+  }
+  body header .brand-description{display:none!important}
+  body header>nav{
+    order:1!important;
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    justify-content:space-between!important;
+    align-items:center!important;
+    gap:10px!important;
+    margin:0!important;
+  }
+}
+</style>
