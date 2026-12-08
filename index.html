@@ -9946,6 +9946,10 @@ header .brand-logo span{color:#e7c98f!important}
   const form = document.getElementById("qot-ai-concierge-form");
   const input = document.getElementById("qot-ai-concierge-input");
   const send = document.getElementById("qot-ai-concierge-send");
+  // Prevent iOS Safari from restoring focus and opening the keyboard with the panel.
+  input.readOnly = true;
+  input.addEventListener("pointerdown", () => { input.readOnly = false; });
+  input.addEventListener("touchstart", () => { input.readOnly = false; }, {passive:true});
   const quick = document.getElementById("qot-ai-concierge-quick");
   const history = [];
   let busy = false;
@@ -9970,11 +9974,16 @@ header .brand-logo span{color:#e7c98f!important}
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
   function openChat() {
+    input.readOnly = true;
+    input.blur();
+    if (document.activeElement && document.activeElement !== launch && document.activeElement.blur) document.activeElement.blur();
     panel.setAttribute("aria-hidden","false");
     launch.setAttribute("aria-expanded","true");
     if (!messagesEl.childElementCount) addMessage(copy[language()].welcome,"bot");
   }
   function closeChat() {
+    input.blur();
+    input.readOnly = true;
     panel.setAttribute("aria-hidden","true");
     launch.setAttribute("aria-expanded","false");
   }
