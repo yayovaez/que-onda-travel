@@ -9909,10 +9909,10 @@ header .brand-logo span{color:#e7c98f!important}
 @media(prefers-reduced-motion:reduce){#qot-ai-concierge-panel[aria-hidden="false"]{animation:none}}
 </style>
 <div id="qot-ai-concierge-widget">
-  <section id="qot-ai-concierge-panel" aria-label="Qué Onda AI Concierge" aria-hidden="true">
+  <section id="qot-ai-concierge-panel" aria-label="Yayo · Qué Onda Travel" aria-hidden="true">
     <header class="qot-ai-head">
       <img class="qot-ai-avatar" src="icons/icon.svg" alt="Qué Onda Travel">
-      <div class="qot-ai-head-copy"><strong>Qué Onda AI Concierge</strong><small id="qot-ai-status">Los Cabos · Virtual guest assistant</small></div>
+      <div class="qot-ai-head-copy"><strong>Yayo · Qué Onda Travel</strong><small id="qot-ai-status">Los Cabos · Your travel assistant</small></div>
       <button id="qot-ai-concierge-close" type="button" aria-label="Close chat">×</button>
     </header>
     <div id="qot-ai-concierge-messages" aria-live="polite"></div>
@@ -9948,8 +9948,8 @@ header .brand-logo span{color:#e7c98f!important}
   let busy = false;
   const language = () => (document.getElementById("qotLanguage")?.value === "es" || localStorage.getItem("qot-language") === "es") ? "es" : "en";
   const copy = {
-    en: {launch:"Need help? Chat with us",status:"Los Cabos · Virtual guest assistant",placeholder:"Ask us anything...",foot:"AI assistant · For confirmed bookings, use the reservation form",welcome:"Hello! Welcome to Los Cabos. I'm your Qué Onda Travel assistant. How can I help you today?",error:"I couldn't connect just now. Please try again or contact our team through the website.",wait:"Thinking...",quick:["Services","Vehicles","Reservations","Payments"],prompts:["What transportation services do you offer?","What vehicles do you have?","How can I book a transfer?","What payment methods do you accept?"]},
-    es: {launch:"¿Necesitas ayuda? Escríbenos",status:"Los Cabos · Asistente virtual",placeholder:"¿En qué podemos ayudarte?",foot:"Asistente IA · Para confirmar, utiliza el formulario de reservación",welcome:"¡Hola! Bienvenido a Los Cabos. Soy el asistente de Qué Onda Travel. ¿En qué puedo ayudarte?",error:"No pude conectarme en este momento. Inténtalo de nuevo o contacta a nuestro equipo desde la página.",wait:"Pensando...",quick:["Servicios","Vehículos","Reservaciones","Pagos"],prompts:["¿Qué servicios de transporte ofrecen?","¿Qué vehículos tienen?","¿Cómo puedo reservar un traslado?","¿Qué métodos de pago aceptan?"]}
+    en: {launch:"Need help? Chat with us",status:"Los Cabos · Your travel assistant",placeholder:"Ask us anything...",foot:"AI assistant · For confirmed bookings, use the reservation form",welcome:"Hello! Welcome to Los Cabos. I'm Yayo, your Qué Onda Travel assistant. How can I help you today?",error:"I couldn't connect just now. Please try again or contact our team through the website.",wait:"Thinking...",quick:["Services","Vehicles","Reservations","Payments"],prompts:["What transportation services do you offer?","What vehicles do you have?","How can I book a transfer?","What payment methods do you accept?"]},
+    es: {launch:"¿Necesitas ayuda? Escríbenos",status:"Los Cabos · Tu asistente de viaje",placeholder:"¿En qué podemos ayudarte?",foot:"Asistente IA · Para confirmar, utiliza el formulario de reservación",welcome:"¡Hola! Bienvenido a Los Cabos. Soy Yayo, tu asistente de Qué Onda Travel. ¿En qué puedo ayudarte?",error:"No pude conectarme en este momento. Inténtalo de nuevo o contacta a nuestro equipo desde la página.",wait:"Pensando...",quick:["Servicios","Vehículos","Reservaciones","Pagos"],prompts:["¿Qué servicios de transporte ofrecen?","¿Qué vehículos tienen?","¿Cómo puedo reservar un traslado?","¿Qué métodos de pago aceptan?"]}
   };
   function setLanguage() {
     const c = copy[language()];
@@ -9993,7 +9993,7 @@ header .brand-logo span{color:#e7c98f!important}
       addMessage(data.answer,"bot");
       history.push({role:"assistant",content:data.answer});
     } catch (err) {
-      console.error("Qué Onda AI Concierge:",err);
+      console.error("Yayo · Qué Onda Travel:",err);
       pending.remove();
       addMessage(copy[language()].error,"bot");
       history.pop();
