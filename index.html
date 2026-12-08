@@ -9881,6 +9881,135 @@ header .brand-logo span{color:#e7c98f!important}
 }
 </style>
 
+
+<style id="qot-ai-concierge-styles">
+#qot-ai-concierge-widget{position:fixed;right:22px;bottom:22px;z-index:99999;font-family:Arial,sans-serif;color:#183b35}
+#qot-ai-concierge-launch{display:flex;align-items:center;gap:10px;border:1px solid #d7bd8b;border-radius:999px;padding:13px 18px;background:linear-gradient(135deg,#0d6756,#17463e);color:#fff;box-shadow:0 12px 32px #092e2b45;font-weight:800;cursor:pointer}
+#qot-ai-concierge-launch .qot-ai-spark{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#f4c6d8;color:#9c315d;font-size:18px}
+#qot-ai-concierge-panel{display:none;flex-direction:column;width:min(370px,calc(100vw - 28px));height:min(560px,calc(100dvh - 110px));margin-bottom:12px;border:1px solid #e5d5bc;border-radius:24px;overflow:hidden;background:#fffaf2;box-shadow:0 22px 65px #092e2b38}
+#qot-ai-concierge-panel[aria-hidden="false"]{display:flex;animation:qotAiIn .22s ease-out}
+@keyframes qotAiIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.qot-ai-head{display:flex;align-items:center;gap:11px;padding:15px 16px;background:linear-gradient(115deg,#073d3a,#116b5a);color:white}
+.qot-ai-avatar{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:#f6dce7;color:#a63265;font-size:21px}
+.qot-ai-head-copy{flex:1;min-width:0}.qot-ai-head-copy strong{display:block;font-size:14px;letter-spacing:.2px}.qot-ai-head-copy small{display:block;margin-top:4px;color:#d5e8df;font-size:11px}
+#qot-ai-concierge-close{border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer;padding:4px 7px}
+#qot-ai-concierge-messages{flex:1;overflow-y:auto;padding:16px 13px;display:flex;flex-direction:column;gap:11px;background:radial-gradient(circle at 100% 0%,#f3e6d7 0,transparent 42%),#fffaf2}
+.qot-ai-msg{max-width:88%;padding:11px 13px;border-radius:16px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.qot-ai-msg.bot{align-self:flex-start;border:1px solid #eadfce;background:#fff;color:#294a40;border-top-left-radius:5px}
+.qot-ai-msg.user{align-self:flex-end;background:#176b58;color:#fff;border-top-right-radius:5px}
+.qot-ai-quick{display:flex;flex-wrap:wrap;gap:7px;padding:0 13px 11px;background:#fffaf2}
+.qot-ai-quick button{border:1px solid #e3d1b9;border-radius:99px;padding:7px 10px;background:#fff;color:#27604f;font-size:11px;cursor:pointer}
+.qot-ai-compose{display:flex;align-items:flex-end;gap:8px;padding:12px;border-top:1px solid #eadfce;background:#fff}
+#qot-ai-concierge-input{flex:1;min-width:0;max-height:100px;resize:none;border:1px solid #dfd3c3;border-radius:15px;padding:11px 12px;font:13px Arial,sans-serif;outline:none;color:#193f36}
+#qot-ai-concierge-input:focus{border-color:#1b8068;box-shadow:0 0 0 3px #1b80681a}
+#qot-ai-concierge-send{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:#ed4b91;color:#fff;font-size:18px;cursor:pointer}
+#qot-ai-concierge-send:disabled{opacity:.55;cursor:wait}
+.qot-ai-footnote{text-align:center;padding:0 10px 9px;background:#fff;color:#8a938a;font-size:10px}
+@media(max-width:600px){#qot-ai-concierge-widget{right:12px;bottom:12px}#qot-ai-concierge-panel{width:calc(100vw - 24px);height:min(570px,calc(100dvh - 95px));border-radius:21px}#qot-ai-concierge-launch{padding:11px 14px}}
+@media(prefers-reduced-motion:reduce){#qot-ai-concierge-panel[aria-hidden="false"]{animation:none}}
+</style>
+<div id="qot-ai-concierge-widget">
+  <section id="qot-ai-concierge-panel" aria-label="Qué Onda AI Concierge" aria-hidden="true">
+    <header class="qot-ai-head">
+      <div class="qot-ai-avatar">✦</div>
+      <div class="qot-ai-head-copy"><strong>Qué Onda AI Concierge</strong><small id="qot-ai-status">Los Cabos · Virtual guest assistant</small></div>
+      <button id="qot-ai-concierge-close" type="button" aria-label="Close chat">×</button>
+    </header>
+    <div id="qot-ai-concierge-messages" aria-live="polite"></div>
+    <div class="qot-ai-quick" id="qot-ai-concierge-quick">
+      <button type="button" data-qot-prompt="What transportation services do you offer?">Services</button>
+      <button type="button" data-qot-prompt="What vehicles do you have?">Vehicles</button>
+      <button type="button" data-qot-prompt="How can I book a transfer?">Reservations</button>
+      <button type="button" data-qot-prompt="What payment methods do you accept?">Payments</button>
+    </div>
+    <form class="qot-ai-compose" id="qot-ai-concierge-form">
+      <textarea id="qot-ai-concierge-input" rows="1" maxlength="1200" placeholder="Ask us anything..." aria-label="Message"></textarea>
+      <button id="qot-ai-concierge-send" type="submit" aria-label="Send message">➤</button>
+    </form>
+    <div class="qot-ai-footnote" id="qot-ai-footnote">AI assistant · For confirmed bookings, use the reservation form</div>
+  </section>
+  <button id="qot-ai-concierge-launch" type="button" aria-expanded="false">
+    <span class="qot-ai-spark">✦</span><span id="qot-ai-launch-label">Need help? Chat with us</span>
+  </button>
+</div>
+<script id="qot-ai-concierge-script">
+(() => {
+  const URL = "https://iyelnragqgriycdyqowq.supabase.co";
+  const PUBLIC_KEY = "sb_publishable_d-xqUkbQSgzZys3OfXzbiw_iyHzHItE";
+  const panel = document.getElementById("qot-ai-concierge-panel");
+  const launch = document.getElementById("qot-ai-concierge-launch");
+  const close = document.getElementById("qot-ai-concierge-close");
+  const messagesEl = document.getElementById("qot-ai-concierge-messages");
+  const form = document.getElementById("qot-ai-concierge-form");
+  const input = document.getElementById("qot-ai-concierge-input");
+  const send = document.getElementById("qot-ai-concierge-send");
+  const quick = document.getElementById("qot-ai-concierge-quick");
+  const history = [];
+  let busy = false;
+  const language = () => (document.getElementById("qotLanguage")?.value === "es" || localStorage.getItem("qot-language") === "es") ? "es" : "en";
+  const copy = {
+    en: {launch:"Need help? Chat with us",status:"Los Cabos · Virtual guest assistant",placeholder:"Ask us anything...",foot:"AI assistant · For confirmed bookings, use the reservation form",welcome:"Hello! Welcome to Los Cabos. I'm your Qué Onda Travel assistant. How can I help you today?",error:"I couldn't connect just now. Please try again or contact our team through the website.",wait:"Thinking...",quick:["Services","Vehicles","Reservations","Payments"],prompts:["What transportation services do you offer?","What vehicles do you have?","How can I book a transfer?","What payment methods do you accept?"]},
+    es: {launch:"¿Necesitas ayuda? Escríbenos",status:"Los Cabos · Asistente virtual",placeholder:"¿En qué podemos ayudarte?",foot:"Asistente IA · Para confirmar, utiliza el formulario de reservación",welcome:"¡Hola! Bienvenido a Los Cabos. Soy el asistente de Qué Onda Travel. ¿En qué puedo ayudarte?",error:"No pude conectarme en este momento. Inténtalo de nuevo o contacta a nuestro equipo desde la página.",wait:"Pensando...",quick:["Servicios","Vehículos","Reservaciones","Pagos"],prompts:["¿Qué servicios de transporte ofrecen?","¿Qué vehículos tienen?","¿Cómo puedo reservar un traslado?","¿Qué métodos de pago aceptan?"]}
+  };
+  function setLanguage() {
+    const c = copy[language()];
+    document.getElementById("qot-ai-launch-label").textContent = c.launch;
+    document.getElementById("qot-ai-status").textContent = c.status;
+    document.getElementById("qot-ai-footnote").textContent = c.foot;
+    input.placeholder = c.placeholder;
+    [...quick.querySelectorAll("button")].forEach((b,i)=>{b.textContent=c.quick[i];b.dataset.qotPrompt=c.prompts[i];});
+  }
+  function addMessage(text, role) {
+    const node = document.createElement("div");
+    node.className = "qot-ai-msg " + role;
+    node.textContent = text;
+    messagesEl.appendChild(node);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+  function openChat() {
+    panel.setAttribute("aria-hidden","false");
+    launch.setAttribute("aria-expanded","true");
+    if (!messagesEl.childElementCount) addMessage(copy[language()].welcome,"bot");
+    input.focus();
+  }
+  function closeChat() {
+    panel.setAttribute("aria-hidden","true");
+    launch.setAttribute("aria-expanded","false");
+  }
+  async function ask(text) {
+    const question = String(text || "").trim();
+    if (!question || busy) return;
+    busy = true; send.disabled = true; input.disabled = true;
+    addMessage(question,"user");
+    history.push({role:"user",content:question});
+    const pending = document.createElement("div");
+    pending.className = "qot-ai-msg bot"; pending.textContent = copy[language()].wait;
+    messagesEl.appendChild(pending); messagesEl.scrollTop = messagesEl.scrollHeight;
+    try {
+      const client = window.supabase.createClient(URL,PUBLIC_KEY);
+      const {data,error} = await client.functions.invoke("qot-ai-concierge",{body:{messages:history}});
+      if (error || !data?.answer) throw error || new Error("No answer");
+      pending.remove();
+      addMessage(data.answer,"bot");
+      history.push({role:"assistant",content:data.answer});
+    } catch (err) {
+      console.error("Qué Onda AI Concierge:",err);
+      pending.remove();
+      addMessage(copy[language()].error,"bot");
+      history.pop();
+    } finally {
+      busy = false; send.disabled = false; input.disabled = false; input.focus();
+    }
+  }
+  launch.addEventListener("click",openChat);
+  close.addEventListener("click",closeChat);
+  form.addEventListener("submit",e=>{e.preventDefault();const value=input.value;input.value="";ask(value);});
+  quick.addEventListener("click",e=>{const b=e.target.closest("button[data-qot-prompt]");if(b)ask(b.dataset.qotPrompt);});
+  document.getElementById("qotLanguage")?.addEventListener("change",setLanguage);
+  setLanguage();
+})();
+</script>
+
 </body>
 
 <style id="qot-new-minimal-brand">
