@@ -9973,7 +9973,6 @@ header .brand-logo span{color:#e7c98f!important}
     panel.setAttribute("aria-hidden","false");
     launch.setAttribute("aria-expanded","true");
     if (!messagesEl.childElementCount) addMessage(copy[language()].welcome,"bot");
-    input.focus();
   }
   function closeChat() {
     panel.setAttribute("aria-hidden","true");
@@ -10001,7 +10000,7 @@ header .brand-logo span{color:#e7c98f!important}
       addMessage(copy[language()].error,"bot");
       history.pop();
     } finally {
-      busy = false; send.disabled = false; input.disabled = false; input.focus();
+      busy = false; send.disabled = false; input.disabled = false;
     }
   }
   launch.addEventListener("click",openChat);
