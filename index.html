@@ -9883,30 +9883,32 @@ header .brand-logo span{color:#e7c98f!important}
 
 
 <style id="qot-ai-concierge-styles">
-#qot-ai-concierge-widget{position:fixed;right:22px;bottom:22px;z-index:99999;font-family:Arial,sans-serif;color:#183b35}
-#qot-ai-concierge-launch{display:flex;align-items:center;gap:10px;border:1px solid #d7bd8b;border-radius:999px;padding:13px 18px;background:linear-gradient(135deg,#0d6756,#17463e);color:#fff;box-shadow:0 12px 32px #092e2b45;font-weight:800;cursor:pointer}
-#qot-ai-concierge-launch .qot-ai-spark{display:block;width:34px;height:34px;flex:0 0 34px;object-fit:cover;border-radius:10px;background:#fff;box-shadow:0 1px 5px #062f2b35}
-#qot-ai-concierge-panel{display:none;flex-direction:column;width:min(370px,calc(100vw - 28px));height:min(560px,calc(100dvh - 110px));margin-bottom:12px;border:1px solid #e5d5bc;border-radius:24px;overflow:hidden;background:#fffaf2;box-shadow:0 22px 65px #092e2b38}
-#qot-ai-concierge-panel[aria-hidden="false"]{display:flex;animation:qotAiIn .22s ease-out}
-@keyframes qotAiIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-.qot-ai-head{display:flex;align-items:center;gap:11px;padding:15px 16px;background:linear-gradient(115deg,#073d3a,#116b5a);color:white}
-.qot-ai-avatar{display:block;width:42px;height:42px;flex:0 0 42px;object-fit:cover;border-radius:12px;background:#fff;box-shadow:0 2px 8px #062f2b30}
-.qot-ai-head-copy{flex:1;min-width:0}.qot-ai-head-copy strong{display:block;font-size:14px;letter-spacing:.2px}.qot-ai-head-copy small{display:block;margin-top:4px;color:#d5e8df;font-size:11px}
-#qot-ai-concierge-close{border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer;padding:4px 7px}
-#qot-ai-concierge-messages{flex:1;overflow-y:auto;padding:16px 13px;display:flex;flex-direction:column;gap:11px;background:radial-gradient(circle at 100% 0%,#f3e6d7 0,transparent 42%),#fffaf2}
-.qot-ai-msg{max-width:88%;padding:11px 13px;border-radius:16px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.qot-ai-msg.bot{align-self:flex-start;border:1px solid #eadfce;background:#fff;color:#294a40;border-top-left-radius:5px}
-.qot-ai-msg.user{align-self:flex-end;background:#176b58;color:#fff;border-top-right-radius:5px}
-.qot-ai-quick{display:flex;flex-wrap:wrap;gap:7px;padding:0 13px 11px;background:#fffaf2}
-.qot-ai-quick button{border:1px solid #e3d1b9;border-radius:99px;padding:7px 10px;background:#fff;color:#27604f;font-size:11px;cursor:pointer}
-.qot-ai-compose{display:flex;align-items:flex-end;gap:8px;padding:12px;border-top:1px solid #eadfce;background:#fff}
-#qot-ai-concierge-input{flex:1;min-width:0;max-height:100px;resize:none;border:1px solid #dfd3c3;border-radius:15px;padding:11px 12px;font:13px Arial,sans-serif;outline:none;color:#193f36}
-#qot-ai-concierge-input:focus{border-color:#1b8068;box-shadow:0 0 0 3px #1b80681a}
-#qot-ai-concierge-send{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:#ed4b91;color:#fff;font-size:18px;cursor:pointer}
+#qot-ai-concierge-widget{position:fixed;right:22px;bottom:22px;z-index:99999;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#263d37}
+#qot-ai-concierge-launch{display:flex;align-items:center;gap:11px;border:1px solid #d9c6a6;border-radius:999px;padding:10px 17px 10px 11px;background:linear-gradient(115deg,#fffdf9,#f8eee9);color:#24483f;box-shadow:0 10px 30px #243c3526;font-weight:700;letter-spacing:.1px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#qot-ai-concierge-launch:hover{transform:translateY(-2px);box-shadow:0 14px 34px #243c3533}
+#qot-ai-concierge-launch .qot-ai-spark{display:block;width:36px;height:36px;flex:0 0 36px;object-fit:cover;border-radius:11px;background:#fff;box-shadow:0 2px 7px #062f2b20}
+#qot-ai-concierge-panel{display:none;flex-direction:column;width:min(380px,calc(100vw - 28px));height:min(570px,calc(100dvh - 110px));margin-bottom:13px;border:1px solid #dfcfb6;border-radius:25px;overflow:hidden;background:#fffdf9;box-shadow:0 24px 70px #183c3430}
+#qot-ai-concierge-panel[aria-hidden="false"]{display:flex;animation:qotAiIn .24s ease-out}
+@keyframes qotAiIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.qot-ai-head{display:flex;align-items:center;gap:12px;padding:16px 17px;background:linear-gradient(112deg,#f9eee9 0%,#f7f2e9 48%,#e6f0e9 100%);color:#24483f;border-bottom:1px solid #e8dccb}
+.qot-ai-avatar{display:block;width:43px;height:43px;flex:0 0 43px;object-fit:cover;border-radius:13px;background:#fff;box-shadow:0 2px 9px #183c3420}
+.qot-ai-head-copy{flex:1;min-width:0}.qot-ai-head-copy strong{display:block;font-size:14px;letter-spacing:.1px;font-weight:750}.qot-ai-head-copy small{display:block;margin-top:4px;color:#71827a;font-size:11px;letter-spacing:.15px}
+#qot-ai-concierge-close{border:1px solid #e3d7c8;border-radius:50%;width:31px;height:31px;background:#ffffffb8;color:#46645a;font-size:21px;line-height:1;cursor:pointer}
+#qot-ai-concierge-messages{flex:1;overflow-y:auto;padding:17px 14px;display:flex;flex-direction:column;gap:11px;background:radial-gradient(circle at 100% 0%,#f8e9e9 0,transparent 38%),linear-gradient(180deg,#fffdf9,#fbfaf5)}
+.qot-ai-msg{max-width:88%;padding:11px 14px;border-radius:17px;font-size:13px;line-height:1.58;white-space:pre-wrap;overflow-wrap:anywhere}
+.qot-ai-msg.bot{align-self:flex-start;border:1px solid #eee2d3;background:#fff;color:#40574e;border-top-left-radius:6px;box-shadow:0 2px 8px #3b55420a}
+.qot-ai-msg.user{align-self:flex-end;background:linear-gradient(135deg,#176b58,#27816b);color:#fff;border-top-right-radius:6px}
+.qot-ai-quick{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 12px;background:#fbfaf5}
+.qot-ai-quick button{border:1px solid #e5d3c2;border-radius:99px;padding:7px 11px;background:#fffdfa;color:#42675a;font-size:11px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.qot-ai-quick button:hover{background:#f9e9ed;border-color:#e9c5d1}
+.qot-ai-compose{display:flex;align-items:flex-end;gap:8px;padding:12px 13px;border-top:1px solid #eee3d6;background:#fffdf9}
+#qot-ai-concierge-input{flex:1;min-width:0;max-height:100px;resize:none;border:1px solid #e4d9cc;border-radius:16px;padding:11px 13px;background:#fff;color:#304b40;font:13px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;outline:none}
+#qot-ai-concierge-input:focus{border-color:#6c9c88;box-shadow:0 0 0 3px #6c9c8818}
+#qot-ai-concierge-send{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:14px;background:linear-gradient(145deg,#ed8fb0,#d85d8c);color:#fff;font-size:18px;box-shadow:0 4px 10px #d85d8c30;cursor:pointer}
 #qot-ai-concierge-send:disabled{opacity:.55;cursor:wait}
-.qot-ai-footnote{text-align:center;padding:0 10px 9px;background:#fff;color:#8a938a;font-size:10px}
-@media(max-width:600px){#qot-ai-concierge-widget{right:12px;bottom:12px}#qot-ai-concierge-panel{width:calc(100vw - 24px);height:min(570px,calc(100dvh - 95px));border-radius:21px}#qot-ai-concierge-launch{padding:11px 14px}}
-@media(prefers-reduced-motion:reduce){#qot-ai-concierge-panel[aria-hidden="false"]{animation:none}}
+.qot-ai-footnote{text-align:center;padding:0 10px 10px;background:#fffdf9;color:#9a948a;font-size:10px}
+@media(max-width:600px){#qot-ai-concierge-widget{right:12px;bottom:12px}#qot-ai-concierge-panel{width:calc(100vw - 24px);height:min(580px,calc(100dvh - 95px));border-radius:22px}#qot-ai-concierge-launch{padding:9px 14px 9px 10px}}
+@media(prefers-reduced-motion:reduce){#qot-ai-concierge-panel[aria-hidden="false"]{animation:none}#qot-ai-concierge-launch{transition:none}}
 </style>
 <div id="qot-ai-concierge-widget">
   <section id="qot-ai-concierge-panel" aria-label="Yayo · Qué Onda Travel" aria-hidden="true">
