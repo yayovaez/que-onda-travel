@@ -280,7 +280,7 @@ a{color:#0d6654!important}
 .finance-head p{color:#75837b;margin:0;font-size:13px}
 .finance-period{min-width:180px}
 .finance-period select{margin:5px 0 0}
-.finance-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.finance-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .finance-stat{padding:17px;border:1px solid #e4eae3;border-radius:15px;background:#fffefa;min-width:0}
 .finance-stat span,.finance-stat small{display:block;color:#78877e;font-size:11px;font-weight:700}
 .finance-stat strong{display:block;color:#174f41;font-size:clamp(19px,2.2vw,27px);letter-spacing:-.7px;margin:8px 0;overflow-wrap:anywhere}
@@ -491,7 +491,7 @@ function renderFinance(){
  $('financePaidCount').textContent=String(paidCount);$('financeCosts').textContent=money(totalCosts);$('financeNet').textContent=money(collectedBookings+collectedManual-totalCosts);
  $('financeGrossNote').textContent=paidBookings.length+' reservaciones y '+paidManual.length+' tickets manuales pagados dentro del periodo seleccionado.';
  const byVehicle={};
- const add=(vehicle,amount,count)=>{const key=vehicle||'Sin vehículo';byVehicle[key]??={amount:0,count:0};byVehicle[key].amount+=amount;byVehicle[key].count+=count;};
+ const add=(vehicle,amount,count)=>{const key=vehicle||'Sin vehículo';byVehicle[key]??={amount:0,count:0,cost:0};byVehicle[key].amount+=amount;byVehicle[key].count+=count;};
  paidBookings.forEach(x=>add(x.vehicle,bookingAmount(x),1));
  paidManual.forEach(x=>add(x.vehicle,Number(x.amount_mxn||0),1));
  periodExpenses.filter(x=>x.vehicle).forEach(x=>{const key=x.vehicle;byVehicle[key]??={amount:0,count:0,cost:0};byVehicle[key].cost+=Number(x.amount_mxn||0);});
