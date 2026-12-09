@@ -451,7 +451,7 @@ function renderFinance(){
  const openManual=financeManualRows.filter(x=>(x.service_status==='confirmed'||x.service_status==='completed')&&x.payment_status!=='paid'&&inPeriod(x.created_at));
  const bookingAmount=x=>x.payment_method==='cash'?Number(x.cash_received_mxn||0):Number(x.estimated_total_mxn||0);
  const collectedBookings=paidBookings.reduce((s,x)=>s+bookingAmount(x),0);
- const collectedManual=paidManual.reduce((s,x)=>s+Number(x.amount_mxn??(x.currency==='USD'?0:x.amount)||0),0);
+ const collectedManual=paidManual.reduce((s,x)=>s+Number(x.amount_mxn??0),0);
  const receivable= openBookings.reduce((s,x)=>s+Number(x.estimated_total_mxn||0),0)+openManual.reduce((s,x)=>s+Number(x.amount_mxn||0),0);
  const difference=paidBookings.filter(x=>x.payment_method==='cash').reduce((s,x)=>s+Math.max(0,Number(x.estimated_total_mxn||0)-Number(x.cash_received_mxn||0)),0);
  const paidCount=paidBookings.length+paidManual.length;
