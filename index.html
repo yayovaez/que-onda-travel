@@ -4838,6 +4838,67 @@ footer p{font-size:11px!important;line-height:1.6!important}
 @media(prefers-reduced-motion:reduce){#qot-luxury-intro,#qot-luxury-intro *{animation:none!important;transition:none!important}#qot-luxury-intro{display:none!important}}
 </style>
 
+
+<style id="qot-home-about-first-layout">
+/* Home refresh: brand story first; booking flow stays on its dedicated page. */
+#qotSearch,
+body .booking { display:none!important; }
+body main { display:flex; flex-direction:column; }
+body main > .hero { order:0; }
+body main > .qot-about-first { order:1; }
+body main > .experiences { order:2; }
+body main > .services { order:3; }
+body main > .fleet { order:4; }
+body main > .reviews { order:5; }
+body main > .contact { order:6; }
+.qot-about-kicker {
+  margin:0 0 13px;
+  color:#ffe08a;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.2px;
+}
+.qot-home-reserve { margin-top:25px; }
+.qot-header-reserve {
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;padding:12px 19px;border-radius:999px;
+  border:1px solid #ffd15a;background:#ffd15a;color:#103b3b;
+  font-size:12px;font-weight:900;letter-spacing:.8px;
+  box-shadow:0 6px 18px rgba(0,0,0,.16);
+  transition:transform .2s ease,filter .2s ease;
+}
+.qot-header-reserve:hover { transform:translateY(-2px);filter:brightness(1.06); }
+.qot-about-first {
+  position:relative;
+  padding:clamp(48px,7vw,82px) 8%;
+  background:linear-gradient(135deg,#fffaf1 0%,#f5eee1 55%,#eaf4ef 100%);
+  border-bottom:1px solid #e4d5bd;
+}
+.qot-about-first .section-kicker,
+.qot-about-first .section-title { text-align:center; }
+.qot-about-first p {
+  max-width:790px;margin:0 auto 14px;
+  color:#425c54;font-size:17px;line-height:1.8;text-align:center;
+}
+.qot-about-first .qot-about-english { color:#75847b;font-size:15px; }
+.qot-about-link {
+  display:table;margin:25px auto 0;padding:13px 22px;
+  border:1px solid #d8bd81;border-radius:999px;
+  color:#174b42;font-weight:800;background:#fffdf8;
+}
+@media(max-width:760px) {
+  body header { row-gap:12px!important; }
+  .qot-header-reserve {
+    grid-column:1/-1!important;grid-row:3!important;
+    justify-self:center!important;min-height:40px;padding:10px 25px;
+  }
+  body header>nav { grid-row:2!important; }
+  body header .qot-language { grid-row:2!important; }
+  .qot-about-first { padding:48px 7%; }
+  .qot-about-first p { font-size:15px; }
+}
+</style>
+
 </head>
 
 <body>
@@ -4884,6 +4945,7 @@ footer p{font-size:11px!important;line-height:1.6!important}
       <summary aria-label="Abrir menú de navegación"><span class="menu-label">MENÚ</span><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></summary>
       <div class="menu-panel">
         <a href="#inicio">Inicio</a>
+        <a href="#quienes-somos">Quiénes somos</a>
         <a href="#experiencias">Experiencias</a>
         <a href="seleccion.html">Selección Qué Onda</a>
         <a href="opiniones.html">Opiniones</a>
@@ -4891,6 +4953,7 @@ footer p{font-size:11px!important;line-height:1.6!important}
       </div>
     </details>
   </nav>
+  <a class="qot-header-reserve" href="./reservar.html">RESERVAR</a>
   <label class="qot-language" aria-label="Choose language">
     <span class="qot-language-label">IDIOMA</span>
     <select id="qotLanguage" aria-label="Change language" onchange="window.qotSetLanguage && window.qotSetLanguage(this.value)">
@@ -4926,6 +4989,7 @@ footer p{font-size:11px!important;line-height:1.6!important}
 
 <section class="hero" id="inicio">
   <div class="hero-copy">
+    <div class="qot-about-kicker">TRANSPORTE PRIVADO · EXPERIENCIAS LOCALES</div>
     <h1>Qué Onda<br><span>Travel</span></h1>
     <p class="hero-lead">Los Cabos merece vivirse sin prisas. Nosotros nos encargamos del camino para que tú disfrutes cada instante.</p>
     <p>Tu viaje comienza desde el primer saludo. Muévete por Los Cabos con comodidad, estilo y atención cercana. Descubre rincones increíbles, disfruta el paisaje y déjanos los detalles a nosotros. Aquí cada trayecto se convierte en parte de la experiencia.</p>
@@ -4934,9 +4998,18 @@ footer p{font-size:11px!important;line-height:1.6!important}
       <span>Traslados cómodos, puntuales y privados</span>
       <span>Experiencias con auténtico sabor local</span>
     </div>
+    <a class="hero-cta qot-home-reserve" href="./reservar.html">RESERVAR MI VIAJE <span aria-hidden="true">→</span></a>
   </div>
 
 
+</section>
+
+<section class="about qot-about-first" id="quienes-somos">
+  <div class="section-kicker">HOSPITALIDAD LOCAL · LOS CABOS, MÉXICO</div>
+  <h2 class="section-title">Más que un traslado, una bienvenida</h2>
+  <p>Somos un servicio local de transporte privado en Los Cabos. Nos gusta recibirte con atención cercana, comunicación clara y la comodidad de viajar a tu propio ritmo. Queremos que desde el primer saludo te sientas acompañado y disfrutes cada momento de este destino.</p>
+  <p class="qot-about-english">We are a local private transportation service in Los Cabos. With a personal touch, clear communication and comfortable rides, we want you to feel welcome from the very first hello.</p>
+  <a class="qot-about-link" href="./reservar.html">Planea tu traslado <span aria-hidden="true">→</span></a>
 </section>
 
 <section class="experiences" id="experiencias">
