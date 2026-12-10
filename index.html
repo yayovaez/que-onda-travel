@@ -9964,6 +9964,21 @@ header .brand-logo span{color:#e7c98f!important}
   #qot-ai-concierge-launch .qot-ai-spark{width:44px;height:44px;flex-basis:44px}
 }
 
+
+/* iOS Safari: evita el zoom automático al enfocar el campo de mensaje */
+@media (max-width: 600px) {
+  #qot-ai-concierge-input,
+  #qot-ai-concierge-input:focus {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    transform: none !important;
+    zoom: 1 !important;
+  }
+  #qot-ai-concierge-panel {
+    max-height: calc(100dvh - 100px);
+  }
+}
+
 </style>
 <div id="qot-ai-concierge-widget">
   <section id="qot-ai-concierge-panel" aria-label="Yayo · Qué Onda Travel" aria-hidden="true">
