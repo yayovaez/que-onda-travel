@@ -4902,20 +4902,7 @@ footer p{font-size:11px!important;line-height:1.6!important}
 
 <main>
 
-<div class="qot-flight-search" id="qotSearch">
-    <div class="qot-search-heading"><span>QUÉ ONDA TRAVEL</span><h2>Una nueva aventura comienza aquí</h2><p>Descubre Los Cabos, crea nuevos recuerdos y disfruta el camino.</p></div>
-    <form id="qotSearchForm" class="qot-search-grid">
-      <div class="qot-search-field qot-location-field"><label for="qotPickup">Punto de partida</label><input id="qotPickup" autocomplete="off" placeholder="Lugar de recogida" required><div class="qot-suggestions" id="qotPickupOptions"></div></div>
-      <div class="qot-search-field qot-location-field"><label for="qotDestination">Destino</label><input id="qotDestination" autocomplete="off" placeholder="Destino" required><div class="qot-suggestions" id="qotDestinationOptions"></div></div>
-      <div class="qot-search-field"><label for="qotDate">Fecha</label><input id="qotDate" type="date" required></div>
-      <div class="qot-search-field"><label for="qotTime">Recogida</label><input id="qotTime" type="time" required></div>
-      <div class="qot-search-field"><label for="qotPassengers">Pasajeros</label><select id="qotPassengers"><option value="1">1 pasajero</option><option value="2" selected>2 pasajeros</option><option value="3">3 pasajeros</option><option value="4">4 pasajeros</option><option value="5">5 pasajeros</option><option value="6">6 pasajeros</option></select></div>
-      <div class="qot-search-field"><label for="qotTrip">Tipo de viaje</label><select id="qotTrip"><option value="Sencillo">Sencillo</option><option value="Redondo">Redondo</option></select></div>
-      <button class="qot-search-button" type="button" onclick="const f=document.getElementById('qotSearchForm');if(f){f.noValidate=true;f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}"><span>⌕</span> Buscar disponibilidad</button>
-    </form>
-    <p id="qotSearchStatus" class="qot-search-status" role="status" aria-live="polite"></p>
-    <section id="qotResults" class="qot-results" hidden><div class="qot-results-heading"><span>RESULTADOS DE TU VIAJE</span><h3>Elige tu vehículo</h3><p id="qotRouteSummary"></p></div><div id="qotVehicleCards" class="qot-vehicle-cards"></div></section>
-  </div>
+
 
 
 
@@ -4935,6 +4922,21 @@ footer p{font-size:11px!important;line-height:1.6!important}
 
 
 </section>
+
+<div class="qot-flight-search" id="qotSearch">
+    <div class="qot-search-heading"><span>QUÉ ONDA TRAVEL</span><h2>Planea tu traslado</h2><p>Elige tu punto de partida y destino para comenzar.</p></div>
+    <form id="qotSearchForm" class="qot-search-grid">
+      <div class="qot-search-field qot-location-field qot-pickup-field"><label for="qotPickup">Punto de partida</label><input id="qotPickup" autocomplete="off" placeholder="Lugar de recogida" required><div class="qot-suggestions" id="qotPickupOptions"></div></div>
+      <div class="qot-search-field qot-location-field qot-destination-field"><label for="qotDestination">Destino</label><input id="qotDestination" autocomplete="off" placeholder="Destino" required><div class="qot-suggestions" id="qotDestinationOptions"></div></div>
+      <div class="qot-search-field"><label for="qotDate">Fecha</label><input id="qotDate" type="date" required></div>
+      <div class="qot-search-field"><label for="qotTime">Recogida</label><input id="qotTime" type="time" required></div>
+      <div class="qot-search-field"><label for="qotPassengers">Pasajeros</label><select id="qotPassengers"><option value="1">1 pasajero</option><option value="2" selected>2 pasajeros</option><option value="3">3 pasajeros</option><option value="4">4 pasajeros</option><option value="5">5 pasajeros</option><option value="6">6 pasajeros</option></select></div>
+      <div class="qot-search-field"><label for="qotTrip">Tipo de viaje</label><select id="qotTrip"><option value="Sencillo">Sencillo</option><option value="Redondo">Redondo</option></select></div>
+      <button class="qot-search-button" type="button" onclick="const f=document.getElementById('qotSearchForm');if(f){f.noValidate=true;f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}"><span>⌕</span> Buscar disponibilidad</button>
+    </form>
+    <p id="qotSearchStatus" class="qot-search-status" role="status" aria-live="polite"></p>
+    <section id="qotResults" class="qot-results" hidden><div class="qot-results-heading"><span>RESULTADOS DE TU VIAJE</span><h3>Elige tu vehículo</h3><p id="qotRouteSummary"></p></div><div id="qotVehicleCards" class="qot-vehicle-cards"></div></section>
+  </div>
 
 <section class="experiences" id="experiencias">
   <div class="section-kicker">México en colores · Baja California Sur y más allá</div>
@@ -10100,6 +10102,36 @@ header .brand-logo span{color:#e7c98f!important}
 })();
 </script>
 
+<style id="qot-jade-champagne-booking-refresh">
+#inicio.hero{width:100%!important;max-width:none!important;min-height:clamp(420px,58vw,610px)!important;margin:0!important;padding:clamp(54px,8vw,100px) max(7%,calc((100% - 1180px)/2)) 88px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(90deg,rgba(5,44,39,.76) 0%,rgba(5,44,39,.42) 48%,rgba(5,44,39,.08) 100%),url("https://images.pexels.com/photos/11128188/pexels-photo-11128188.jpeg?auto=compress&cs=tinysrgb&w=1600") center 48%/cover no-repeat!important}
+#inicio.hero .hero-copy{max-width:700px!important;text-align:left!important}
+#inicio.hero .hero-copy h1{max-width:700px!important;font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(42px,6.2vw,76px)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:750!important;color:#fffaf0!important}
+#inicio.hero .hero-copy h1 span{color:#f0d9ad!important}
+#inicio.hero .hero-copy .hero-lead{max-width:510px!important;margin-top:20px!important;font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(17px,2vw,21px)!important;font-weight:500!important;line-height:1.55!important;color:#fffaf0!important}
+#qotSearch{position:relative!important;z-index:6!important;width:min(calc(100% - 36px),1080px)!important;margin:-54px auto 34px!important;padding:24px!important;border:1px solid #e6dccb!important;border-radius:24px!important;background:#fffdf8!important;box-shadow:0 16px 44px rgba(26,48,39,.13)!important;animation:none!important}
+#qotSearch .qot-search-heading{margin:0 0 16px!important;text-align:left!important}
+#qotSearch .qot-search-heading>span{color:#a98752!important;font-size:10px!important;letter-spacing:2px!important}
+#qotSearch .qot-search-heading h2{margin:5px 0!important;color:#123f35!important;font-size:clamp(21px,3vw,27px)!important;font-weight:700!important;letter-spacing:-.5px!important}
+#qotSearch .qot-search-heading p{margin:0!important;color:#69766f!important;font-size:13px!important}
+#qotSearch .qot-search-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+#qotSearch .qot-search-field{min-height:78px!important;padding:12px 14px!important;border:1px solid #e5ded2!important;border-radius:13px!important;background:#fffefa!important;box-shadow:none!important;animation:none!important}
+#qotSearch .qot-search-field:hover{transform:none!important;border-color:#d5c7b4!important;box-shadow:0 4px 12px rgba(32,54,43,.05)!important}
+#qotSearch .qot-search-field:focus-within{transform:none!important;background:#fff!important;box-shadow:0 0 0 3px rgba(12,91,69,.08)!important}
+#qotSearch .qot-search-field label{color:#748078!important;font-size:10px!important;font-weight:700!important;letter-spacing:1px!important}
+#qotSearch .qot-search-field input,#qotSearch .qot-search-field select{min-height:34px!important;padding:6px 2px!important;color:#173f35!important;font-size:14px!important;font-weight:600!important;background:transparent!important}
+#qotSearch .qot-pickup-field{border-left:3px solid #08764f!important}
+#qotSearch .qot-pickup-field label,#qotSearch .qot-pickup-field:before{color:#08764f!important}
+#qotSearch .qot-destination-field{border-left:3px solid #d92d79!important}
+#qotSearch .qot-destination-field label,#qotSearch .qot-destination-field:before{color:#c52b70!important}
+#qotSearch .qot-search-field:nth-child(n){--qot-accent:#a98752!important;--qot-tint:#fffdf8!important}
+#qotSearch .qot-search-button{grid-column:1/-1!important;min-height:56px!important;margin:2px 0 0!important;padding:14px 22px!important;border:1px solid #064c3b!important;border-radius:13px!important;background:#075b46!important;color:#fffdf8!important;font-size:15px!important;font-weight:750!important;letter-spacing:.1px!important;box-shadow:0 5px 14px rgba(7,91,70,.13)!important}
+#qotSearch .qot-search-button:hover{transform:translateY(-1px)!important;background:#064c3b!important;box-shadow:0 8px 18px rgba(7,91,70,.17)!important}
+#qotSearch .qot-search-button:after{display:none!important}
+#qotSearch .qot-search-status{color:#315d4d!important}
+@media(max-width:760px){#inicio.hero{min-height:430px!important;padding:58px 24px 88px!important;background-position:58% center!important}#inicio.hero .hero-copy h1{font-size:clamp(39px,10vw,54px)!important}#inicio.hero .hero-copy .hero-lead{font-size:16px!important;max-width:310px!important}#qotSearch{width:calc(100% - 28px)!important;margin:-48px auto 28px!important;padding:18px 15px 17px!important;border-radius:19px!important}#qotSearch .qot-search-heading{margin-bottom:13px!important}#qotSearch .qot-search-heading h2{font-size:22px!important}#qotSearch .qot-search-grid{grid-template-columns:1fr 1fr!important;gap:9px!important}#qotSearch .qot-search-field{min-height:76px!important;padding:10px 11px!important;border-radius:12px!important}#qotSearch .qot-location-field{min-height:83px!important}#qotSearch .qot-search-field label{font-size:9px!important;letter-spacing:.7px!important}#qotSearch .qot-search-field input,#qotSearch .qot-search-field select{font-size:13px!important}#qotSearch .qot-search-button{min-height:54px!important;font-size:14px!important}}
+@media(max-width:390px){#qotSearch .qot-search-grid{grid-template-columns:1fr!important}#qotSearch .qot-search-button{grid-column:1!important}}
+@media(prefers-reduced-motion:reduce){#qotSearch,#qotSearch *{animation:none!important;transition:none!important}}
+</style>
 </body>
 
 <style id="qot-new-minimal-brand">
