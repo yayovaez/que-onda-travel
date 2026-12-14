@@ -10441,6 +10441,207 @@ header .brand-logo span{color:#e7c98f!important}
 }
 @media(prefers-reduced-motion:reduce){#qotSearch .qot-vehicle-card,#qotSearch .qot-v-book{transition:none!important}}
 </style>
+
+<style id="qot-uber-concierge-booking-controls">
+/* ONLY #qotSearch reservation controls — Uber-inspired, luxury concierge */
+#qotSearch{
+  background:linear-gradient(145deg,#fffefa 0%,#f7f5ee 58%,#f1f6f1 100%)!important;
+  border:1px solid #e5ddcf!important;
+  border-radius:25px!important;
+  box-shadow:0 16px 42px rgba(25,54,43,.075)!important;
+}
+#qotSearch .qot-search-heading{margin:0 0 18px!important;text-align:left!important}
+#qotSearch .qot-search-heading>span{color:#a58a5b!important;font-size:10px!important;letter-spacing:2px!important}
+#qotSearch .qot-search-heading h2{color:#173f35!important;font-size:clamp(25px,3vw,32px)!important;letter-spacing:-.7px!important}
+#qotSearch .qot-search-heading p{color:#78847d!important;font-size:13px!important;line-height:1.5!important}
+
+/* Clean compact layout: route fields first, paired trip details below */
+#qotSearch #qotSearchForm.qot-search-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  align-items:stretch!important;
+}
+#qotSearch #qotSearchForm>.qot-location-field{
+  grid-column:1/-1!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:5px!important;
+  box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;
+  min-height:78px!important;height:auto!important;
+  margin:0!important;
+  padding:11px 15px 10px 48px!important;
+  border:1px solid #e5e2d9!important;
+  border-left:3px solid #19765f!important;
+  border-radius:15px!important;
+  background:#fff!important;
+  box-shadow:0 3px 11px rgba(32,57,45,.035)!important;
+  animation:none!important;transform:none!important;
+}
+#qotSearch #qotSearchForm>.qot-destination-field{
+  border-left-color:#cf6b91!important;
+}
+#qotSearch #qotSearchForm>.qot-location-field:before{
+  content:""!important;
+  display:block!important;position:absolute!important;
+  left:17px!important;top:50%!important;
+  width:9px!important;height:9px!important;
+  margin-top:-5px!important;border-radius:50%!important;
+  background:#19765f!important;color:transparent!important;
+  box-shadow:0 0 0 4px rgba(25,118,95,.10)!important;
+  font-size:0!important;transform:none!important;filter:none!important;
+}
+#qotSearch #qotSearchForm>.qot-destination-field:before{
+  background:#cf6b91!important;
+  box-shadow:0 0 0 4px rgba(207,107,145,.11)!important;
+}
+#qotSearch #qotSearchForm>.qot-location-field label{
+  display:block!important;width:100%!important;min-height:0!important;
+  margin:0!important;padding:0!important;
+  color:#7b877f!important;font-size:9px!important;
+  font-weight:800!important;letter-spacing:1.25px!important;
+  line-height:1.2!important;text-transform:uppercase!important;
+}
+#qotSearch #qotSearchForm>.qot-location-field input{
+  display:block!important;width:100%!important;min-width:0!important;
+  height:30px!important;min-height:30px!important;
+  margin:0!important;padding:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;
+  color:#203f35!important;font-size:15px!important;
+  font-weight:650!important;line-height:1.25!important;
+  box-shadow:none!important;transform:none!important;
+}
+#qotSearch #qotSearchForm>.qot-location-field input::placeholder{color:#a0aaa3!important;opacity:1!important}
+
+/* Date, time, passengers and trip type use the same tactile control */
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotDate),
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotTime),
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotPassengers),
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotTrip){
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-items:stretch!important;gap:8px!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  min-height:88px!important;height:auto!important;margin:0!important;
+  padding:12px 13px!important;
+  border:1px solid #e6e0d4!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#fffefa,#faf8f2)!important;
+  box-shadow:0 3px 11px rgba(32,57,45,.035)!important;
+  animation:none!important;transform:none!important;
+}
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotDate)>label,
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotTime)>label,
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotPassengers)>label,
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotTrip)>label{
+  display:flex!important;align-items:center!important;gap:7px!important;
+  width:100%!important;min-height:0!important;margin:0!important;padding:0!important;
+  color:#8d7954!important;font-size:9px!important;font-weight:850!important;
+  line-height:1.2!important;letter-spacing:1.2px!important;text-transform:uppercase!important;
+}
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotDate)>label:before,
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotTime)>label:before,
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotPassengers)>label:before,
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotTrip)>label:before{
+  content:""!important;display:block!important;flex:0 0 6px!important;
+  width:6px!important;height:6px!important;border-radius:50%!important;
+  background:#19765f!important;box-shadow:none!important;
+}
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotDate) .qot-picker-trigger,
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotTime) .qot-picker-trigger,
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotPassengers)>select,
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotTrip)>select{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  height:42px!important;min-height:42px!important;max-height:42px!important;
+  margin:0!important;padding:0 11px!important;
+  border:1px solid #e6e4db!important;border-radius:10px!important;
+  background:#fff!important;color:#23483d!important;
+  box-shadow:0 1px 4px rgba(31,57,43,.025)!important;
+  font-family:'Manrope','Avenir Next',sans-serif!important;
+  font-size:13px!important;font-weight:700!important;line-height:1.2!important;
+  text-align:left!important;
+}
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotDate) .qot-picker-trigger span,
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotTime) .qot-picker-trigger span{
+  color:#23483d!important;font-size:13px!important;font-weight:700!important;
+}
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotDate) .qot-picker-trigger:after,
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotTime) .qot-picker-trigger:after{
+  border-color:#19765f!important;
+}
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotPassengers)>select,
+#qotSearch #qotSearchForm>.qot-search-field:has(#qotTrip)>select{
+  appearance:none!important;-webkit-appearance:none!important;
+  padding-right:30px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2319765f' stroke-width='1.7'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 12px center!important;
+}
+#qotSearch #qotSearchForm>.qot-search-field:focus-within{
+  border-color:#bba77e!important;
+  box-shadow:0 0 0 3px rgba(197,170,114,.12)!important;
+}
+#qotSearch #qotSearchForm>.qot-location-field:focus-within{
+  border-color:#bba77e!important;
+  box-shadow:0 0 0 3px rgba(197,170,114,.12)!important;
+}
+
+/* Primary action: confident jade pill, champagne arrow detail */
+#qotSearch #qotSearchForm>.qot-search-button{
+  grid-column:1/-1!important;justify-self:stretch!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;
+  width:100%!important;min-height:58px!important;margin:3px 0 0!important;padding:14px 22px!important;
+  border:1px solid #0d6953!important;border-radius:13px!important;
+  background:linear-gradient(105deg,#115d4b 0%,#16745c 55%,#1a8067 100%)!important;
+  color:#fffefa!important;font-size:15px!important;font-weight:850!important;
+  letter-spacing:.1px!important;
+  box-shadow:0 7px 17px rgba(17,93,75,.16),inset 0 1px 0 rgba(255,255,255,.14)!important;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important;
+}
+#qotSearch #qotSearchForm>.qot-search-button span{font-size:19px!important;margin:0!important;color:#ead7b2!important}
+#qotSearch #qotSearchForm>.qot-search-button:after{display:none!important;content:none!important}
+#qotSearch #qotSearchForm>.qot-search-button:hover{
+  transform:translateY(-1px)!important;filter:brightness(1.04)!important;
+  box-shadow:0 10px 22px rgba(17,93,75,.20)!important;
+}
+#qotSearch #qotSearchForm>.qot-search-button:active{transform:scale(.99)!important}
+#qotSearch .qot-search-status{color:#52776b!important;font-size:12px!important;text-align:left!important}
+@media(max-width:620px){
+  #qotSearch{padding:19px 14px 21px!important;border-radius:21px!important}
+  #qotSearch .qot-search-heading{margin-bottom:14px!important}
+  #qotSearch .qot-search-heading h2{font-size:25px!important}
+  #qotSearch .qot-search-heading p{font-size:12px!important}
+  #qotSearch #qotSearchForm.qot-search-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #qotSearch #qotSearchForm>.qot-location-field{
+    min-height:72px!important;padding:9px 12px 8px 42px!important;border-radius:13px!important;
+  }
+  #qotSearch #qotSearchForm>.qot-location-field:before{left:14px!important;width:8px!important;height:8px!important}
+  #qotSearch #qotSearchForm>.qot-location-field label{font-size:8px!important}
+  #qotSearch #qotSearchForm>.qot-location-field input{height:28px!important;min-height:28px!important;font-size:14px!important}
+  #qotSearch #qotSearchForm>.qot-search-field:has(#qotDate),
+  #qotSearch #qotSearchForm>.qot-search-field:has(#qotTime),
+  #qotSearch #qotSearchForm>.qot-search-field:has(#qotPassengers),
+  #qotSearch #qotSearchForm>.qot-search-field:has(#qotTrip){min-height:82px!important;padding:10px!important;gap:7px!important;border-radius:13px!important}
+  #qotSearch #qotSearchForm>.qot-search-field:has(#qotDate) .qot-picker-trigger,
+  #qotSearch #qotSearchForm>.qot-search-field:has(#qotTime) .qot-picker-trigger,
+  #qotSearch #qotSearchForm>.qot-search-field:has(#qotPassengers)>select,
+  #qotSearch #qotSearchForm>.qot-search-field:has(#qotTrip)>select{height:39px!important;min-height:39px!important;max-height:39px!important;padding-left:9px!important;font-size:12px!important}
+  #qotSearch #qotSearchForm>.qot-search-field:has(#qotDate) .qot-picker-trigger span,
+  #qotSearch #qotSearchForm>.qot-search-field:has(#qotTime) .qot-picker-trigger span{font-size:12px!important}
+  #qotSearch #qotSearchForm>.qot-search-button{min-height:54px!important;margin-top:2px!important;font-size:14px!important;border-radius:12px!important}
+}
+@media(max-width:360px){
+  #qotSearch #qotSearchForm.qot-search-grid{grid-template-columns:1fr!important}
+  #qotSearch #qotSearchForm>.qot-search-button{grid-column:1!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #qotSearch #qotSearchForm>.qot-search-field,
+  #qotSearch #qotSearchForm>.qot-location-field,
+  #qotSearch #qotSearchForm>.qot-search-button{animation:none!important;transition:none!important}
+}
+</style>
+
 </body>
 
 <style id="qot-new-minimal-brand">
