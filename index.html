@@ -10263,6 +10263,109 @@ header .brand-logo span{color:#e7c98f!important}
 }
 </style>
 
+
+<style id="qot-uber-style-vehicle-selection">
+/* VEHICLE SELECTION ONLY — clean Uber-like flow, tropical boutique palette */
+#qotSearch .qot-results{
+  margin:28px 0 0!important;padding:28px 0 4px!important;
+  border-top:1px solid #e8dfd0!important;background:transparent!important;
+}
+#qotSearch .qot-results-heading{
+  margin:0 auto 22px!important;text-align:left!important;max-width:100%!important;
+}
+#qotSearch .qot-results-heading>span{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  color:#a78b5d!important;font-size:10px!important;font-weight:800!important;
+  letter-spacing:2.2px!important;text-transform:uppercase!important;
+}
+#qotSearch .qot-results-heading h3{
+  margin:8px 0 6px!important;color:#123f35!important;
+  font:600 clamp(27px,4vw,38px)/1.08 Georgia,'Times New Roman',serif!important;
+  letter-spacing:-.8px!important;text-align:left!important;
+}
+#qotSearch .qot-results-heading p{
+  margin:0!important;color:#6e7c74!important;font-size:14px!important;line-height:1.55!important;
+}
+#qotSearch .qot-vehicle-cards{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:18px!important;align-items:stretch!important;
+}
+#qotSearch .qot-vehicle-card{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  min-width:0!important;overflow:hidden!important;
+  border:1px solid #e5dccd!important;border-radius:21px!important;
+  background:linear-gradient(180deg,#fffefa 0%,#fff 100%)!important;
+  box-shadow:0 8px 25px rgba(31,54,43,.065)!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+#qotSearch .qot-vehicle-card:hover{
+  transform:translateY(-3px)!important;border-color:#cdbb96!important;
+  box-shadow:0 16px 34px rgba(31,54,43,.11)!important;
+}
+#qotSearch .qot-vehicle-card img{
+  display:block!important;width:100%!important;height:clamp(190px,25vw,260px)!important;
+  min-height:0!important;max-height:none!important;object-fit:cover!important;
+  background:#eee9df!important;
+}
+#qotSearch .qot-vehicle-card .qot-v-body{
+  display:flex!important;flex:1!important;flex-direction:column!important;
+  align-items:stretch!important;gap:0!important;padding:20px!important;min-width:0!important;
+}
+#qotSearch .qot-vehicle-card h4{
+  margin:0 0 7px!important;color:#153f35!important;
+  font:650 clamp(22px,2.6vw,27px)/1.12 Georgia,'Times New Roman',serif!important;
+  letter-spacing:-.45px!important;
+}
+#qotSearch .qot-v-body p{margin:0!important;color:#78827b!important;font-size:13px!important;line-height:1.5!important}
+#qotSearch .qot-v-price{
+  margin:14px 0 3px!important;color:#08745a!important;
+  font:800 clamp(27px,3vw,34px)/1.05 Arial,Helvetica,sans-serif!important;
+  letter-spacing:-1.1px!important;
+}
+#qotSearch .qot-v-usd{color:#78827b!important;font-size:12px!important;font-weight:600!important;line-height:1.5!important}
+#qotSearch .qot-v-state{
+  display:flex!important;align-items:center!important;gap:7px!important;
+  min-height:18px!important;margin:12px 0 16px!important;
+  font-size:12px!important;font-weight:750!important;letter-spacing:.15px!important;
+}
+#qotSearch .qot-v-state.available{color:#08764f!important}
+#qotSearch .qot-v-state.unavailable{color:#bd4c68!important}
+#qotSearch .qot-v-book{
+  width:100%!important;min-height:52px!important;margin-top:auto!important;
+  padding:14px 18px!important;border:1px solid #075b46!important;border-radius:13px!important;
+  background:#075b46!important;color:#fffdf8!important;
+  font-size:14px!important;font-weight:800!important;letter-spacing:.15px!important;
+  box-shadow:0 6px 16px rgba(7,91,70,.13)!important;
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease!important;
+}
+#qotSearch .qot-v-book:hover:not(:disabled){
+  background:#064638!important;transform:translateY(-1px)!important;
+  box-shadow:0 9px 20px rgba(7,91,70,.2)!important;
+}
+#qotSearch .qot-v-book:disabled{
+  background:#e9ede9!important;color:#7e8981!important;border-color:#dce2dc!important;box-shadow:none!important;
+}
+#qotSearch .qot-vehicle-card:focus-within{outline:3px solid rgba(8,118,79,.14)!important;outline-offset:3px!important}
+#qotSearch .qot-vehicle-card [class*="promo"],#qotSearch .qot-vehicle-card [class*="badge"],#qotSearch .qot-vehicle-card [class*="favorite"]{
+  border-radius:999px!important;background:#f9edf2!important;color:#b52d69!important;
+  border:1px solid #efd4df!important;box-shadow:none!important;
+}
+@media(max-width:700px){
+ #qotSearch .qot-results{margin-top:23px!important;padding-top:23px!important}
+ #qotSearch .qot-results-heading{margin-bottom:15px!important;padding:0 2px!important}
+ #qotSearch .qot-results-heading h3{font-size:29px!important}
+ #qotSearch .qot-results-heading p{font-size:12px!important}
+ #qotSearch .qot-vehicle-cards{grid-template-columns:1fr!important;gap:15px!important}
+ #qotSearch .qot-vehicle-card{border-radius:19px!important}
+ #qotSearch .qot-vehicle-card img{height:clamp(185px,56vw,235px)!important}
+ #qotSearch .qot-vehicle-card .qot-v-body{padding:17px 17px 18px!important}
+ #qotSearch .qot-vehicle-card h4{font-size:24px!important}
+ #qotSearch .qot-v-price{font-size:30px!important}
+ #qotSearch .qot-v-book{min-height:52px!important}
+}
+@media(prefers-reduced-motion:reduce){#qotSearch .qot-vehicle-card,#qotSearch .qot-v-book{transition:none!important}}
+</style>
+
 </body>
 
 <style id="qot-new-minimal-brand">
