@@ -4929,6 +4929,11 @@ footer p{font-size:11px!important;line-height:1.6!important}
 (function(){
   var intro=document.getElementById('qot-luxury-intro');
   if(!intro)return;
+  /* Returning from a booking confirmation should land on the home page directly. */
+  if(window.location.hash==='#inicio'){
+    intro.remove();
+    return;
+  }
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.setTimeout(function(){
     intro.classList.add('qot-intro-leaving');
