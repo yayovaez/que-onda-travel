@@ -4810,9 +4810,19 @@ footer p{font-size:11px!important;line-height:1.6!important}
 /* Qué Onda Travel · restrained luxury welcome animation */
 #qot-luxury-intro{
   position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;
-  background:#030404;opacity:1;visibility:visible;
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(37,126,99,.40) 0%,rgba(13,76,60,.20) 38%,transparent 72%),
+    linear-gradient(138deg,#062d26 0%,#0b4939 38%,#07362d 72%,#031e1b 100%);
+  opacity:1;visibility:visible;
   transition:opacity .85s cubic-bezier(.65,0,.35,1),visibility .85s ease;
 }
+#qot-luxury-intro:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  opacity:.17;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 420 840' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .035' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3Cpath d='M-40 205 C75 170 108 245 225 198 S355 155 470 188 M-35 565 C80 520 155 590 250 548 S360 515 460 540' fill='none' stroke='%23b8d5c3' stroke-opacity='.32' stroke-width='1.1'/%3E%3Cpath d='M-25 212 C75 180 110 250 225 205 S350 163 445 194 M-20 570 C82 530 154 600 250 555 S360 525 445 548' fill='none' stroke='%230c211d' stroke-opacity='.45' stroke-width='3'/%3E%3C/svg%3E");
+  background-size:100% 100%;
+}
+#qot-luxury-intro .qot-intro-scene{position:relative;z-index:1}
 #qot-luxury-intro.qot-intro-leaving{opacity:0;visibility:hidden;pointer-events:none}
 #qot-luxury-intro .qot-intro-scene{
   width:100%;height:100%;display:flex;align-items:center;justify-content:center;
