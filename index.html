@@ -4907,6 +4907,48 @@ footer p{font-size:11px!important;line-height:1.6!important}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+
+<style id="qot-welcome-refinement">
+/* Welcome copy: editorial hierarchy, generous spacing and readable contrast */
+#inicio .hero-copy{
+  width:min(100%,820px)!important;
+  max-width:820px!important;
+}
+#inicio .hero-copy .hero-lead{
+  max-width:780px!important;
+  margin:0 0 22px!important;
+  color:#fffaf2!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(25px,3.1vw,39px)!important;
+  font-weight:700!important;
+  line-height:1.24!important;
+  letter-spacing:-.45px!important;
+  text-wrap:balance!important;
+  text-shadow:0 2px 18px rgba(0,0,0,.24)!important;
+}
+#inicio .hero-copy p:not(.hero-lead){
+  max-width:760px!important;
+  margin:0!important;
+  color:rgba(255,250,242,.94)!important;
+  font-size:clamp(15px,1.35vw,18px)!important;
+  line-height:1.78!important;
+  font-weight:400!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.32)!important;
+}
+@media(max-width:760px){
+  #inicio .hero-copy{width:100%!important}
+  #inicio .hero-copy .hero-lead{
+    margin-bottom:17px!important;
+    font-size:clamp(24px,6.3vw,31px)!important;
+    line-height:1.25!important;
+  }
+  #inicio .hero-copy p:not(.hero-lead){
+    font-size:15px!important;
+    line-height:1.68!important;
+  }
+}
+</style>
+
 </head>
 
 <body>
@@ -4987,8 +5029,8 @@ footer p{font-size:11px!important;line-height:1.6!important}
 <section class="hero" id="inicio">
   <div class="hero-copy">
     <h1>Qué Onda<br><span>Travel</span></h1>
-    <p class="hero-lead">Nacimos en Los Cabos con una idea sencilla: que moverse por este destino sea fácil, cómodo y confiable.</p>
-    <p>Qué Onda Travel es un servicio de transporte privado que ofrece traslados al aeropuerto, recorridos locales y atención personalizada con la calidez de la hospitalidad mexicana. El proyecto fue impulsado por Yair Narváez, un joven emprendedor con ganas de ayudar a las personas y hacer las cosas de una manera cercana. Nuestro compromiso es que disfrutes el camino desde el primer momento.</p>
+    <p class="hero-lead">Los Cabos es mucho más que un destino. Es una experiencia que merece disfrutarse desde el primer momento.</p>
+    <p>Qué Onda Travel nació con una idea sencilla: hacer que cada trayecto por Los Cabos sea cómodo, confiable y personal. Somos un servicio de transporte privado que ofrece traslados al aeropuerto, recorridos locales y atención personalizada, siempre con la calidez de la hospitalidad mexicana. Fundado por Yair Narváez, este proyecto une la cercanía de nuestra gente con un servicio pensado alrededor de ti. Ya sea que llegues al aeropuerto, vayas a tu hotel o quieras descubrir Los Cabos, nosotros nos encargamos del camino. Tu viaje comienza aquí. Nosotros nos encargamos del trayecto.</p>
 
   </div>
 
@@ -6222,8 +6264,8 @@ async function submitBookingRequest(event) {
  };
 
  Object.assign(dictionaries.en,{
-  "Nacimos en Los Cabos con una idea sencilla: que moverse por este destino sea fácil, cómodo y confiable.":"We started in Los Cabos with a simple idea: make getting around this destination easy, comfortable and reliable.",
-  "Qué Onda Travel es un servicio de transporte privado que ofrece traslados al aeropuerto, recorridos locales y atención personalizada con la calidez de la hospitalidad mexicana. El proyecto fue impulsado por Yair Narváez, un joven emprendedor con ganas de ayudar a las personas y hacer las cosas de una manera cercana. Nuestro compromiso es que disfrutes el camino desde el primer momento.":"Qué Onda Travel is a private transportation service offering airport transfers, local rides and personal attention with the warmth of Mexican hospitality. The project was started by Yair Narváez, a young entrepreneur who wants to help people and make every journey feel more personal. Our promise is simple: help you enjoy the ride from the very first moment.",
+  "Los Cabos es mucho más que un destino. Es una experiencia que merece disfrutarse desde el primer momento.":"Los Cabos is more than a destination. It's an experience worth enjoying from the very beginning.",
+  "Qué Onda Travel nació con una idea sencilla: hacer que cada trayecto por Los Cabos sea cómodo, confiable y personal. Somos un servicio de transporte privado que ofrece traslados al aeropuerto, recorridos locales y atención personalizada, siempre con la calidez de la hospitalidad mexicana. Fundado por Yair Narváez, este proyecto une la cercanía de nuestra gente con un servicio pensado alrededor de ti. Ya sea que llegues al aeropuerto, vayas a tu hotel o quieras descubrir Los Cabos, nosotros nos encargamos del camino. Tu viaje comienza aquí. Nosotros nos encargamos del trayecto.":"Qué Onda Travel was born with a simple idea: making every journey in Los Cabos comfortable, reliable, and personal. We are a private transportation service offering airport transfers, local rides, and personalized transportation, always with a commitment to genuine hospitality and attention to detail. Founded by Yair Narváez, Qué Onda Travel brings together the warmth of Mexican hospitality and the comfort of a service designed around you. Whether you're arriving at the airport, heading to your hotel, or exploring Los Cabos, we're here to make getting around easy and enjoyable. Your journey starts here. We'll take care of the ride.",
   "Early Morning Airport Transfers":"Traslados al aeropuerto de madrugada",
   "Early flight? We've got you covered.":"¿Tu vuelo sale temprano? Nosotros te llevamos.",
   "Private, comfortable rides to Los Cabos International Airport (SJD), with a pickup time planned around your flight.":"Traslados privados y cómodos al Aeropuerto Internacional de Los Cabos (SJD), con un horario de recogida planeado según tu vuelo.",
@@ -6244,8 +6286,8 @@ async function submitBookingRequest(event) {
   "Balandra":"Balandra"
  });
  Object.assign(dictionaries.fr,{
-  "Nacimos en Los Cabos con una idea sencilla: que moverse por este destino sea fácil, cómodo y confiable.":"Nous sommes nés à Los Cabos avec une idée simple : rendre vos déplacements faciles, confortables et fiables.",
-  "Qué Onda Travel es un servicio de transporte privado que ofrece traslados al aeropuerto, recorridos locales y atención personalizada con la calidez de la hospitalidad mexicana. El proyecto fue impulsado por Yair Narváez, un joven emprendedor con ganas de ayudar a las personas y hacer las cosas de una manera cercana. Nuestro compromiso es que disfrutes el camino desde el primer momento.":"Qué Onda Travel est un service de transport privé proposant des transferts aéroport, des trajets locaux et une attention personnalisée, avec la chaleur de l’hospitalité mexicaine. Le projet a été lancé par Yair Narváez, un jeune entrepreneur qui souhaite aider les gens et rendre chaque trajet plus humain. Notre promesse est simple : vous faire apprécier le voyage dès le premier instant.",
+  "Los Cabos es mucho más que un destino. Es una experiencia que merece disfrutarse desde el primer momento.":"Los Cabos est bien plus qu’une destination. C’est une expérience à savourer dès le tout premier instant.",
+  "Qué Onda Travel nació con una idea sencilla: hacer que cada trayecto por Los Cabos sea cómodo, confiable y personal. Somos un servicio de transporte privado que ofrece traslados al aeropuerto, recorridos locales y atención personalizada, siempre con la calidez de la hospitalidad mexicana. Fundado por Yair Narváez, este proyecto une la cercanía de nuestra gente con un servicio pensado alrededor de ti. Ya sea que llegues al aeropuerto, vayas a tu hotel o quieras descubrir Los Cabos, nosotros nos encargamos del camino. Tu viaje comienza aquí. Nosotros nos encargamos del trayecto.":"Qué Onda Travel est né d’une idée simple : rendre chaque trajet à Los Cabos confortable, fiable et personnalisé. Nous proposons des transferts aéroport, des déplacements locaux et un service attentionné, toujours porté par la chaleur de l’hospitalité mexicaine. Fondé par Yair Narváez, Qué Onda Travel allie l’accueil chaleureux du Mexique au confort d’un service pensé autour de vous. Que vous arriviez à l’aéroport, que vous vous rendiez à votre hôtel ou que vous souhaitiez découvrir Los Cabos, nous sommes là pour rendre vos déplacements simples et agréables. Votre voyage commence ici. Nous prenons soin de votre trajet.",
   "Qué Onda":"Qué Onda","Travel":"Travel",
   "Los Cabos merece vivirse sin prisas. Nosotros nos encargamos del camino para que tú disfrutes cada instante.":"À Los Cabos, nous ne faisons pas que vous conduire à destination : nous vous souhaitons la bienvenue et prenons soin de chaque détail de votre voyage.",
   "Tu viaje comienza desde el primer saludo. Muévete por Los Cabos con comodidad, estilo y atención cercana. Descubre rincones increíbles, disfruta el paisaje y déjanos los detalles a nosotros. Aquí cada trayecto se convierte en parte de la experiencia.":"Los Cabos se découvre à votre rythme. Nous prenons soin du trajet pour que vous profitiez de chaque instant, avec confort, élégance et une attention personnalisée. Découvrez des lieux magnifiques et laissez-nous nous occuper des détails. Ici, chaque trajet fait partie de l’expérience.",
