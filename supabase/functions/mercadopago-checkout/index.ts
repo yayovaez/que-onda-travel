@@ -44,7 +44,7 @@ Deno.serve(async (req: Request) => {
       // Require a real, email-verified customer session for every new booking or checkout.
       // The public anon key alone is not sufficient authentication.
       const authorization = req.headers.get("Authorization") || "";
-      const bearerToken = authorization.match(/^Bearer\\s+(.+)$/i)?.[1] || "";
+      const bearerToken = authorization.match(/^Bearer\s+(.+)$/i)?.[1] || "";
       if (!bearerToken) return json({ error: "Inicia sesión para continuar con tu reservación." }, 401);
       const { data: authData, error: authError } = await db.auth.getUser(bearerToken);
       const account = authData?.user;
