@@ -41,6 +41,18 @@ Deno.serve(async (req: Request) => {
       const language = String(payload?.preferred_language || "es").toLowerCase() === "en" ? "en" : "es";
       const name = String(payload?.customer_name || "").trim();
       const email = String(payload?.customer_email || "").trim().toLowerCase();
+      // Require a real, email-verified customer session for every new booking or checkout.
+      // The public anon key alone is not sufficient authentication.
+      const authorization = req.headers.get("Authorization") || "";
+      const bearerToken = authorization.match(/^Bearer\s+(.+)$/i)?.[1] || "";
+      if (!bearerToken) return json({ error: "Inicia sesión para continuar con tu reservación." }, 401);
+      const { data: authData, error: authError } = await db.auth.getUser(bearerToken);
+      const account = authData?.user;
+      if (authError || !account) return json({ error: "Tu sesión no es válida. Inicia sesión nuevamente." }, 401);
+      if (!account.email_confirmed_at) return json({ error: "Confirma tu correo electrónico antes de reservar." }, 403);
+      if (!account.email || account.email.toLowerCase() !== email) {
+        return json({ error: "El correo de la reservación debe coincidir con el de tu cuenta." }, 403);
+      }
       const phone = String(payload?.customer_phone || "").trim();
       const vehicle = String(payload?.vehicle || "");
       const tripType = String(payload?.trip_type || "");
