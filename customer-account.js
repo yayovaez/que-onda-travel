@@ -181,7 +181,7 @@
     if (!email) return [];
     const { data, error } = await client.from('booking_requests')
       .select('id, service, trip_type, vehicle, pickup, destination, travel_date, travel_time, passengers, estimated_total_mxn, status, payment_status, payment_method, created_at')
-      .eq('customer_email', email)
+      .ilike('customer_email', email)
       .order('created_at', { ascending: false })
       .limit(30);
     if (error) throw error;
