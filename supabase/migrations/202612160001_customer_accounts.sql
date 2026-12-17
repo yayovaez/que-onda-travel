@@ -1,5 +1,5 @@
 -- Qué Onda Travel customer accounts
--- Apply only after reviewing in a non-production Supabase environment.
+-- Review and apply in a non-production Supabase environment before production.
 
 create table if not exists public.customer_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -27,12 +27,30 @@ create policy "Customers can update own profile"
   using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
 
+-- A verified Auth email is required before a customer can read matching bookings.
+create or replace function public.customer_can_read_booking(booking_email text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from auth.users u
+    where u.id = (select auth.uid())
+      and u.email_confirmed_at is not null
+      and lower(u.email) = lower(booking_email)
+  );
+$$;
+
+revoke all on function public.customer_can_read_booking(text) from public;
+grant execute on function public.customer_can_read_booking(text) to authenticated;
+
 drop policy if exists "Customers can read bookings by their account email" on public.booking_requests;
 create policy "Customers can read bookings by their account email"
   on public.booking_requests for select to authenticated
-  using (
-    lower(customer_email) = lower(coalesce((select auth.jwt() ->> 'email'), ''))
-  );
+  using (public.customer_can_read_booking(customer_email));
 
 grant select, insert, update on public.customer_profiles to authenticated;
 grant select on public.booking_requests to authenticated;
