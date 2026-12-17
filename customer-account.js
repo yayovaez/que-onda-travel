@@ -14,7 +14,7 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
   let session = null;
-  let pendingBooking = false;
+  let pendingBookingFormId = null;
 
   const style = document.createElement('style');
   style.textContent = `
@@ -251,11 +251,11 @@
     trigger.textContent = 'Mi perfil';
     fillBookingFields();
     await renderAccount();
-    if (pendingBooking) {
-      pendingBooking = false;
+    if (pendingBookingFormId) {
+      const targetForm = document.getElementById(pendingBookingFormId);
+      pendingBookingFormId = null;
       closePanel();
-      const form = document.getElementById('bookingForm');
-      if (form) form.requestSubmit();
+      if (targetForm) targetForm.requestSubmit();
     }
   }
 
@@ -264,30 +264,34 @@
     const name = session.user.user_metadata?.full_name || '';
     const phone = session.user.user_metadata?.phone || '';
     const email = session.user.email || '';
-    const form = document.getElementById('bookingForm');
-    if (!form) return;
-    const setIfEmpty = (selector, value) => {
-      const input = form.querySelector(selector);
-      if (input && !input.value && value) input.value = value;
-    };
-    setIfEmpty('[name="customerName"]', name);
-    setIfEmpty('[name="customerPhone"]', phone);
-    const emailInput = form.querySelector('[name="customerEmail"]');
-    if (emailInput) { emailInput.value = email; emailInput.readOnly = true; }
+    ['bookingForm', 'reservationForm'].forEach(formId => {
+      const form = document.getElementById(formId);
+      if (!form) return;
+      const setIfEmpty = (selector, value) => {
+        const input = form.querySelector(selector);
+        if (input && !input.value && value) input.value = value;
+      };
+      setIfEmpty('[name="customerName"]', name);
+      setIfEmpty('[name="customerPhone"]', phone);
+      const emailInput = form.querySelector('[name="customerEmail"]');
+      if (emailInput) { emailInput.value = email; emailInput.readOnly = true; }
+    });
   }
 
   function installBookingGate() {
-    const form = document.getElementById('bookingForm');
-    if (!form || form.dataset.qotAccountGate === 'true') return;
-    form.dataset.qotAccountGate = 'true';
-    form.addEventListener('submit', event => {
-      if (session?.user) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      pendingBooking = true;
-      openPanel();
-      renderAuth('login', 'Para reservar, primero inicia sesión o crea tu cuenta.');
-    }, true);
+    ['bookingForm', 'reservationForm'].forEach(formId => {
+      const form = document.getElementById(formId);
+      if (!form || form.dataset.qotAccountGate === 'true') return;
+      form.dataset.qotAccountGate = 'true';
+      form.addEventListener('submit', event => {
+        if (session?.user) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        pendingBookingFormId = formId;
+        openPanel();
+        renderAuth('login', 'Para reservar, primero inicia sesión o crea tu cuenta.');
+      }, true);
+    });
   }
 
   client.auth.getSession().then(({ data }) => {
