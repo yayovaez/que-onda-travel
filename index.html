@@ -4906,6 +4906,36 @@ footer p{font-size:11px!important;line-height:1.6!important}
 }
 </style>
 
+<style id="qot-intro-motion">
+/* Qué Onda Travel · cinematic jade welcome */
+#qot-luxury-intro{
+  background:#07545a;
+}
+#qot-luxury-intro:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(4,48,48,.48) 0%,rgba(4,48,48,.18) 46%,rgba(4,48,48,.48) 100%),
+    url("https://images.unsplash.com/photo-1657605378099-879b1b37b043?auto=format&fit=crop&fm=jpg&q=88&w=1800") center 52%/cover no-repeat;
+  transform:scale(1.08);
+  animation:qotBackdropDrift 5.2s cubic-bezier(.2,.65,.25,1) both;
+}
+#qot-luxury-intro .qot-intro-scene{z-index:1}
+#qot-luxury-intro .qot-intro-lockup{animation:qotLockupRise .9s cubic-bezier(.16,1,.3,1) .08s both}
+#qot-luxury-intro .qot-intro-logo{animation:qotLogoReveal .8s cubic-bezier(.16,1,.3,1) .16s both}
+#qot-luxury-intro .qot-intro-name{animation:qotNameReveal .62s cubic-bezier(.2,.75,.25,1) .62s both}
+#qot-luxury-intro .qot-intro-travel{animation:qotNameReveal .62s cubic-bezier(.2,.75,.25,1) .88s both}
+#qot-luxury-intro .qot-intro-welcome-text{stroke:#f7f0df;animation:qotHandwrite 1.55s cubic-bezier(.48,.02,.28,1) 1.05s forwards}
+#qot-luxury-intro .qot-intro-welcome-fill{fill:#f7f0df;animation:qotWelcomeFill .35s cubic-bezier(.2,.7,.2,1) 2.48s forwards}
+#qot-luxury-intro .qot-intro-underline{stroke:#f02d91;animation:qotUnderline .62s cubic-bezier(.2,.7,.2,1) 2.38s forwards}
+#qot-luxury-intro.qot-intro-leaving{opacity:0;visibility:hidden;transition:opacity .48s ease,visibility .48s ease}
+@keyframes qotBackdropDrift{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes qotLockupRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(-2vh)}}
+@media(prefers-reduced-motion:reduce){
+ #qot-luxury-intro:after{animation:none;transform:none}
+ #qot-luxury-intro .qot-intro-lockup{animation:none}
+}
+</style>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
@@ -4982,7 +5012,7 @@ footer p{font-size:11px!important;line-height:1.6!important}
   window.setTimeout(function(){
     intro.classList.add('qot-intro-leaving');
     window.setTimeout(function(){intro.remove();},500);
-  },reduce?350:2850);
+  },reduce?350:4300);
 })();
 </script>
 
