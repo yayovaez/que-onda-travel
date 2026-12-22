@@ -4934,6 +4934,65 @@ footer p{font-size:11px!important;line-height:1.6!important}
  #qot-luxury-intro:after{animation:none;transform:none}
  #qot-luxury-intro .qot-intro-lockup{animation:none}
 }
+<style id="qot-intro-luxe-magic">
+/* Luxury cinematic reveal: logo + handwritten welcome only */
+#qot-luxury-intro .qot-intro-lockup{
+  position:relative;gap:0;transform:translateY(-1vh);
+  animation:qotMagicStage 1.15s cubic-bezier(.16,1,.3,1) both;
+}
+#qot-luxury-intro .qot-intro-logo{
+  position:relative;z-index:2;width:clamp(112px,29vw,148px);
+  border-radius:27%;box-shadow:0 0 0 1px rgba(255,248,238,.42),0 12px 36px rgba(2,34,38,.24);
+  animation:qotMagicLogo 1.55s cubic-bezier(.16,1,.3,1) .28s both;
+}
+#qot-luxury-intro .qot-intro-sparkles{
+  position:absolute;z-index:3;left:50%;top:25%;width:min(82vw,360px);height:190px;
+  transform:translate(-50%,-50%);pointer-events:none;
+}
+#qot-luxury-intro .qot-intro-sparkles i{
+  position:absolute;width:6px;height:6px;border-radius:50%;
+  background:#fff8ec;box-shadow:0 0 9px 3px rgba(255,248,236,.62),0 0 20px 5px rgba(240,45,145,.22);
+  opacity:0;animation:qotStarBloom 2.5s ease-in-out infinite;
+}
+#qot-luxury-intro .qot-intro-sparkles i:nth-child(1){left:9%;top:54%;animation-delay:.85s}
+#qot-luxury-intro .qot-intro-sparkles i:nth-child(2){left:23%;top:12%;width:4px;height:4px;animation-delay:1.2s}
+#qot-luxury-intro .qot-intro-sparkles i:nth-child(3){right:12%;top:25%;width:5px;height:5px;animation-delay:1.55s}
+#qot-luxury-intro .qot-intro-sparkles i:nth-child(4){right:22%;bottom:7%;width:4px;height:4px;animation-delay:1.85s}
+#qot-luxury-intro .qot-intro-sparkles i:nth-child(5){left:40%;top:0;width:3px;height:3px;animation-delay:2.1s}
+#qot-luxury-intro .qot-intro-sparkles i:nth-child(6){right:4%;top:66%;width:3px;height:3px;animation-delay:2.35s}
+#qot-luxury-intro .qot-intro-welcome{
+  position:relative;z-index:2;width:min(96vw,410px);margin-top:46px;
+  filter:drop-shadow(0 3px 12px rgba(0,0,0,.28));
+  animation:qotWelcomeArrive .9s cubic-bezier(.16,1,.3,1) 1.45s both;
+}
+#qot-luxury-intro .qot-intro-welcome-text{
+  stroke:#fff8ec;stroke-width:1.35;
+  filter:drop-shadow(0 0 7px rgba(255,248,236,.7));
+  animation:qotHandwrite 1.85s cubic-bezier(.48,.02,.28,1) 1.85s forwards;
+}
+#qot-luxury-intro .qot-intro-welcome-fill{
+  fill:#fff8ec;filter:drop-shadow(0 0 8px rgba(255,248,236,.5));
+  animation:qotWelcomeFill .5s ease 3.48s forwards;
+}
+#qot-luxury-intro .qot-intro-underline{
+  stroke:#f02d91;stroke-width:2.1;
+  filter:drop-shadow(0 0 6px rgba(240,45,145,.8));
+  animation:qotUnderline .75s cubic-bezier(.2,.7,.2,1) 3.35s forwards;
+}
+@keyframes qotMagicStage{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(5px)}to{opacity:1;transform:translateY(-1vh) scale(1);filter:blur(0)}}
+@keyframes qotMagicLogo{0%{opacity:0;transform:translateY(28px) scale(.62) rotate(-8deg);filter:blur(8px)}65%{opacity:1;transform:translateY(-5px) scale(1.06) rotate(2deg);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0);filter:drop-shadow(0 0 18px rgba(255,248,236,.32))}}
+@keyframes qotWelcomeArrive{from{opacity:0;transform:translateY(22px) scale(.94);filter:blur(6px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes qotStarBloom{0%,100%{opacity:0;transform:scale(.25)}45%{opacity:.95;transform:scale(1.7)}70%{opacity:.25;transform:scale(.8)}}
+@media(max-width:480px){
+ #qot-luxury-intro .qot-intro-logo{width:clamp(112px,29vw,136px)}
+ #qot-luxury-intro .qot-intro-welcome{width:min(96vw,390px);margin-top:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ #qot-luxury-intro .qot-intro-lockup,#qot-luxury-intro .qot-intro-logo,
+ #qot-luxury-intro .qot-intro-welcome,#qot-luxury-intro .qot-intro-welcome-text,
+ #qot-luxury-intro .qot-intro-welcome-fill,#qot-luxury-intro .qot-intro-underline,
+ #qot-luxury-intro .qot-intro-sparkles i{animation:none!important;opacity:1;transform:none;stroke-dashoffset:0}
+}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5049,9 +5108,8 @@ footer p{font-size:11px!important;line-height:1.6!important}
 <div id="qot-luxury-intro" role="status" aria-label="Qué Onda Travel — Welcome to Los Cabos">
   <div class="qot-intro-scene">
     <div class="qot-intro-lockup">
-      <img class="qot-intro-logo" src="./icons/icon.svg" alt="">
-      <div class="qot-intro-name">QUÉ ONDA</div>
-      <div class="qot-intro-travel">TRAVEL</div>
+      <img class="qot-intro-logo" src="./icons/icon.svg" alt="Qué Onda Travel">
+      <div class="qot-intro-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <svg class="qot-intro-welcome" viewBox="0 0 370 82" role="img" aria-label="Welcome to Los Cabos">
         <text class="qot-intro-welcome-text" x="185" y="51" text-anchor="middle" pathLength="1000">Welcome to Los Cabos</text>
         <text class="qot-intro-welcome-fill" x="185" y="51" text-anchor="middle">Welcome to Los Cabos</text>
@@ -5073,7 +5131,7 @@ footer p{font-size:11px!important;line-height:1.6!important}
   window.setTimeout(function(){
     intro.classList.add('qot-intro-leaving');
     window.setTimeout(function(){intro.remove();},500);
-  },reduce?350:4300);
+  },reduce?350:5600);
 })();
 </script>
 
