@@ -4949,6 +4949,81 @@ footer p{font-size:11px!important;line-height:1.6!important}
 }
 </style>
 
+<style id="qot-intro-vibrant-refinement">
+/* Qué Onda Travel · vibrant coastal luxury */
+#qot-luxury-intro{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(21,190,180,.23) 0%,rgba(21,190,180,.08) 30%,transparent 62%),
+    radial-gradient(ellipse at 16% 18%,rgba(233,65,139,.13),transparent 38%),
+    radial-gradient(ellipse at 88% 82%,rgba(232,190,112,.15),transparent 36%),
+    linear-gradient(145deg,#062b3d 0%,#075567 42%,#087c83 70%,#06364a 100%);
+}
+#qot-luxury-intro:after{
+  content:"";position:absolute;inset:-18%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 24% 72%,rgba(19,190,174,.14),transparent 26%),
+    radial-gradient(ellipse at 78% 28%,rgba(245,197,115,.12),transparent 24%);
+  filter:blur(26px);
+  animation:qotIntroAura 9s ease-in-out infinite alternate;
+}
+#qot-luxury-intro:before{
+  opacity:.23;
+  background-size:125% 125%;
+  animation:qotIntroTide 17s ease-in-out infinite alternate;
+}
+#qot-luxury-intro .qot-intro-scene{z-index:1}
+#qot-luxury-intro .qot-intro-lockup{transform:translateY(-1.5vh)}
+#qot-luxury-intro .qot-intro-logo{
+  filter:drop-shadow(0 12px 24px rgba(0,15,28,.22));
+  animation:qotLogoReveal 1.05s cubic-bezier(.19,1,.22,1) .08s forwards,
+            qotIntroLogoFloat 5s ease-in-out 1.2s infinite;
+}
+#qot-luxury-intro .qot-intro-name{
+  color:#fffaf0;
+  text-shadow:0 3px 22px rgba(0,20,35,.18);
+}
+#qot-luxury-intro .qot-intro-travel{color:#58d4cb}
+#qot-luxury-intro .qot-intro-travel:before,
+#qot-luxury-intro .qot-intro-travel:after{
+  background:linear-gradient(90deg,transparent,#e9c98f);
+}
+#qot-luxury-intro .qot-intro-travel:after{
+  background:linear-gradient(90deg,#e9c98f,transparent);
+}
+#qot-luxury-intro .qot-intro-welcome-text{
+  stroke:#f0d39e;
+  filter:drop-shadow(0 3px 12px rgba(0,20,35,.16));
+  animation-duration:2.65s;
+}
+#qot-luxury-intro .qot-intro-welcome-fill{fill:#f5d8a6}
+#qot-luxury-intro .qot-intro-underline{
+  stroke:#ed75a8;
+  stroke-width:1.7;
+}
+@keyframes qotIntroAura{
+  from{transform:translate3d(-2%,1%,0) scale(.96);opacity:.65}
+  to{transform:translate3d(2%,-1%,0) scale(1.06);opacity:1}
+}
+@keyframes qotIntroTide{
+  from{background-position:0% 0%;transform:scale(1)}
+  to{background-position:100% 100%;transform:scale(1.035)}
+}
+@keyframes qotIntroLogoFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@media(max-width:480px){
+  #qot-luxury-intro .qot-intro-lockup{transform:translateY(-1vh)}
+  #qot-luxury-intro .qot-intro-logo{width:92px}
+  #qot-luxury-intro .qot-intro-welcome{margin-top:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  #qot-luxury-intro:before,#qot-luxury-intro:after,
+  #qot-luxury-intro .qot-intro-logo{animation:none!important}
+}
+</style>
+
 </head>
 
 <body>
