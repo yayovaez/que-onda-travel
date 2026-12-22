@@ -85,7 +85,7 @@ Deno.serve(async (req: Request) => {
         console.warn("Using fallback FX rate for Atlas fare", fxError);
       }
       const airportRates: Record<string, number> = { Jetta: 999, Atlas: Math.round(99 * usdMxnRate), Tiguan: 980 };
-      const rates: Record<string, number> = { Jetta: 26, Atlas: 70, Tiguan: 29 };
+      const rates: Record<string, number> = { Jetta: 26, Atlas: 70, Tiguan: 40 };
       const multiplier = tripType === "Redondo" ? 2 : 1;
       const passengerMultiplier = passengers >= 3 ? 1.6 : 1;
       const baseAmount = (airport ? airportRates[vehicle] : Math.max(80, km * rates[vehicle])) * passengerMultiplier;
