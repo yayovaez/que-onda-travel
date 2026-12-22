@@ -87,7 +87,8 @@ Deno.serve(async (req: Request) => {
       const airportRates: Record<string, number> = { Jetta: 999, Atlas: Math.round(99 * usdMxnRate), Tiguan: 980 };
       const rates: Record<string, number> = { Jetta: 26, Atlas: 70, Tiguan: 29 };
       const multiplier = tripType === "Redondo" ? 2 : 1;
-      const baseAmount = airport ? airportRates[vehicle] : Math.max(80, km * rates[vehicle]);
+      const passengerMultiplier = passengers >= 3 ? 1.6 : 1;
+      const baseAmount = (airport ? airportRates[vehicle] : Math.max(80, km * rates[vehicle])) * passengerMultiplier;
       const roundTripSubtotal = tripType === "Redondo" ? baseAmount * 2 : baseAmount;
       const amount = tripType === "Redondo" ? Math.round(roundTripSubtotal * 0.85) : Math.round(roundTripSubtotal);
       const distanceTotal = Math.round(km * multiplier * 10) / 10;
