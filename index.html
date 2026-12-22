@@ -6089,7 +6089,9 @@ function getQuote() {
     return null;
   }
   const totalKm = distance * multiplier;
-  const total = Math.round(totalKm * rate);
+  const passengers = Number(passengersSelect?.value || 1);
+  const passengerMultiplier = passengers >= 3 ? 1.6 : 1;
+  const total = Math.round(totalKm * rate * passengerMultiplier);
   const usd = usdMxnRate ? (total / usdMxnRate).toFixed(2) : null;
   const perKmUsd = usdMxnRate ? (rate / usdMxnRate).toFixed(2) : null;
   quotePreview.innerHTML =
@@ -7652,7 +7654,9 @@ window.qotCaboLocalDateTime = function (date) {
       ? (airportFare.currency === "USD" ? Math.round(airportFare.amount * usdMxnRate) : airportFare.amount)
       : localFare;
     const totalKm = distance * multiplier;
-    const subtotal = oneWayFare * multiplier;
+    const passengers = Number(passengersSelect?.value || 1);
+    const passengerMultiplier = passengers >= 3 ? 1.6 : 1;
+    const subtotal = oneWayFare * multiplier * passengerMultiplier;
     const roundTripDiscount = multiplier === 2 ? 0.15 : 0;
     const roundTripTotal = Math.round(subtotal * (1 - roundTripDiscount));
     const roundTripSavings = subtotal - roundTripTotal;
@@ -7676,7 +7680,7 @@ window.qotCaboLocalDateTime = function (date) {
         (roundTripDiscount ? '<div><span>Descuento de viaje redondo</span><strong>15% · Ahorras $' + roundTripSavings.toLocaleString('es-MX') + ' MXN</strong></div>' : '') +
         (tiguanPromoDiscount ? '<div><span>' + (localStorage.getItem('qot-language') === 'en' ? 'Black Tiguan promotion' : 'Promoción Tiguan negra') + '</span><strong>-$5 USD · ' + (localStorage.getItem('qot-language') === 'en' ? 'You save $' : 'Ahorras $') + tiguanPromoDiscount.toLocaleString('es-MX') + ' MXN</strong></div>' : '') +
       '</div>';
-    return { distance, totalKm, rate, total, subtotal, savings, discount: roundTripDiscount, promoDiscount: tiguanPromoDiscount, vehicle: selectedVehicle.value, airportTransfer, fareType: fareLabel };
+    return { distance, totalKm, rate, total, subtotal, savings, discount: roundTripDiscount, promoDiscount: tiguanPromoDiscount, vehicle: selectedVehicle.value, passengers: Number(passengersSelect?.value || 1), passengerMultiplier, airportTransfer, fareType: fareLabel };
   };
   function drawRoute(geometry) {
     if (!bookingMap || !geometry || !Array.isArray(geometry.coordinates)) return;
