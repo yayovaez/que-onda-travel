@@ -7656,7 +7656,8 @@ window.qotCaboLocalDateTime = function (date) {
     const totalKm = distance * multiplier;
     const passengers = Number(passengersSelect?.value || 1);
     const passengerMultiplier = passengers >= 3 ? 1.6 : 1;
-    const subtotal = oneWayFare * multiplier * passengerMultiplier;
+    const passengerAdjustedFare = Math.round(oneWayFare * passengerMultiplier);
+    const subtotal = passengerAdjustedFare * multiplier;
     const roundTripDiscount = multiplier === 2 ? 0.15 : 0;
     const roundTripTotal = Math.round(subtotal * (1 - roundTripDiscount));
     const roundTripSavings = subtotal - roundTripTotal;
