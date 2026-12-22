@@ -6111,8 +6111,8 @@ function getQuote() {
 }
 
 
-[vehicleSelect, distanceInput, tripTypeSelect].forEach(el => el.addEventListener('input', getQuote));
-[vehicleSelect, distanceInput, tripTypeSelect].forEach(el => el.addEventListener('change', getQuote));
+[vehicleSelect, distanceInput, tripTypeSelect, passengersSelect].forEach(el => el.addEventListener('input', getQuote));
+[vehicleSelect, distanceInput, tripTypeSelect, passengersSelect].forEach(el => el.addEventListener('change', getQuote));
 
 async function submitBookingRequest(event) {
   event.preventDefault();
@@ -7782,7 +7782,7 @@ window.qotCaboLocalDateTime = function (date) {
   [pickupInput, destinationInput].forEach(input => input.addEventListener('input', () => {
     updateAirportNote(); updateVehicleNotice(); validateVehicleAdvanceNotice();
   }));
-  [vehicleSelect, distanceInput, tripTypeSelect].forEach(input => {
+  [vehicleSelect, distanceInput, tripTypeSelect, passengersSelect].forEach(input => {
     input.addEventListener('input', getQuote);
     input.addEventListener('change', getQuote);
   });
