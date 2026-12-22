@@ -4981,6 +4981,67 @@ footer p{font-size:11px!important;line-height:1.6!important}
 }
 </style>
 
+<style id="qot-ios-location-focus-fix">
+/* iOS Safari: evita el zoom de enfoque y mantiene visibles los campos al escribir */
+@media screen and (max-width: 820px){
+  html body input#pickupLocation,
+  html body input#destinationLocation,
+  html body #qotSearch input#qotPickup,
+  html body #qotSearch input#qotDestination{
+    font-size:16px!important;
+    line-height:1.4!important;
+    min-height:48px!important;
+    -webkit-appearance:none;
+    appearance:none;
+    transform:none!important;
+    zoom:1!important;
+    scroll-margin-top:112px;
+    scroll-margin-bottom:190px;
+  }
+  html body #reservar .booking-route-field:focus-within,
+  html body #qotSearch .qot-location-field:focus-within{
+    transform:none!important;
+    scale:1!important;
+  }
+  html body .mapbox-suggestions{
+    max-height:min(38dvh,320px)!important;
+    overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+}
+</style>
+<script>
+(function(){
+  function keepLocationFieldVisible(input){
+    if(!input || input.dataset.qotIosFocusFix==='ready') return;
+    input.dataset.qotIosFocusFix='ready';
+    input.addEventListener('focus',function(){
+      if(!window.matchMedia || !window.matchMedia('(max-width: 820px)').matches) return;
+      // Espera a que iOS abra el teclado antes de comprobar el área visible.
+      window.setTimeout(function(){
+        if(!input.isConnected || document.activeElement!==input) return;
+        var vv=window.visualViewport;
+        var top=vv?vv.offsetTop:0;
+        var bottom=top+(vv?vv.height:window.innerHeight);
+        var rect=input.getBoundingClientRect();
+        var safeTop=top+105, safeBottom=bottom-185;
+        if(rect.bottom>safeBottom){
+          window.scrollBy({top:rect.bottom-safeBottom+18,behavior:'smooth'});
+        }else if(rect.top<safeTop){
+          window.scrollBy({top:rect.top-safeTop-12,behavior:'smooth'});
+        }
+      },260);
+    },{passive:true});
+  }
+  function init(){
+    ['pickupLocation','destinationLocation','qotPickup','qotDestination'].forEach(function(id){
+      keepLocationFieldVisible(document.getElementById(id));
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
 </head>
 
 <body>
