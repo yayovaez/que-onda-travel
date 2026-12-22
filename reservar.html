@@ -1744,7 +1744,7 @@ function fareLabel(amount){
  return usd?'<span>'+mxn+'</span><span style="'+secondaryStyle+'">Aprox. '+usd+' · '+note+'</span>':mxn;
 }
 const usdRatePromise=fetch('https://hubfiscal.mx/api/v1/public/fx/today').then(r=>{if(!r.ok)throw new Error('FX unavailable');return r.json();}).then(data=>{const rate=Number(data?.rate);if(Number.isFinite(rate)&&rate>1)usdMxnRate=rate-1;}).catch(()=>{});
-function regularFare(v){const airportFare=airportRates[v.name];const airportBase=airportTransfer?(airportFare.currency==="USD"?Math.round(airportFare.amount*usdMxnRate):airportFare.amount):Math.max(80,trip.km*v.rate);return Math.round(airportBase*multiplier);}
+function regularFare(v){const airportFare=airportRates[v.name];const airportBase=airportTransfer?(airportFare.currency==="USD"?Math.round(airportFare.amount*usdMxnRate):airportFare.amount):Math.max(80,trip.km*v.rate);const passengerMultiplier=trip.passengers>=3?1.6:1;return Math.round(airportBase*multiplier*passengerMultiplier);}
 function originalPrice(v){return regularFare(v);}
 function tiguanPromoUsd(v){return v.name==='Tiguan'&&!airportTransfer?2:0;}
 function tiguanPromoDiscount(v){return Math.round(tiguanPromoUsd(v)*usdMxnRate);}
