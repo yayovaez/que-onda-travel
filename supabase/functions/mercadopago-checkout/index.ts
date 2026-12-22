@@ -71,7 +71,7 @@ Deno.serve(async (req: Request) => {
       const airport = /\b(aeropuerto|airport|sjd)\b/i.test(pickup) || /\b(aeropuerto|airport|sjd)\b/i.test(destination);
       const minimumAdvanceHours = vehicle === "Atlas" || vehicle === "Tiguan" ? 4 : airport ? 2 : 0.75;
       if (requested.getTime() < Date.now() + minimumAdvanceHours * 3600000) return json({ error: "Este traslado requiere mínimo " + minimumAdvanceHours + " horas de anticipación." }, 400);
-      // Airport fares: Jetta MXN 999, Atlas USD 99, Tiguan USD 59; USD is converted server-side.
+      // Airport fares: Jetta MXN 999, Atlas USD 99, Tiguan MXN 980; Atlas is converted server-side.
       // Match the booking page's FX source and customer conversion rate.
       let usdMxnRate = 17.5;
       try {
@@ -84,12 +84,15 @@ Deno.serve(async (req: Request) => {
       } catch (fxError) {
         console.warn("Using fallback FX rate for Atlas fare", fxError);
       }
-      const airportRates: Record<string, number> = { Jetta: 999, Atlas: Math.round(99 * usdMxnRate), Tiguan: Math.round(59 * usdMxnRate) };
-      const rates: Record<string, number> = { Jetta: 26, Atlas: 70, Tiguan: 75 };
+      const airportRates: Record<string, number> = { Jetta: 999, Atlas: Math.round(99 * usdMxnRate), Tiguan: 980 };
+      const rates: Record<string, number> = { Jetta: 26, Atlas: 70, Tiguan: 40 };
       const multiplier = tripType === "Redondo" ? 2 : 1;
-      const baseAmount = airport ? airportRates[vehicle] : Math.max(80, km * rates[vehicle]);
+      const passengerMultiplier = passengers >= 3 ? 1.6 : 1;
+      const baseAmount = Math.round((airport ? airportRates[vehicle] : Math.max(80, km * rates[vehicle])) * passengerMultiplier);
       const roundTripSubtotal = tripType === "Redondo" ? baseAmount * 2 : baseAmount;
-      const amount = tripType === "Redondo" ? Math.round(roundTripSubtotal * 0.85) : Math.round(roundTripSubtotal);
+      const fareAfterRoundTripDiscount = tripType === "Redondo" ? Math.round(roundTripSubtotal * 0.85) : Math.round(roundTripSubtotal);
+      const tiguanLocalPromoDiscount = vehicle === "Tiguan" && !airport ? Math.round(2 * usdMxnRate) : 0;
+      const amount = Math.max(0, fareAfterRoundTripDiscount - tiguanLocalPromoDiscount);
       const distanceTotal = Math.round(km * multiplier * 10) / 10;
 
       if (action === "cash") {

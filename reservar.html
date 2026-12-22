@@ -1690,7 +1690,7 @@ const requestedDateTime=trip.date+'T'+trip.time;
 if(!isMpReturn&&(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(requestedDateTime)||requestedDateTime<caboLocalDateTime(new Date()))){document.getElementById('vehicleGrid').textContent='La fecha y hora del viaje deben ser futuras en horario de Los Cabos. Regresa al inicio y selecciona otro horario.';return;}
 const airportPattern=/\b(aeropuerto|airport|sjd)\b/i;
 const airportTransfer=airportPattern.test(trip.pickup)||airportPattern.test(trip.destination);
-const airportRates={Jetta:{currency:"MXN",amount:999},Atlas:{currency:"USD",amount:99},Tiguan:{currency:"USD",amount:59}};
+const airportRates={Jetta:{currency:"MXN",amount:999},Atlas:{currency:"USD",amount:99},Tiguan:{currency:"MXN",amount:980}};
 const multiplier=trip.trip==='Redondo'?2:1;
 const preferredLocale=getPreferredLanguage()==='en'?'en-US':'es-MX';
 const fmtDate=new Date(trip.date+'T12:00:00').toLocaleDateString(preferredLocale,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -1705,7 +1705,7 @@ const project='https://iyelnragqgriycdyqowq.supabase.co';
 const anon='sb_publishable_d-xqUkbQSgzZys3OfXzbiw_iyHzHItE';
 const client=window.supabase.createClient(project,anon);
 const vehicles=[
- {name:'Tiguan',label:'Volkswagen Tiguan',rate:29,capacity:6,image:'images/tiguan-negra-2018.jpg'},
+ {name:'Tiguan',label:'Volkswagen Tiguan',rate:40,capacity:6,image:'images/tiguan-negra-2018.jpg'},
  {name:'Jetta',label:'Volkswagen Jetta',rate:26,capacity:4,image:'images/jetta-negro-2019.jpg'},
  {name:'Atlas',label:'Volkswagen Atlas',rate:70,capacity:5,image:'images/atlas-blanca-2019.jpg'}
 ];
@@ -1744,11 +1744,11 @@ function fareLabel(amount){
  return usd?'<span>'+mxn+'</span><span style="'+secondaryStyle+'">Aprox. '+usd+' · '+note+'</span>':mxn;
 }
 const usdRatePromise=fetch('https://hubfiscal.mx/api/v1/public/fx/today').then(r=>{if(!r.ok)throw new Error('FX unavailable');return r.json();}).then(data=>{const rate=Number(data?.rate);if(Number.isFinite(rate)&&rate>1)usdMxnRate=rate-1;}).catch(()=>{});
-function regularFare(v){const airportFare=airportRates[v.name];const airportBase=airportTransfer?(airportFare.currency==="USD"?Math.round(airportFare.amount*usdMxnRate):airportFare.amount):Math.max(80,trip.km*v.rate);return Math.round(airportBase*multiplier);}
+function regularFare(v){const airportFare=airportRates[v.name];const airportBase=airportTransfer?(airportFare.currency==="USD"?Math.round(airportFare.amount*usdMxnRate):airportFare.amount):Math.max(80,trip.km*v.rate);const passengerMultiplier=trip.passengers>=3?1.6:1;return Math.round(airportBase*multiplier*passengerMultiplier);}
 function originalPrice(v){return regularFare(v);}
-function tiguanPromoUsd(v){return v.name==='Tiguan'?(airportTransfer?5:2):0;}
+function tiguanPromoUsd(v){return v.name==='Tiguan'&&!airportTransfer?2:0;}
 function tiguanPromoDiscount(v){return Math.round(tiguanPromoUsd(v)*usdMxnRate);}
-function tiguanPromoLabel(){const amount=airportTransfer?5:2;return getPreferredLanguage()==='en'?'TIGUAN BLACK PROMO · $'+amount+' USD OFF':'PROMOCIÓN TIGUAN NEGRA · $'+amount+' USD DE DESCUENTO';}
+function tiguanPromoLabel(){return getPreferredLanguage()==='en'?'TIGUAN BLACK LOCAL PROMO · $2 USD OFF':'PROMOCIÓN LOCAL TIGUAN NEGRA · $2 USD DE DESCUENTO';}
 function priceBeforePromo(v){const base=regularFare(v);return trip.trip==='Redondo'?Math.round(base*0.85):base;}
 function price(v){return Math.max(0,priceBeforePromo(v)-tiguanPromoDiscount(v));}
 function requiredAdvanceHours(v){if(v.name==='Atlas'||v.name==='Tiguan')return 4;return airportTransfer?2:0.75;}
@@ -1798,7 +1798,7 @@ async function render(){
     label.textContent=getPreferredLanguage()==='en'?'15% off round-trip service':'15% de descuento por viaje redondo';
     total.append(label);
    }
-   if(v.name==='Tiguan'){
+   if(tiguanPromoDiscount(v)>0){
     const promo=document.createElement('small');promo.className='qot-price-discount qot-tiguan-promo';
     promo.textContent=tiguanPromoLabel();
     total.append(promo);
@@ -1879,7 +1879,7 @@ form.addEventListener('submit',async function(event){
    '<div class="qot-success-summary"><h3>Tu próxima aventura</h3>',
    '<div class="qot-success-route"><div><small>Desde</small><strong>'+safe(trip.pickup)+'</strong></div><span class="qot-success-arrow">➜</span><div><small>Hasta</small><strong>'+safe(trip.destination)+'</strong></div></div>',
    '<div class="qot-success-meta"><span>📅 '+safe(dateLabel)+' · '+safe(trip.time)+'</span><span>👥 '+safe(trip.passengers)+' pasajeros</span><span>🚘 '+safe(selected.label)+'</span></div>',
-   '<div class="qot-success-price">Tarifa '+(isPaid?'pagada':'estimada')+' <strong>'+fareLabel(Number(amount))+'</strong></div>'+(selected&&selected.name==='Tiguan'?'<div class="qot-success-promo">'+(getPreferredLanguage()==='en'?'Black Tiguan promotion applied · $'+(airportTransfer?5:2)+' USD off':'Promoción Tiguan negra aplicada · $'+(airportTransfer?5:2)+' USD de descuento')+'</div>':'')+'</div>',
+   '<div class="qot-success-price">Tarifa '+(isPaid?'pagada':'estimada')+' <strong>'+fareLabel(Number(amount))+'</strong></div>'+(selected&&selected.name==='Tiguan'&&tiguanPromoDiscount(selected)>0?'<div class="qot-success-promo">'+(getPreferredLanguage()==='en'?'Black Tiguan local promotion applied · $2 USD off':'Promoción local Tiguan negra aplicada · $2 USD de descuento')+'</div>':'')+'</div>',
    '<div class="qot-success-actions"><a class="qot-success-home" href="index.html#inicio">Volver al inicio&nbsp; →</a></div>',
    '<p class="qot-success-foot">Qué Onda Travel · Los Cabos<br><strong>Your journey, our pleasure.</strong></p>',
    '</div>'
@@ -1946,7 +1946,7 @@ if(mpReturn){
     const now=priceNode.querySelector('.qot-price-now');
     if(before)before.innerHTML=fareLabel(originalPrice(vehicle));
     if(now)now.innerHTML=fareLabel(price(vehicle));
-    if(vehicle.name==='Tiguan'&&!priceNode.querySelector('.qot-tiguan-promo')){
+    if(tiguanPromoDiscount(vehicle)>0&&!priceNode.querySelector('.qot-tiguan-promo')){
      const promo=document.createElement('small');promo.className='qot-price-discount qot-tiguan-promo';
      promo.textContent=tiguanPromoLabel();
      priceNode.append(promo);
