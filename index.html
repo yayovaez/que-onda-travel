@@ -4946,10 +4946,14 @@ footer p{font-size:11px!important;line-height:1.6!important}
   animation:qotQuietLogo 1.35s cubic-bezier(.2,.7,.25,1) .22s both;
 }
 #qot-luxury-intro .qot-intro-welcome{
-  position:relative;z-index:2;width:min(96vw,410px);margin-top:46px;
+  position:relative;z-index:2;display:block;width:min(92vw,400px);height:auto;
+  margin:46px auto 0;overflow:visible;flex:0 0 auto;
   filter:drop-shadow(0 2px 7px rgba(0,0,0,.22));
   animation:qotQuietWelcome .95s cubic-bezier(.2,.7,.25,1) 1.05s both;
 }
+#qot-luxury-intro .qot-intro-welcome-text,
+#qot-luxury-intro .qot-intro-welcome-fill{font-size:40px!important}
+#qot-luxury-intro .qot-intro-underline{stroke:#102b49!important;stroke-width:1.8!important}
 #qot-luxury-intro .qot-intro-welcome-text{
   stroke:#fff8ec;stroke-width:1.2;filter:none;
   animation:qotHandwrite 1.75s cubic-bezier(.42,0,.25,1) 1.5s forwards;
@@ -4976,7 +4980,8 @@ footer p{font-size:11px!important;line-height:1.6!important}
 }
 @media(max-width:480px){
  #qot-luxury-intro .qot-intro-logo{width:clamp(112px,29vw,136px)}
- #qot-luxury-intro .qot-intro-welcome{width:min(96vw,390px);margin-top:42px}
+ #qot-luxury-intro .qot-intro-welcome{width:min(92vw,390px);margin:42px auto 0}
+ #qot-luxury-intro .qot-intro-welcome-text,#qot-luxury-intro .qot-intro-welcome-fill{font-size:38px!important}
 }
 @media(prefers-reduced-motion:reduce){
  #qot-luxury-intro .qot-intro-lockup,#qot-luxury-intro .qot-intro-logo,
@@ -5102,10 +5107,10 @@ footer p{font-size:11px!important;line-height:1.6!important}
     <div class="qot-intro-lockup">
       <img class="qot-intro-logo" src="./icons/icon.svg" alt="Qué Onda Travel">
       
-      <svg class="qot-intro-welcome" viewBox="0 0 370 82" role="img" aria-label="Welcome to Los Cabos">
-        <text class="qot-intro-welcome-text" x="185" y="51" text-anchor="middle" pathLength="1000">Welcome to Los Cabos</text>
-        <text class="qot-intro-welcome-fill" x="185" y="51" text-anchor="middle">Welcome to Los Cabos</text>
-        <path class="qot-intro-underline" d="M78 69 C132 58 238 58 292 69"/>
+      <svg class="qot-intro-welcome" viewBox="0 0 430 82" role="img" aria-label="Welcome to Los Cabos">
+        <text class="qot-intro-welcome-text" x="215" y="51" text-anchor="middle" pathLength="1000">Welcome to Los Cabos</text>
+        <text class="qot-intro-welcome-fill" x="215" y="51" text-anchor="middle">Welcome to Los Cabos</text>
+        <path class="qot-intro-underline" d="M90 69 C150 58 280 58 340 69"/>
       </svg>
     </div>
   </div>
