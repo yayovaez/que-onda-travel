@@ -7591,7 +7591,7 @@ window.qotCaboLocalDateTime = function (date) {
 
 (function () {
   'use strict';
-  const airportRates = { Jetta: { currency: "MXN", amount: 999 }, Atlas: { currency: "USD", amount: 99 }, Tiguan: { currency: "USD", amount: 59 } };
+  const airportRates = { Jetta: { currency: "MXN", amount: 999 }, Atlas: { currency: "USD", amount: 99 }, Tiguan: { currency: "MXN", amount: 980 } };
   const airportPattern = /\b(aeropuerto|airport|sjd)\b/i;
   function caboLocalDateTime(date) {
     const parts = new Intl.DateTimeFormat('en-CA', {
@@ -7656,7 +7656,7 @@ window.qotCaboLocalDateTime = function (date) {
     const roundTripDiscount = multiplier === 2 ? 0.15 : 0;
     const roundTripTotal = Math.round(subtotal * (1 - roundTripDiscount));
     const roundTripSavings = subtotal - roundTripTotal;
-    const tiguanPromoDiscount = selectedVehicle.value === 'Tiguan' && airportTransfer && multiplier === 2 ? Math.round(5 * usdMxnRate) : 0;
+    const tiguanPromoDiscount = 0;
     const total = Math.max(0, roundTripTotal - tiguanPromoDiscount);
     const savings = subtotal - total;
     const usdTotal = usdMxnRate ? (total / usdMxnRate).toFixed(2) : null;
